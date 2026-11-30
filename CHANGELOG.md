@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-11-30 · 上下文丢失后撤下两侧画面
+
+- 修复单侧 WebGL 上下文丢失后另一侧仍显示旧画面、数量和照片条的问题。加载中遇到故障也会退出“正在加载”，可点击“刷新页面”恢复。[故障前后对照](docs/CONTEXT-LOSS.md#故障后残留的场景内容)
+- 桌面评测页与窄屏首页共验证 3 种故障，刷新后均可加载模型。6 项上下文丢失回归和 164 项单元测试通过，类型检查与生产构建通过。
+- 6 个留出视角、两种模型的 12 份像素摘要与已有基线一致。浏览器通过扩展触发故障，自然设备重置仍待验证。[WebGL 扩展规范](https://registry.khronos.org/webgl/extensions/WEBGL_lose_context/) · [PlayCanvas 的 SOG 恢复实现](https://github.com/playcanvas/engine/commit/2ffa84bf1e6a096cb7dd0519926aa6bacde0f63f) · [WebSplatter 论文](https://arxiv.org/abs/2602.03207)
+
 ## 2026-11-27 · 拒绝与场景不符的 Mesh 响应
 
 - 修复管道房和办公室互换 GLB 后仍显示“加载完成”的问题。解析前核对 GLB 2 文件头、实际字节数和所选场景的清单长度。

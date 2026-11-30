@@ -1,6 +1,12 @@
 # 3DGS 研究索引
 
-查阅日期：2026-11-27。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-11-30。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-11-30 · 设备丢失后的显示与资源恢复
+
+PlayCanvas Engine 于 2026-09-10 修复 WebGL 上下文丢失期间的 SOG 加载。其 v2.24.3（11-23 发布，MIT）在准备高斯 GPU 数据时监听资源卸载，销毁数据会结束等待设备恢复的任务。手册明确说明渲染暂停后，网络请求和 JavaScript 回调仍可能执行。若引入 SOG 或原地恢复，需分别验证旧请求不会重新发布，以及新模型已具备可绘制内容。当前 PLY/GLB 查看器释放两侧渲染器、撤下旧场景，再由用户刷新。[修复提交](https://github.com/playcanvas/engine/commit/2ffa84bf1e6a096cb7dd0519926aa6bacde0f63f) · [解析器](https://github.com/playcanvas/engine/blob/v2.24.3/src/framework/parsers/sog-bundle.js#L369-L383) · [发行说明](https://github.com/playcanvas/engine/releases/tag/v2.24.3) · [设备丢失手册](https://developer.playcanvas.com/user-manual/graphics/advanced-rendering/device-loss/)
+
+Han 等的 WebSplatter（arXiv v1，2026-02-03）研究 WebGPU 的跨设备渲染。作者项目页以各设备能否完成场景渲染报告可靠性。本项目另测运行途中失去一个 WebGL2 上下文后的显示状态；本机 ANGLE 使用 Metal 后端，原生 Metal、WebGPU 设备替换和 CUDA 均未实测。[论文](https://arxiv.org/abs/2602.03207) · [作者项目页](https://websplatter.github.io/) · [公开实现（MIT）](https://github.com/websplatter/WebSplatter/tree/16bb06e86b8fb12193d4bb4cd2b0b3d4f3ab62be) · [双视图检查](CONTEXT-LOSS.md#故障后残留的场景内容)
 
 ## 2026-11-27 · GLB 文件头与场景清单
 

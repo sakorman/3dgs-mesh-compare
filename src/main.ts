@@ -548,13 +548,11 @@ try {
   viewer.onError = (s) => {
     // Invalidate completions before aborting; their catch/finally must not revive the page.
     viewerError = s;
-    hideReference();
     ++loadRequest;
     loading = false;
     controller?.abort();
     ready = false;
-    clearResults();
-    showLoadTimings();
+    clearSceneDisplay("场景不可用");
     button("cancel").hidden = true;
     button("retry").textContent = "刷新页面";
     button("retry").hidden = false;

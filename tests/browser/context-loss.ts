@@ -51,6 +51,12 @@ const state = () => ({
   qualityDisabled: button("quality").disabled, benchmarkDisabled: button("bench").disabled,
   exportDisabled: button("export").disabled, cancelHidden: button("cancel").hidden,
   retryVisible: !button("retry").hidden, retryLabel: button("retry").textContent,
+  visibleCanvases: [...document.querySelectorAll(".surface canvas")].filter(c => getComputedStyle(c).visibility === "visible").length,
+  thumbnails: document.querySelectorAll("[data-photo]").length,
+  viewOptions: document.querySelectorAll("#view option").length,
+  countsCleared: ["gs-count", "mesh-count"].every(id => button(id).textContent === "未加载"),
+  splitHidden: button("split-badge").hidden,
+  sceneInfo: button("scene-info").textContent,
   loadReportHidden: button("load-details").hidden, qualityReportHidden: button("quality-details").hidden,
   qualityCleared: button("gs-quality").textContent === "—" && button("mesh-quality").textContent === "—",
   lost: viewer.lost, disposed: viewer.disposed, playing: viewer.playing, traceAbsent: !viewer.loadTimings,
@@ -125,6 +131,7 @@ run.onclick = async () => {
     const healthy = (s: ReturnType<typeof state>) => s.lost && s.disposed && s.workersTerminated === 1 && !s.playing && s.scenesDisabled && s.viewDisabled &&
       s.resolutionDisabled && s.qualityDisabled && s.benchmarkDisabled && s.exportDisabled && s.cancelHidden &&
       s.retryVisible && s.retryLabel === "刷新页面" && s.status?.includes("显卡上下文丢失") &&
+      s.visibleCanvases === 0 && s.thumbnails === 0 && s.viewOptions === 0 && s.countsCleared && s.splitHidden && s.sceneInfo === "场景不可用" &&
       s.loadReportHidden && s.qualityReportHidden && s.qualityCleared && s.traceAbsent && s.modelsDetached;
     const passed = healthy(before) && healthy(after) && healthy(attemptedSceneSwitch.state) && attemptedSceneSwitch.extraLoads === 0;
     assert(stage !== "quality-restore" || qualityPublishedBeforeLoss, "Restore gate missed published quality report");
