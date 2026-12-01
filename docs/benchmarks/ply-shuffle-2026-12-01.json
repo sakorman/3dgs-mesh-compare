@@ -1,0 +1,538 @@
+{
+  "python": "3.12.14",
+  "zlib": "1.2.12",
+  "scenes": {
+    "pipes": {
+      "headerBytes": 1551,
+      "stride": 236,
+      "vertices": 300000,
+      "sourceGzipBytes": 64843796,
+      "controlGzipBytes": 64843796,
+      "controlMatchesPublished": true,
+      "shuffleGzipBytes": {
+        "256": 63800160,
+        "4096": 63407428
+      },
+      "rawBytes": 70801551,
+      "rawSha256": "b716afb08b23e18feed481eb8307238da7ba0788aea705601c7c66e022a51caf",
+      "sourceGzipSha256": "55b311c225e5ac53a2e2c3d6e2fa2cafd228dd16c7d5d6ac56daaf9efbf76734"
+    },
+    "office": {
+      "headerBytes": 1551,
+      "stride": 236,
+      "vertices": 231428,
+      "sourceGzipBytes": 49050760,
+      "controlGzipBytes": 49050760,
+      "controlMatchesPublished": true,
+      "shuffleGzipBytes": {
+        "256": 49239916,
+        "4096": 48994433
+      },
+      "rawBytes": 54618559,
+      "rawSha256": "0af14259673b165001a9e84f27b6e19a55e924e0432e491e9701229f1c24e276",
+      "sourceGzipSha256": "0786facf28ff0c2d6f47e3e9f7c392823a7eb3d892cf2e41b52d1964067e6b89"
+    }
+  },
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "samples": [
+    {
+      "scene": "pipes",
+      "layout": "control",
+      "warmup": true,
+      "inflateMs": 205.89999961853027,
+      "finishMs": 0.10000038146972656,
+      "totalMs": 206
+    },
+    {
+      "scene": "pipes",
+      "layout": "256",
+      "warmup": true,
+      "inflateMs": 169.69999980926514,
+      "finishMs": 50.30000019073486,
+      "totalMs": 220
+    },
+    {
+      "scene": "pipes",
+      "layout": "4096",
+      "warmup": true,
+      "inflateMs": 169.19999980926514,
+      "finishMs": 46.5,
+      "totalMs": 215.69999980926514
+    },
+    {
+      "scene": "pipes",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 172,
+      "finishMs": 0,
+      "totalMs": 172
+    },
+    {
+      "scene": "pipes",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 161.80000019073486,
+      "finishMs": 39.5,
+      "totalMs": 201.30000019073486
+    },
+    {
+      "scene": "pipes",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 174.39999961853027,
+      "finishMs": 44.10000038146973,
+      "totalMs": 218.5
+    },
+    {
+      "scene": "pipes",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 165.60000038146973,
+      "finishMs": 35.19999980926514,
+      "totalMs": 200.80000019073486
+    },
+    {
+      "scene": "pipes",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 162.19999980926514,
+      "finishMs": 43,
+      "totalMs": 205.19999980926514
+    },
+    {
+      "scene": "pipes",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 168.79999923706055,
+      "finishMs": 0,
+      "totalMs": 168.79999923706055
+    },
+    {
+      "scene": "pipes",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 160.30000019073486,
+      "finishMs": 50.19999980926514,
+      "totalMs": 210.5
+    },
+    {
+      "scene": "pipes",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 174.89999961853027,
+      "finishMs": 0,
+      "totalMs": 174.89999961853027
+    },
+    {
+      "scene": "pipes",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 162,
+      "finishMs": 32.10000038146973,
+      "totalMs": 194.10000038146973
+    },
+    {
+      "scene": "pipes",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 171.80000019073486,
+      "finishMs": 43.89999961853027,
+      "totalMs": 215.69999980926514
+    },
+    {
+      "scene": "pipes",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 164.30000019073486,
+      "finishMs": 33.5,
+      "totalMs": 197.80000019073486
+    },
+    {
+      "scene": "pipes",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 171.30000019073486,
+      "finishMs": 0,
+      "totalMs": 171.30000019073486
+    },
+    {
+      "scene": "pipes",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 165.89999961853027,
+      "finishMs": 0,
+      "totalMs": 165.89999961853027
+    },
+    {
+      "scene": "pipes",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 164.69999980926514,
+      "finishMs": 43.30000019073486,
+      "totalMs": 208
+    },
+    {
+      "scene": "pipes",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 162.0999994277954,
+      "finishMs": 30.700000762939453,
+      "totalMs": 192.80000019073486
+    },
+    {
+      "scene": "pipes",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 163.5999994277954,
+      "finishMs": 31.800000190734863,
+      "totalMs": 195.39999961853027
+    },
+    {
+      "scene": "pipes",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 173.10000038146973,
+      "finishMs": 0,
+      "totalMs": 173.10000038146973
+    },
+    {
+      "scene": "pipes",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 159.60000038146973,
+      "finishMs": 50.30000019073486,
+      "totalMs": 209.9000005722046
+    },
+    {
+      "scene": "office",
+      "layout": "control",
+      "warmup": true,
+      "inflateMs": 128.10000038146973,
+      "finishMs": 0,
+      "totalMs": 128.10000038146973
+    },
+    {
+      "scene": "office",
+      "layout": "256",
+      "warmup": true,
+      "inflateMs": 127.30000019073486,
+      "finishMs": 30.399999618530273,
+      "totalMs": 157.69999980926514
+    },
+    {
+      "scene": "office",
+      "layout": "4096",
+      "warmup": true,
+      "inflateMs": 131.80000019073486,
+      "finishMs": 33,
+      "totalMs": 164.80000019073486
+    },
+    {
+      "scene": "office",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 129.79999923706055,
+      "finishMs": 0,
+      "totalMs": 129.79999923706055
+    },
+    {
+      "scene": "office",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 126,
+      "finishMs": 25,
+      "totalMs": 151
+    },
+    {
+      "scene": "office",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 125,
+      "finishMs": 32.59999942779541,
+      "totalMs": 157.5999994277954
+    },
+    {
+      "scene": "office",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 125.39999961853027,
+      "finishMs": 30.40000057220459,
+      "totalMs": 155.80000019073486
+    },
+    {
+      "scene": "office",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 126.80000019073486,
+      "finishMs": 32.39999961853027,
+      "totalMs": 159.19999980926514
+    },
+    {
+      "scene": "office",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 128.60000038146973,
+      "finishMs": 0,
+      "totalMs": 128.60000038146973
+    },
+    {
+      "scene": "office",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 124.19999980926514,
+      "finishMs": 39.89999961853027,
+      "totalMs": 164.0999994277954
+    },
+    {
+      "scene": "office",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 133,
+      "finishMs": 0,
+      "totalMs": 133
+    },
+    {
+      "scene": "office",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 125.30000019073486,
+      "finishMs": 24.5,
+      "totalMs": 149.80000019073486
+    },
+    {
+      "scene": "office",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 131.89999961853027,
+      "finishMs": 33.5,
+      "totalMs": 165.39999961853027
+    },
+    {
+      "scene": "office",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 127.5,
+      "finishMs": 26.5,
+      "totalMs": 154
+    },
+    {
+      "scene": "office",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 131.89999961853027,
+      "finishMs": 0,
+      "totalMs": 131.89999961853027
+    },
+    {
+      "scene": "office",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 126.30000019073486,
+      "finishMs": 0,
+      "totalMs": 126.30000019073486
+    },
+    {
+      "scene": "office",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 129.30000019073486,
+      "finishMs": 32.79999923706055,
+      "totalMs": 162.0999994277954
+    },
+    {
+      "scene": "office",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 129,
+      "finishMs": 26.600000381469727,
+      "totalMs": 155.60000038146973
+    },
+    {
+      "scene": "office",
+      "layout": "256",
+      "warmup": false,
+      "inflateMs": 128.4000005722046,
+      "finishMs": 24.899999618530273,
+      "totalMs": 153.30000019073486
+    },
+    {
+      "scene": "office",
+      "layout": "control",
+      "warmup": false,
+      "inflateMs": 130.10000038146973,
+      "finishMs": 0,
+      "totalMs": 130.10000038146973
+    },
+    {
+      "scene": "office",
+      "layout": "4096",
+      "warmup": false,
+      "inflateMs": 124.19999980926514,
+      "finishMs": 37.10000038146973,
+      "totalMs": 161.30000019073486
+    }
+  ],
+  "chromium": "156.0.8078.4",
+  "baselineCommit": "c1f0f6e87062369afd8840b3acdf25ae8df9b21a",
+  "machine": "Apple M5",
+  "date": "2026-12-01",
+  "timingScope": "Preloaded gzip Blob to reconstructed PLY in memory. Durations are milliseconds. SHA-256 verification follows each sample outside the timer.",
+  "blockVertices": [
+    256,
+    4096
+  ],
+  "renderCheck": {
+    "compared": [
+      "published",
+      "shuffle-4096"
+    ],
+    "canvasPngSha256BySceneGaussianThenMesh": {
+      "pipes": [
+        "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+        "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+      ],
+      "office": [
+        "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+        "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+      ]
+    },
+    "matchingScoresAndOrbitRgbaSha256": {
+      "pipes": {
+        "quality": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 18.7454079234687,
+                "ssim": 0.7833699625373709,
+                "mae": 23.128159378437843
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.792416915886214,
+                "ssim": 0.6784728649187745,
+                "mae": 43.79629228547855
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 16.268912419677456,
+              "ssim": 0.7309214137280726,
+              "mae": 33.46222583195819
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "orbit": [
+          "d749bf5bd80d603d2f692393a1098ff0ba5ee7560ede5a1e3cd4cd301805542e",
+          "bea29c40023ebb1dc8cdfdfe04aa71b91b495d6ac58f81380207860d9e125142"
+        ]
+      },
+      "office": {
+        "quality": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.14224972070788,
+                "ssim": 0.854074841185931,
+                "mae": 19.42663628472222
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.609404955593412,
+                "ssim": 0.9030411354183728,
+                "mae": 24.478438368055556
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.281057627991563,
+                "ssim": 0.7627602027580822,
+                "mae": 36.04847569444444
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.781069172415165,
+                "ssim": 0.8361942484912689,
+                "mae": 15.425102430555556
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.953445369177004,
+              "ssim": 0.8390176069634138,
+              "mae": 23.844663194444443
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "orbit": [
+          "cc962634dc74e0dfbbfda75501679e5d304b9c445e6881bd63cdfd90fadf8e20",
+          "da2c6021fab7fc7219b03b2010faf2b389052f7e8cbdff6eee30ac3abf1ddcd7"
+        ]
+      }
+    }
+  }
+}

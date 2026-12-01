@@ -1,6 +1,12 @@
 # 3DGS 研究索引
 
-查阅日期：2026-11-30。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-01。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-01 · 大文件传输中的无损字节重排
+
+Jamalidinan、Cheshmi 的 TDT 通过聚集浮点表示中相关的字节改善通用压缩。论文 v2 发表于 2025-08-08（CC BY 4.0），报告了 CPU/GPU 测量。Apache Arrow 的 C++ Byte Stream Split 有标量与 SIMD 分支；2026-04-28 的提交调整了实现分派，11-03 发布的 26.0.1 可查阅固定版本（Apache-2.0）。本项目以一条 236 字节的顶点记录为单位自行分组，在浏览器 CPU 上还原。Spark 2.4.0（10-20，MIT）仍按 PLY 属性与记录宽度读取完整记录。两个场景的本地解码耗时均增加，办公室的体积收益随块长变号。WebGL2 仅用于核对画面，WebGPU、原生 Metal 和 CUDA 性能未验证。[论文原文](https://arxiv.org/html/2506.18062v2) · [Arrow 提交](https://github.com/apache/arrow/commit/656e8e659b71c9275c351238bc679ec378e49e00) · [发行说明](https://arrow.apache.org/release/26.0.1.html) · [公开实现](https://github.com/apache/arrow/blob/apache-arrow-26.0.1/cpp/src/arrow/util/byte_stream_split_internal.cc) · [Spark PLY 读取器](https://github.com/sparkjsdev/spark/blob/v2.4.0/rust/spark-lib/src/ply.rs#L70-L85) · [本地验证](PLY-SHUFFLE.md)
+
+Koo 等于 2026-11-24 发布 Completion-Aware Compression v1，按已收到的字节预算衡量部分重建质量。本文采用 arXiv 非独占分发许可，原文未提供可核验的作者代码及软件许可。可借鉴其“固定接收字节数时有多少高斯可绘制”的评价口径。当前 gzip 重排在返回完整模型后才绘制，没有提供渐进首帧。[论文原文](https://arxiv.org/html/2611.32628v1)
 
 ## 2026-11-30 · 设备丢失后的显示与资源恢复
 
