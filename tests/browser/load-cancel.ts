@@ -44,8 +44,10 @@ run.onclick = async () => {
   const choose = (scene: string) => document.querySelector<HTMLButtonElement>(`[data-scene="${scene}"]`)!.click();
   try {
     const controls = await (await fetch("/docs/benchmarks/stream-input-2026-10-28.json")).json();
+    const stages = ["metadata", "gaussian-body", "mesh-body", "mesh-parse", "settle"];
+    if (!baseline) stages.push("mesh-parse-switch");
     for (const scene of ["pipes", "office"]) {
-      for (const stage of ["metadata", "gaussian-body", "mesh-body", "mesh-parse", "settle"]) {
+      for (const stage of stages) {
         output.textContent = `${scene}: ${stage}`;
         const held = gate(); release = held.release;
         let entered = false, signal: AbortSignal | undefined, streamCancelled = false;
@@ -75,7 +77,7 @@ run.onclick = async () => {
         };
         GLTFLoader.prototype.parseAsync = async function (...args) {
           const result = await parseOriginal.apply(this, args);
-          if (stage === "mesh-parse" && !entered) {
+          if ((stage === "mesh-parse" || stage === "mesh-parse-switch") && !entered) {
             parsed = result;
             result.scene.traverse(o => { if ("geometry" in o) (o as any).geometry.addEventListener("dispose", () => disposals++); });
             entered = true; await held.promise;
@@ -96,7 +98,30 @@ run.onclick = async () => {
           );
           if (stalePhoto || visibleModel) throw new Error(`Previous scene visible while loading ${scene}`);
         }
+        if (!baseline) {
+          for (const selector of document.querySelectorAll<HTMLButtonElement>("[data-scene]")) {
+            if (selector.disabled !== (selector.dataset.scene === scene))
+              throw new Error(`Incorrect scene choice while loading ${scene}/${stage}`);
+          }
+        }
         const stale = pending!;
+        if (stage === "mesh-parse-switch") {
+          const next = scene === "pipes" ? "office" : "pipes";
+          window.fetch = fetchOriginal;
+          GLTFLoader.prototype.parseAsync = parseOriginal;
+          viewer.settle = settleOriginal;
+          choose(next);
+          await waitUntil(() => viewer.data?.id === next && !button("quality").disabled, "direct switch");
+          const current = viewer.mesh;
+          held.release();
+          await stale;
+          await waitUntil(() => disposals > 0, "release superseded Mesh");
+          if (!parsed || parsed.scene.parent || viewer.mesh !== current ||
+              viewer.loadTimings?.scene !== next || !button("retry").hidden || !button("cancel").hidden)
+            throw new Error(`Late Mesh overwrote direct scene switch to ${next}`);
+          records.push({scene, stage, next, lateGeometryDisposals: disposals});
+          continue;
+        }
         const offered = !button("cancel").hidden;
         const label = button("cancel").textContent;
         // A hidden button is not a user-accessible cancellation path.

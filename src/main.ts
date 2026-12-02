@@ -234,8 +234,10 @@ async function loadScene(id: string) {
   button("cancel").hidden = false;
   status("正在加载照片与真实三维模型…");
   document.querySelectorAll<HTMLButtonElement>("[data-scene]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.scene === id);
-    b.setAttribute("aria-pressed", String(b.dataset.scene === id));
+    const selected = b.dataset.scene === id;
+    b.disabled = selected;
+    b.classList.toggle("active", selected);
+    b.setAttribute("aria-pressed", String(selected));
   });
   try {
     const loaded = await viewer.load(id);

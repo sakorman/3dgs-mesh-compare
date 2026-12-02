@@ -1,6 +1,12 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-01。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-02。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-02 · 切换时终止旧下载
+
+Zhu 等在 MMSys 2025（3 月 31 日至 4 月 4 日）发表 SGSS。其 WebGL2 客户端会在空间分块的优先级变化时终止旧请求，再按字节偏移续传。论文为 CC BY 4.0，作者仓库在 `6c9e5ee` 未列出项目级软件许可证。本项目按整场景切换，验证的是旧 PLY 响应是否提前关闭。若以后验证分块续传，还需测量切回场景时重复传输的字节。[作者论文 §3–4](https://yaoliu-yl.github.io/publications/mmsys25-sgss.pdf) · [作者实现](https://github.com/symmru/SGSS/blob/6c9e5ee421c08f79aec21d4b2703d711851c7295/web_viewer/http2_priority.js#L1099-L1129)
+
+Spark 在 2026-10-16 的提交中为分页读取传入取消信号，接口允许已取消的读取继续返回结果。2.4.0 于 10-20 发布，采用 MIT 许可。验证本地完整场景时，分别观察浏览器停止传输和迟到 Mesh 的归属。两者均可在 WebGL2 下复现，本次未涉及 WebGPU、原生 Metal 或 CUDA 后端。[Spark 提交](https://github.com/sparkjsdev/spark/commit/9f541e0fdad4278d45e912bd8e15f3105144c7ca) · [发行说明](https://github.com/sparkjsdev/spark/releases/tag/v2.4.0) · [分页读取接口](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/PagedSplatsFetcher.ts#L1-L19) · [本地验证](LOAD-CANCEL.md#下载途中直接切换场景2026-12-02)
 
 ## 2026-12-01 · 大文件传输中的无损字节重排
 
