@@ -460,7 +460,7 @@ button("cancel").onclick = () => {
   status("加载已取消，可重新加载或选择其他场景。");
 };
 button("retry").onclick = () => {
-  if (viewer.lost) window.location.reload();
+  if (viewerError) window.location.reload();
   else void loadScene(sceneId);
 };
 button("orbit").onclick = () => {
@@ -544,23 +544,24 @@ window.addEventListener("resize", () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) controller?.abort();
 });
+function showViewerFailure(s: string) {
+  // Invalidate completions before aborting; their catch/finally must not revive the page.
+  viewerError = s;
+  ++loadRequest;
+  loading = false;
+  controller?.abort();
+  ready = false;
+  clearSceneDisplay("场景不可用");
+  button("cancel").hidden = true;
+  button("retry").textContent = "刷新页面";
+  button("retry").hidden = false;
+  lock(true);
+  status(s, true);
+}
 try {
   viewer = new CompareViewer($("gs-surface"), $("mesh-surface"));
   viewer.onProgress = status;
-  viewer.onError = (s) => {
-    // Invalidate completions before aborting; their catch/finally must not revive the page.
-    viewerError = s;
-    ++loadRequest;
-    loading = false;
-    controller?.abort();
-    ready = false;
-    clearSceneDisplay("场景不可用");
-    button("cancel").hidden = true;
-    button("retry").textContent = "刷新页面";
-    button("retry").hidden = false;
-    lock(true);
-    status(s, true);
-  };
+  viewer.onError = showViewerFailure;
   bindPageLifecycle({
     interrupt: () => controller?.abort(),
     canRestore: () =>
@@ -579,7 +580,5 @@ try {
   });
   await loadScene("pipes");
 } catch (e) {
-  status("无法启动 WebGL2：" + message(e), true);
-  button("retry").hidden = true;
-  lock(true);
+  showViewerFailure(`无法启动 WebGL2，请检查浏览器的图形加速设置。（${message(e)}）`);
 }

@@ -46,15 +46,38 @@ export class CompareViewer {
   private currentLoad?: LoadScope;
   private settleScope = new AbortController();
   constructor(left: HTMLElement, right: HTMLElement) {
-    const make = (parent: HTMLElement, label: string) => {
+    const createdRenderers: THREE.WebGLRenderer[] = [];
+    const createRenderer = () => {
       const r = new THREE.WebGLRenderer({
         antialias: false,
         alpha: false,
         preserveDrawingBuffer: true,
       });
+      createdRenderers.push(r);
       r.setPixelRatio(1);
       r.outputColorSpace = THREE.SRGBColorSpace;
       r.setClearColor(0x000000, 1);
+      return r;
+    };
+    try {
+      this.renderers = { gaussian: createRenderer(), mesh: createRenderer() };
+      this.spark = new SparkRenderer({
+        renderer: this.renderers.gaussian,
+        enableLod: false,
+        sortRadial: false,
+        onDirty: () => this.preview?.invalidate(),
+      });
+    } catch (error) {
+      for (const r of createdRenderers) {
+        r.dispose();
+        r.forceContextLoss();
+      }
+      throw error;
+    }
+    for (const [r, parent, label] of [
+      [this.renderers.gaussian, left, "3DGS 三维视图"],
+      [this.renderers.mesh, right, "Mesh 三维视图"],
+    ] as const) {
       r.domElement.setAttribute("aria-label", label);
       r.domElement.tabIndex = 0;
       parent.prepend(r.domElement);
@@ -66,18 +89,7 @@ export class CompareViewer {
         this.dispose();
         this.onError("显卡上下文丢失，请刷新页面重新加载。");
       });
-      return r;
-    };
-    this.renderers = {
-      gaussian: make(left, "3DGS 三维视图"),
-      mesh: make(right, "Mesh 三维视图"),
-    };
-    this.spark = new SparkRenderer({
-      renderer: this.renderers.gaussian,
-      enableLod: false,
-      sortRadial: false,
-      onDirty: () => this.preview?.invalidate(),
-    });
+    }
     this.scenes.gaussian.add(this.spark);
     this.preview = new RenderScheduler(() => {
       this.render("gaussian");

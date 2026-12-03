@@ -1,6 +1,12 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-02。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-03。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-03 · 图形设备创建与场景加载
+
+SuperSplat Viewer v1.44.0（2026-11-26，MIT）先等待图形设备创建，再按实际设备选择 WebGL2 或 WebGPU。11-11 的提交移除了 Quest 浏览器临时强制选择 WebGL 的逻辑。按浏览器型号判断可用性容易过时；对于本项目，第一张画布拿到 WebGL2 也不能保证第二张成功，需分别观察两侧的实际创建结果。[发行说明](https://github.com/playcanvas/supersplat-viewer/releases/tag/v1.44.0) · [Quest 变更](https://github.com/playcanvas/supersplat-viewer/commit/78a101876d4d1fb27c1447ad08798c10ebbbd06c) · [设备创建实现](https://github.com/playcanvas/supersplat-viewer/blob/v1.44.0/src/index.ts#L153-L172)
+
+Han 等的 WebSplatter 使用 WebGPU。作者发布入口分别检查浏览器接口和适配器，设备创建失败时显示错误。论文 v1 发布于 2026-02-03，采用 arXiv 非独占分发许可；公开代码核对至 08-29 的 `16bb06e`（MIT）。本次只验证 Chromium 的 WebGL2 创建失败与清理。WebGPU、原生 Metal、CUDA 及自然驱动故障均未测试。[论文](https://arxiv.org/abs/2602.03207) · [作者实现](https://github.com/websplatter/WebSplatter/blob/16bb06e86b8fb12193d4bb4cd2b0b3d4f3ab62be/src/release/main.ts#L9-L38) · [双视图验证](CONTEXT-LOSS.md#webgl2-启动失败2026-12-03)
 
 ## 2026-12-02 · 切换时终止旧下载
 

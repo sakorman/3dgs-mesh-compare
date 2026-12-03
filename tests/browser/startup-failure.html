@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="benchmark">
+<meta charset="utf-8">
+<title>WebGL2 启动失败与刷新</title>
+<div id="app"></div>
+<pre id="qa-result">等待启动…</pre>
+<script type="module">
+  const failAt = new URLSearchParams(location.search).get("side") === "gaussian" ? 1 : 2;
+  const recovering = performance.getEntriesByType("navigation")[0]?.type === "reload";
+  const canvases = new Set();
+  const contexts = new Map();
+  const prototype = HTMLCanvasElement.prototype;
+  const original = prototype.getContext;
+  const require = (condition, message) => { if (!condition) throw new Error(message); };
+  try {
+    if (!recovering) {
+      prototype.getContext = function (type, ...options) {
+        if (type !== "webgl2") return original.call(this, type, ...options);
+        canvases.add(this);
+        // Three.js can retry the same canvas with different context attributes.
+        if (!contexts.has(this) && canvases.size === failAt) return null;
+        const gl = original.call(this, type, ...options);
+        if (gl) contexts.set(this, { gl, canLose: !!gl.getExtension("WEBGL_lose_context") });
+        return gl;
+      };
+    }
+    await import("../../src/main.ts");
+    if (recovering) {
+      require(document.querySelectorAll(".surface canvas").length === 2, "未恢复双视图");
+      require(document.querySelectorAll("[data-photo]").length === 14, "未载入管道房");
+      require(!document.querySelector("#view").disabled, "拍摄视角不可用");
+    } else {
+      require(contexts.size === failAt - 1, "未到达指定的上下文创建阶段");
+      require([...contexts.values()].every(({ gl, canLose }) => !canLose || gl.isContextLost()), "上一个上下文仍然有效");
+      require(!document.querySelector(".surface canvas"), "残留部分画布");
+      require(["gs", "mesh"].every(side => document.getElementById(side + "-count").textContent === "未加载"), "仍显示加载状态");
+      require(document.querySelector("#status").textContent.includes("无法启动 WebGL2"), "缺少启动错误");
+      const retry = document.querySelector("#retry");
+      require(!retry.hidden && !retry.disabled && retry.textContent === "刷新页面", "缺少刷新入口");
+    }
+    document.querySelector("#qa-result").textContent = recovering ? "刷新恢复通过" : "启动失败检查通过";
+  } finally {
+    prototype.getContext = original;
+  }
+</script>
+</html>
