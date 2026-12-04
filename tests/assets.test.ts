@@ -9,6 +9,7 @@ for (const scene of ["pipes", "office"])
   test(`${scene}: hashes, holdout isolation, GLB indices and streamed PLY bytes`, async () => {
     const base = new URL(`../public/scenes/${scene}/`, import.meta.url);
     const data = JSON.parse(readFileSync(new URL("scene.json", base), "utf8"));
+    assert.equal(data.id, scene);
     const train = new Set(
       data.views
         .filter((v: { heldOut: boolean }) => !v.heldOut)

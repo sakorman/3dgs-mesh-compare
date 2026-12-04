@@ -127,6 +127,7 @@ export class CompareViewer {
       if (!response.ok) throw new Error("无法读取场景信息");
       const data: SceneData = await response.json();
       load.check();
+      if (data?.id !== id) throw new Error("场景清单与所选场景不符");
       metadataDone();
       this.data = data;
       this.setView(data.views.find((v) => v.heldOut) ?? data.views[0]);

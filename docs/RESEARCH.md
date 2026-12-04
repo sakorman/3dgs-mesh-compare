@@ -1,6 +1,12 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-03。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-04。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-04 · 核对评测数据的场景归属
+
+Kulhanek 与 Sattler 的 NerfBaselines（NeurIPS 2025，arXiv v2 于 2025-10-29 修订，非独占分发许可）研究评测协议差异对结果的影响。作者的 MIT 实现在汇总前读取数据集与场景标识，缺少标识时跳过记录。本项目在应用相机前核对清单和当前选择，可防止把一组合法资产的结果记到另一场景名下。[论文 §4–5](https://arxiv.org/html/2406.17345v2) · [汇总代码](https://github.com/nerfbaselines/nerfbaselines/blob/cde53bda36e65985ca15c79957725a9054fb55b4/nerfbaselines/results.py#L239-L255) · [错配验证](LOAD-CANCEL.md#清单与所选场景错配2026-12-04)
+
+gsplat 在 2026-05-13 的主线提交中按所选场景和迭代目录定位 ZIP 内的 PLY，找不到对应路径就停止。该脚本晚于 v1.5.3（2025-07-04，Apache-2.0）。PlayCanvas SplatTransform v3.13.1（2026-12-02，MIT）的 SOG 读取器则按元数据中的文件名读取位置和旋转纹理。若将来引入 SOG，仍需在外层场景与其相机之间保留相同校验。此次核对发生在 JavaScript 发起模型请求前，只在 Chromium / WebGL2 实测，未测试 WebGPU、原生 Metal 或 CUDA。[gsplat 提交与实现](https://github.com/nerfstudio-project/gsplat/blob/622fbfbbe9516f0645f2b991c11f237e7b1bcd35/examples/download_3dgs_paper_scenes.py#L174-L224) · [gsplat 发行说明](https://github.com/nerfstudio-project/gsplat/releases/tag/v1.5.3) · [SplatTransform 发行说明](https://github.com/playcanvas/splat-transform/releases/tag/v3.13.1) · [SOG 读取器](https://github.com/playcanvas/splat-transform/blob/v3.13.1/src/lib/readers/read-sog.ts#L175-L192)
 
 ## 2026-12-03 · 图形设备创建与场景加载
 

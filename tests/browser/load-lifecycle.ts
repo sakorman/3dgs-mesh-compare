@@ -96,6 +96,23 @@ button.onclick = async () => {
     }
   };
   try {
+    await run("wrong scene metadata", async (viewer) => {
+      let modelRequests = 0;
+      let cameraChanges = 0;
+      viewer.setView = () => { cameraChanges++; };
+      window.fetch = (input, init) => {
+        if (urlOf(input).endsWith("/pipes/scene.json"))
+          return originalFetch("/scenes/office/scene.json", init);
+        modelRequests++;
+        return Promise.reject(new Error("Unexpected model request"));
+      };
+      const outcome = await observed(viewer.load("pipes"));
+      return {
+        passed: "error" in outcome && outcome.error.includes("场景清单与所选场景不符") &&
+          cameraChanges === 0 && modelRequests === 0 && !viewer.data && !viewer.loadTimings,
+        cameraChanges, modelRequests,
+      };
+    });
     await run("late metadata", async (viewer) => {
       const ready = gate(),
         resume = gate();
@@ -176,9 +193,12 @@ button.onclick = async () => {
     await run("one model fails after the other parsed", async (viewer) => {
       const parsed = gate();
       let captured: THREE.Group | undefined;
+      let images: ImageBitmap[] = [];
       GLTFLoader.prototype.parseAsync = async function (data, path) {
         const gltf = await originalParse.call(this, data, path);
         captured = gltf.scene;
+        // Disposal clears Texture.source.data. Keep the original bitmap references for inspection.
+        images = bitmapList(captured);
         parsed.release();
         return gltf;
       };
@@ -193,7 +213,6 @@ button.onclick = async () => {
       const failedTraceAbsent = !viewer.loadTimings;
       await parsed.promise;
       await Promise.resolve();
-      const images = bitmapList(captured!);
       const open = images.filter((image) => image.width > 0).length;
       // Close references kept for baseline inspection after counting them.
       if (open) disposeMeshResources(captured!);
