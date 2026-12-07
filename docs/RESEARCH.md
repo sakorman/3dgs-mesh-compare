@@ -2,6 +2,12 @@
 
 查阅日期：2026-12-07。以下区分已验证的应用改进与尚未验证收益的研究候选。
 
+## 2026-12-07 · 大文件的浏览器缓存与首个画面
+
+Chromium 156.0.8078.4（BSD-3-Clause）的内存 HTTP 缓存实现按物理内存确定默认容量，最多 50 MiB。其单文件上限为缓存容量的八分之一，写入超限会失败。该机制与临时上下文里两个 47–62 MiB 的 gzip PLY 均重传、较小的 GLB 均命中相符。实测记录了网络传输和缓存命中，未直接读取浏览器内部拒绝缓存的原因。[容量和单文件上限](https://github.com/chromium/chromium/blob/156.0.8078.4/net/disk_cache/memory/mem_backend_impl.cc#L35-L55) · [单文件计算](https://github.com/chromium/chromium/blob/156.0.8078.4/net/disk_cache/memory/mem_backend_impl.cc#L117-L119) · [写入判断](https://github.com/chromium/chromium/blob/156.0.8078.4/net/disk_cache/memory/mem_entry_impl.cc#L440-L448) · [线上记录](LOAD-TIMING.md#github-pages-实际传输与切回场景)
+
+Spark 2.4.0（2026-10-20，MIT）的分页读取支持独立块 URL 和 HTTP Range。2026-10-16 的提交公开了可替换的取块接口。Koo 等的预印本（2026-11-24，arXiv 非独占分发许可）在附录 E 将按带宽建模的到达时间与实测处理时间组合。这里用真实响应和 WebGL2 画布可见时间建立完整场景基线。分块缓存和部分模型首帧仍待独立验证，WebGPU、原生 Metal 与 CUDA 未测。[Spark 提交](https://github.com/sparkjsdev/spark/commit/9f541e0fdad4278d45e912bd8e15f3105144c7ca) · [发行说明](https://github.com/sparkjsdev/spark/releases/tag/v2.4.0) · [取块实现](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/PagedSplatsFetcher.ts#L70-L139) · [论文附录 E](https://arxiv.org/html/2611.32628v1)
+
 ## 2026-12-07 · 相同 PLY 的整文件压缩
 
 libdeflate 1.27 于 2026-12-01 发布，采用 MIT 许可。11-27 的提交合并了 10–12 级压缩器的初始化，12 级的匹配搜索深度为 300。作者报告的版本间加速取决于 CPU、编译器和输入。对本项目的假设是，离线改变 DEFLATE 匹配选择可以减小传输文件，浏览器可沿用现有 gzip 解码路径。两个默认 PLY 的实际节省均低于 0.3%。[发行说明](https://github.com/ebiggers/libdeflate/blob/v1.27/NEWS.md) · [提交](https://github.com/ebiggers/libdeflate/commit/03e9acfc3ab5e80d965b64b9190be20a9c7bafed) · [本地对照](PLY-SHUFFLE.md#只替换-gzip-编码器)

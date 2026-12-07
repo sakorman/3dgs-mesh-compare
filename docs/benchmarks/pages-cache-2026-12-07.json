@@ -1,0 +1,428 @@
+{
+  "url": "https://sakorman.github.io/3dgs-mesh-compare/benchmark.html",
+  "pagesCommit": "f19b1e6da98ae63b90e46ba83c579d19eaf9766b",
+  "chromium": "156.0.8078.4",
+  "device": "Apple M5",
+  "viewportCssPx": [1440, 1000],
+  "deviceScaleFactor": 1,
+  "profiles": [
+    {
+      "profile": "non-persistent",
+      "startedUtc": "2026-12-07T02:12:00.324Z",
+      "samples": [
+        {
+          "scene": "pipes",
+          "origin": "navigationStart",
+          "originMs": 0,
+          "canvasesShownMs": 49297.5,
+          "screenshotCompletedByMs": 49464.8,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 2633.8, "endMs": 3081.7, "firstByteMs": 3080.9, "transferSize": 5440, "encodedBodySize": 5140, "decodedBodySize": 20240, "deliveryType": "", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 3088.3, "endMs": 49037.9, "firstByteMs": 7858.8, "transferSize": 64844096, "encodedBodySize": 64843796, "decodedBodySize": 64843796, "deliveryType": "", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 3088.5, "endMs": 4978.4, "firstByteMs": 3969.6, "transferSize": 2828020, "encodedBodySize": 2827720, "decodedBodySize": 6230620, "deliveryType": "", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "pipes",
+            "createdAt": "2026-12-07T02:12:02.950Z",
+            "totalMs": 46668.1,
+            "spans": [
+              {"stage": "metadata", "startMs": 7.5, "endMs": 458.2, "durationMs": 450.7},
+              {"stage": "gaussianReadDecode", "startMs": 463.5, "endMs": 46435.5, "durationMs": 45972},
+              {"stage": "meshRead", "startMs": 463.7, "endMs": 2371.9, "durationMs": 1908.2},
+              {"stage": "meshParse", "startMs": 2372, "endMs": 2393.8, "durationMs": 21.8},
+              {"stage": "gaussianInitialize", "startMs": 46435.6, "endMs": 46564.7, "durationMs": 129.1},
+              {"stage": "settle", "startMs": 46564.8, "endMs": 46668.1, "durationMs": 103.3}
+            ],
+            "resolution": [768, 505],
+            "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/pipes/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 5482, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 2829520, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "4", "edgeCache": "MISS", "cdpEncodedBytes": 64879962, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["4616f661aae74a78303fa118c6acf993193f83ebc0f0fbb2d3097f15be7413b4", "f5cb90460119f11d22027123adee2e2d299f8100f197a77e05993c8757b89a25"]
+        },
+        {
+          "scene": "office",
+          "origin": "click",
+          "originMs": 49512.3,
+          "canvasesShownMs": 37272.3,
+          "screenshotCompletedByMs": 37416.7,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1.1, "endMs": 379.1, "firstByteMs": 378.3, "transferSize": 8253, "encodedBodySize": 7953, "decodedBodySize": 34113, "deliveryType": "", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 415.4, "endMs": 37008.2, "firstByteMs": 3713.4, "transferSize": 49051060, "encodedBodySize": 49050760, "decodedBodySize": 49050760, "deliveryType": "", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 415.5, "endMs": 3710.8, "firstByteMs": 1706.5, "transferSize": 5026087, "encodedBodySize": 5025787, "decodedBodySize": 12294160, "deliveryType": "", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "office",
+            "createdAt": "2026-12-07T02:12:49.838Z",
+            "totalMs": 37271.2,
+            "spans": [
+              {"stage": "metadata", "startMs": 0.9, "endMs": 380.3, "durationMs": 379.4},
+              {"stage": "gaussianReadDecode", "startMs": 415.1, "endMs": 37025.3, "durationMs": 36610.2},
+              {"stage": "meshRead", "startMs": 415.3, "endMs": 3741.7, "durationMs": 3326.4},
+              {"stage": "meshParse", "startMs": 3741.7, "endMs": 3771.8, "durationMs": 30.1},
+              {"stage": "gaussianInitialize", "startMs": 37025.3, "endMs": 37136.6, "durationMs": 111.3},
+              {"stage": "settle", "startMs": 37136.6, "endMs": 37271.2, "durationMs": 134.6}
+            ],
+            "resolution": [768, 500],
+            "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/office/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 8208, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "1", "edgeCache": "MISS", "cdpEncodedBytes": 5028899, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "3", "edgeCache": "MISS", "cdpEncodedBytes": 49078197, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["8a356678bd77213a8054ecdb2d5e3decbea470b20ec785fa382f497eb5191e88", "27948bfe16a9b51806d9df0c177e8aeed5158909e93ab3f707f367bfd6091a36"]
+        },
+        {
+          "scene": "pipes",
+          "origin": "click",
+          "originMs": 86978.5,
+          "canvasesShownMs": 64119.6,
+          "screenshotCompletedByMs": 64265,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1.7, "endMs": 2.1, "firstByteMs": 1.9, "transferSize": 0, "encodedBodySize": 5140, "decodedBodySize": 20240, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 10.5, "endMs": 63883.8, "firstByteMs": 348.7, "transferSize": 64844096, "encodedBodySize": 64843796, "decodedBodySize": 64843796, "deliveryType": "", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 10.6, "endMs": 19.7, "firstByteMs": 10.8, "transferSize": 0, "encodedBodySize": 2827720, "decodedBodySize": 6230620, "deliveryType": "cache", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "pipes",
+            "createdAt": "2026-12-07T02:13:27.304Z",
+            "totalMs": 64118.9,
+            "spans": [
+              {"stage": "metadata", "startMs": 1.5, "endMs": 7.5, "durationMs": 6},
+              {"stage": "gaussianReadDecode", "startMs": 10.2, "endMs": 63891.8, "durationMs": 63881.6},
+              {"stage": "meshRead", "startMs": 10.4, "endMs": 25.1, "durationMs": 14.7},
+              {"stage": "meshParse", "startMs": 25.1, "endMs": 34.6, "durationMs": 9.5},
+              {"stage": "gaussianInitialize", "startMs": 63891.8, "endMs": 64013.6, "durationMs": 121.8},
+              {"stage": "settle", "startMs": 64013.7, "endMs": 64118.9, "durationMs": 105.2}
+            ],
+            "resolution": [768, 505],
+            "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/pipes/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "0", "edgeCache": "HIT", "cdpEncodedBytes": 64880081, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["4616f661aae74a78303fa118c6acf993193f83ebc0f0fbb2d3097f15be7413b4", "f5cb90460119f11d22027123adee2e2d299f8100f197a77e05993c8757b89a25"]
+        },
+        {
+          "scene": "office",
+          "origin": "click",
+          "originMs": 151290.8,
+          "canvasesShownMs": 92421.2,
+          "screenshotCompletedByMs": 92565.3,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1.8, "endMs": 2.2, "firstByteMs": 2.1, "transferSize": 0, "encodedBodySize": 7953, "decodedBodySize": 34113, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 10.5, "endMs": 36, "firstByteMs": 11, "transferSize": 0, "encodedBodySize": 5025787, "decodedBodySize": 12294160, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 10.5, "endMs": 92158.5, "firstByteMs": 3104, "transferSize": 49051060, "encodedBodySize": 49050760, "decodedBodySize": 49050760, "deliveryType": "", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "office",
+            "createdAt": "2026-12-07T02:14:31.616Z",
+            "totalMs": 92420.3,
+            "spans": [
+              {"stage": "metadata", "startMs": 1.5, "endMs": 6.9, "durationMs": 5.4},
+              {"stage": "gaussianReadDecode", "startMs": 10.2, "endMs": 92176.1, "durationMs": 92165.9},
+              {"stage": "meshRead", "startMs": 10.3, "endMs": 50.7, "durationMs": 40.4},
+              {"stage": "meshParse", "startMs": 50.7, "endMs": 77.5, "durationMs": 26.8},
+              {"stage": "gaussianInitialize", "startMs": 92176.4, "endMs": 92288.5, "durationMs": 112.1},
+              {"stage": "settle", "startMs": 92288.5, "endMs": 92420.3, "durationMs": 131.8}
+            ],
+            "resolution": [768, 500],
+            "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/office/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "1", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "3", "edgeCache": "MISS", "cdpEncodedBytes": 49078326, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["8a356678bd77213a8054ecdb2d5e3decbea470b20ec785fa382f497eb5191e88", "27948bfe16a9b51806d9df0c177e8aeed5158909e93ab3f707f367bfd6091a36"]
+        }
+      ]
+    },
+    {
+      "profile": "persistent",
+      "startedUtc": "2026-12-07T02:16:35.561Z",
+      "samples": [
+        {
+          "scene": "pipes",
+          "origin": "navigationStart",
+          "originMs": 0,
+          "canvasesShownMs": 38644.4,
+          "screenshotCompletedByMs": 38802.5,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1296.7, "endMs": 1612.8, "firstByteMs": 1611, "transferSize": 5440, "encodedBodySize": 5140, "decodedBodySize": 20240, "deliveryType": "", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 1620.4, "endMs": 38364.7, "firstByteMs": 5881, "transferSize": 64844096, "encodedBodySize": 64843796, "decodedBodySize": 64843796, "deliveryType": "", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 1620.5, "endMs": 3261.7, "firstByteMs": 2159.3, "transferSize": 2828020, "encodedBodySize": 2827720, "decodedBodySize": 6230620, "deliveryType": "", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "pipes",
+            "createdAt": "2026-12-07T02:16:36.847Z",
+            "totalMs": 37356.2,
+            "spans": [
+              {"stage": "metadata", "startMs": 11.3, "endMs": 330.5, "durationMs": 319.2},
+              {"stage": "gaussianReadDecode", "startMs": 336.6, "endMs": 37104.6, "durationMs": 36768},
+              {"stage": "meshRead", "startMs": 337, "endMs": 1993.3, "durationMs": 1656.3},
+              {"stage": "meshParse", "startMs": 1993.3, "endMs": 2013.5, "durationMs": 20.2},
+              {"stage": "gaussianInitialize", "startMs": 37104.8, "endMs": 37247.4, "durationMs": 142.6},
+              {"stage": "settle", "startMs": 37247.5, "endMs": 37356.1, "durationMs": 108.6}
+            ],
+            "resolution": [768, 505],
+            "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/pipes/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 5533, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 2829473, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "4", "edgeCache": "MISS", "cdpEncodedBytes": 64879824, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["4616f661aae74a78303fa118c6acf993193f83ebc0f0fbb2d3097f15be7413b4", "f5cb90460119f11d22027123adee2e2d299f8100f197a77e05993c8757b89a25"]
+        },
+        {
+          "scene": "office",
+          "origin": "click",
+          "originMs": 38858.5,
+          "canvasesShownMs": 34015.1,
+          "screenshotCompletedByMs": 34204.5,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1.6, "endMs": 319.4, "firstByteMs": 316.3, "transferSize": 8253, "encodedBodySize": 7953, "decodedBodySize": 34113, "deliveryType": "", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 341.2, "endMs": 33759.8, "firstByteMs": 3574.6, "transferSize": 49051060, "encodedBodySize": 49050760, "decodedBodySize": 49050760, "deliveryType": "", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 341.4, "endMs": 3482.6, "firstByteMs": 1354.4, "transferSize": 5026087, "encodedBodySize": 5025787, "decodedBodySize": 12294160, "deliveryType": "", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "office",
+            "createdAt": "2026-12-07T02:17:14.422Z",
+            "totalMs": 34014.1,
+            "spans": [
+              {"stage": "metadata", "startMs": 1.2, "endMs": 320, "durationMs": 318.8},
+              {"stage": "gaussianReadDecode", "startMs": 340.8, "endMs": 33777.8, "durationMs": 33437},
+              {"stage": "meshRead", "startMs": 341.1, "endMs": 3514.6, "durationMs": 3173.5},
+              {"stage": "meshParse", "startMs": 3514.7, "endMs": 3539.1, "durationMs": 24.4},
+              {"stage": "gaussianInitialize", "startMs": 33777.9, "endMs": 33887.8, "durationMs": 109.9},
+              {"stage": "settle", "startMs": 33887.8, "endMs": 34014.1, "durationMs": 126.3}
+            ],
+            "resolution": [768, 500],
+            "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/office/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 8166, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "1", "edgeCache": "MISS", "cdpEncodedBytes": 5028877, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": false, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "3", "edgeCache": "MISS", "cdpEncodedBytes": 49077935, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["8a356678bd77213a8054ecdb2d5e3decbea470b20ec785fa382f497eb5191e88", "27948bfe16a9b51806d9df0c177e8aeed5158909e93ab3f707f367bfd6091a36"]
+        },
+        {
+          "scene": "pipes",
+          "origin": "click",
+          "originMs": 73120.6,
+          "canvasesShownMs": 453.9,
+          "screenshotCompletedByMs": 592,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1.8, "endMs": 2.7, "firstByteMs": 2.5, "transferSize": 0, "encodedBodySize": 5140, "decodedBodySize": 20240, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 9.9, "endMs": 191, "firstByteMs": 10.5, "transferSize": 0, "encodedBodySize": 64843796, "decodedBodySize": 64843796, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 10, "endMs": 51.6, "firstByteMs": 10.4, "transferSize": 0, "encodedBodySize": 2827720, "decodedBodySize": 6230620, "deliveryType": "cache", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "pipes",
+            "createdAt": "2026-12-07T02:17:48.741Z",
+            "totalMs": 453.1,
+            "spans": [
+              {"stage": "metadata", "startMs": 1.6, "endMs": 7.4, "durationMs": 5.8},
+              {"stage": "gaussianReadDecode", "startMs": 9.6, "endMs": 221.4, "durationMs": 211.8},
+              {"stage": "meshRead", "startMs": 9.8, "endMs": 200.7, "durationMs": 190.9},
+              {"stage": "meshParse", "startMs": 200.7, "endMs": 240.7, "durationMs": 40},
+              {"stage": "gaussianInitialize", "startMs": 221.5, "endMs": 348.6, "durationMs": 127.1},
+              {"stage": "settle", "startMs": 348.7, "endMs": 453.1, "durationMs": 104.4}
+            ],
+            "resolution": [768, 505],
+            "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/pipes/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "4", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["4616f661aae74a78303fa118c6acf993193f83ebc0f0fbb2d3097f15be7413b4", "f5cb90460119f11d22027123adee2e2d299f8100f197a77e05993c8757b89a25"]
+        },
+        {
+          "scene": "office",
+          "origin": "click",
+          "originMs": 73753.7,
+          "canvasesShownMs": 388.2,
+          "screenshotCompletedByMs": 539.4,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1, "endMs": 1.6, "firstByteMs": 1.5, "transferSize": 0, "encodedBodySize": 7953, "decodedBodySize": 34113, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 10.2, "endMs": 140.5, "firstByteMs": 10.7, "transferSize": 0, "encodedBodySize": 49050760, "decodedBodySize": 49050760, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 10.2, "endMs": 156.7, "firstByteMs": 10.9, "transferSize": 0, "encodedBodySize": 5025787, "decodedBodySize": 12294160, "deliveryType": "cache", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "office",
+            "createdAt": "2026-12-07T02:17:49.373Z",
+            "totalMs": 387.3,
+            "spans": [
+              {"stage": "metadata", "startMs": 0.8, "endMs": 7.6, "durationMs": 6.8},
+              {"stage": "gaussianReadDecode", "startMs": 10, "endMs": 158, "durationMs": 148},
+              {"stage": "meshRead", "startMs": 10.1, "endMs": 181.2, "durationMs": 171.1},
+              {"stage": "gaussianInitialize", "startMs": 158, "endMs": 259.1, "durationMs": 101.1},
+              {"stage": "meshParse", "startMs": 181.2, "endMs": 205.3, "durationMs": 24.1},
+              {"stage": "settle", "startMs": 259.2, "endMs": 387.3, "durationMs": 128.1}
+            ],
+            "resolution": [768, 500],
+            "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/office/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "3", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "1", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["8a356678bd77213a8054ecdb2d5e3decbea470b20ec785fa382f497eb5191e88", "27948bfe16a9b51806d9df0c177e8aeed5158909e93ab3f707f367bfd6091a36"]
+        }
+      ]
+    },
+    {
+      "profile": "persistent-reopened",
+      "startedUtc": "2026-12-07T02:18:12.327Z",
+      "samples": [
+        {
+          "scene": "pipes",
+          "origin": "navigationStart",
+          "originMs": 0,
+          "canvasesShownMs": 552.2,
+          "screenshotCompletedByMs": 709.4,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 44.8, "endMs": 45.5, "firstByteMs": 45.4, "transferSize": 0, "encodedBodySize": 5140, "decodedBodySize": 20240, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 86.4, "endMs": 278.2, "firstByteMs": 87, "transferSize": 0, "encodedBodySize": 64843796, "decodedBodySize": 64843796, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 86.5, "endMs": 128.7, "firstByteMs": 87.1, "transferSize": 0, "encodedBodySize": 2827720, "decodedBodySize": 6230620, "deliveryType": "cache", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "pipes",
+            "createdAt": "2026-12-07T02:18:12.365Z",
+            "totalMs": 511.9,
+            "spans": [
+              {"stage": "metadata", "startMs": 7.7, "endMs": 47, "durationMs": 39.3},
+              {"stage": "gaussianReadDecode", "startMs": 49.5, "endMs": 269.7, "durationMs": 220.2},
+              {"stage": "meshRead", "startMs": 50.9, "endMs": 252.9, "durationMs": 202},
+              {"stage": "meshParse", "startMs": 252.9, "endMs": 286.4, "durationMs": 33.5},
+              {"stage": "gaussianInitialize", "startMs": 269.8, "endMs": 403.9, "durationMs": 134.1},
+              {"stage": "settle", "startMs": 403.9, "endMs": 511.9, "durationMs": 108}
+            ],
+            "resolution": [768, 505],
+            "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/pipes/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "4", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/pipes/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["4616f661aae74a78303fa118c6acf993193f83ebc0f0fbb2d3097f15be7413b4", "f5cb90460119f11d22027123adee2e2d299f8100f197a77e05993c8757b89a25"]
+        },
+        {
+          "scene": "office",
+          "origin": "click",
+          "originMs": 761.8,
+          "canvasesShownMs": 407.5,
+          "screenshotCompletedByMs": 556.6,
+          "bundle": "main-CoWJMXcx.js",
+          "resources": [
+            {"name": "scene.json", "startMs": 1.7, "endMs": 2.6, "firstByteMs": 2.4, "transferSize": 0, "encodedBodySize": 7953, "decodedBodySize": 34113, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "gaussians.ply.gz", "startMs": 20.4, "endMs": 162.1, "firstByteMs": 21.2, "transferSize": 0, "encodedBodySize": 49050760, "decodedBodySize": 49050760, "deliveryType": "cache", "protocol": "h2"},
+            {"name": "mesh.glb", "startMs": 20.4, "endMs": 180.4, "firstByteMs": 21.3, "transferSize": 0, "encodedBodySize": 5025787, "decodedBodySize": 12294160, "deliveryType": "cache", "protocol": "h2"}
+          ],
+          "loading": {
+            "schemaVersion": 1,
+            "scene": "office",
+            "createdAt": "2026-12-07T02:18:13.091Z",
+            "totalMs": 406.5,
+            "spans": [
+              {"stage": "metadata", "startMs": 1.6, "endMs": 7.1, "durationMs": 5.5},
+              {"stage": "gaussianReadDecode", "startMs": 20.1, "endMs": 178.8, "durationMs": 158.7},
+              {"stage": "meshRead", "startMs": 20.3, "endMs": 203.4, "durationMs": 183.1},
+              {"stage": "gaussianInitialize", "startMs": 178.9, "endMs": 282.4, "durationMs": 103.5},
+              {"stage": "meshParse", "startMs": 203.4, "endMs": 224.9, "durationMs": 21.5},
+              {"stage": "settle", "startMs": 282.5, "endMs": 406.5, "durationMs": 124}
+            ],
+            "resolution": [768, 500],
+            "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+            "visibility": "foreground",
+            "cache": "uncontrolled",
+            "scope": "scene-load-to-settled-submission",
+            "execution": "parallel-model-loading"
+          },
+          "photo": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "cdp": [
+            {"path": "/3dgs-mesh-compare/scenes/office/scene.json", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "0", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/gaussians.ply.gz", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "identity", "age": "3", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false},
+            {"path": "/3dgs-mesh-compare/scenes/office/mesh.glb", "status": 200, "protocol": "h2", "fromDiskCache": true, "fromServiceWorker": false, "cacheControl": "max-age=600", "contentEncoding": "gzip", "age": "1", "edgeCache": "MISS", "cdpEncodedBytes": 0, "servedFromCache": false}
+          ],
+          "referenceCropSha256": ["8a356678bd77213a8054ecdb2d5e3decbea470b20ec785fa382f497eb5191e88", "27948bfe16a9b51806d9df0c177e8aeed5158909e93ab3f707f367bfd6091a36"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-07 · 线上场景切换与浏览器缓存
+
+- 在 GitHub Pages 实测，临时 Chromium 上下文切回管道房和办公室时分别重传 64.84 MB 和 49.05 MB 高斯文件。两次切回的清单与 Mesh 均命中缓存。[缓存实现](https://github.com/chromium/chromium/blob/156.0.8078.4/net/disk_cache/memory/mem_backend_impl.cc#L117-L119)
+- 持久化配置切回两场景均复用磁盘缓存，双视图分别在 0.454 秒和 0.388 秒可见。重启同一配置后也命中缓存。[分段计时与复现](docs/LOAD-TIMING.md#github-pages-实际传输与切回场景)
+- 10 次加载的标定视角截图共核对 20 处模型区域，均匹配本地基线。每个条件各一次，带宽与 CDN 未控制。[原始样本](docs/benchmarks/pages-cache-2026-12-07.json) · [渐进显示时间研究](https://arxiv.org/html/2611.32628v1)
+
 ## 2026-12-07 · 原始 PLY 的 gzip 编码器对照
 
 - 用 libdeflate 1.27 级别 12 重新压缩相同 PLY，管道房减少 149,073 字节（0.23%），办公室减少 126,726 字节（0.26%）。两份发布文件继续使用现有编码。[编码实现](https://github.com/ebiggers/libdeflate/blob/v1.27/lib/deflate_compress.c#L4290-L4322)
