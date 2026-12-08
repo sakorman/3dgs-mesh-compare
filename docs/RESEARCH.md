@@ -1,6 +1,12 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-07。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-08。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-08 · 可缓存的文件与可显示的首批数据
+
+Spark 2.4.0（2026-10-20 发布，MIT）先从 RAD 头取得块索引，再按文件名或字节范围读取指定块，交给 Worker 解码该块的 LoD 数据。10-16 合入的接口允许替换取块方式。若要减少首次可见前的下载量，候选产物应能单独解码首批可见高斯。把现有 gzip 每 4 MiB 切开仍须按顺序读完整个压缩流。[发行说明](https://github.com/sparkjsdev/spark/releases/tag/v2.4.0) · [接口提交](https://github.com/sparkjsdev/spark/commit/9f541e0fdad4278d45e912bd8e15f3105144c7ca) · [索引与解码](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/PagedSplats.ts#L149-L235)
+
+LapisGS 使用可渲染的基础层和后续增强层。后续对照可固定首批字节预算，逐个留出视角报告首次可见时与完整加载后的 PSNR/SSIM。论文 v2 发布于 2025-02-10，采用 arXiv 非独占分发许可。作者训练流程依赖 CUDA，仓库同时保留 MIT 和原始 3DGS 许可证。本项目此次实测覆盖 Chromium 的 HTTP 缓存与 WebGL2 查看器，WebGPU、原生 Metal、CUDA 和分层画质仍待验证。[论文 §3](https://arxiv.org/html/2408.14823v2) · [作者实现与许可](https://github.com/nus-vv-streams/lapis-gs/tree/d302c3508593423c69b5debd617a8646a43f77de) · [本地分块结果](LOAD-TIMING.md#4-mib-分块与临时缓存)
 
 ## 2026-12-07 · 大文件的浏览器缓存与首个画面
 

@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-08 · 4 MiB 分块未减少场景切回流量
+
+- 在本机 Chromium 临时会话中，两组场景往返共发出 56 个切回请求，高斯分块全部重传。立即重读办公室末块则两次都命中缓存。[逐次记录](docs/benchmarks/ply-chunk-cache-2026-12-08.json)
+- 管道房切回的双模型就绪时间从整文件的 402–420 ms 变为串行分块的 469–479 ms，办公室从 364–366 ms 变为 431–433 ms。每个条件各两次，公网未测。保留整文件。[实验方法](docs/LOAD-TIMING.md#4-mib-分块与临时缓存)
+- 六个留出视角的 PSNR、SSIM 及两场景拖动后的双栏画面均匹配。下一项候选是能独立显示的首批数据。[Spark 分页解码](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/PagedSplats.ts#L190-L235) · [LapisGS 论文](https://arxiv.org/html/2408.14823v2)
+
 ## 2026-12-07 · 线上场景切换与浏览器缓存
 
 - 在 GitHub Pages 实测，临时 Chromium 上下文切回管道房和办公室时分别重传 64.84 MB 和 49.05 MB 高斯文件。两次切回的清单与 Mesh 均命中缓存。[缓存实现](https://github.com/chromium/chromium/blob/156.0.8078.4/net/disk_cache/memory/mem_backend_impl.cc#L117-L119)

@@ -103,3 +103,39 @@ performance.getEntriesByType("resource")
 ```
 
 精确记录可见时间时，在文档脚本运行前安装 MutationObserver，等待 `#status` 出现“加载完成”、`#viewports` 移除 `awaiting-scene` 且两张画布均可见。首次取导航起点，切换时取捕获阶段的场景按钮点击时间。逐次记录、加载各阶段与画面摘要见[原始数据](benchmarks/pages-cache-2026-12-07.json)。
+
+## 4 MiB 分块与临时缓存
+
+把原始 gzip 切成能分别缓存的小文件，临时 Chromium 仍在切回两场景时下载全部高斯数据。两组分块实验各产生 28 个切回请求，服务器收到了全部 56 个请求。每组第四次加载结束后，立即重读办公室末块（2,913,416 B）均命中缓存，服务器收到 0 个请求。单块可以复用，但两个完整场景轮流读取时没有节省流量。[逐次计时、字节与画面摘要](benchmarks/ply-chunk-cache-2026-12-08.json)
+
+每格给出同条件两次观测的范围。正文只计服务器实际发送的高斯文件或分块，不含响应头、GLB 和参考照片。就绪时间取评测页的 `loading.totalMs`，截止两侧首帧排序稳定并提交绘制。
+
+| 访问 | 高斯正文（两种方式每次） | 请求数（整文件 / 分块） | 整文件就绪（ms） | 分块就绪（ms） |
+| --- | ---: | ---: | ---: | ---: |
+| 管道房首次进入 | 64,843,796 B | 1 / 16 | 467–507 | 512–522 |
+| 办公室首次切入 | 49,050,760 B | 1 / 12 | 365–407 | 431–433 |
+| 管道房切回 | 64,843,796 B | 1 / 16 | 402–420 | 469–479 |
+| 办公室切回 | 49,050,760 B | 1 / 12 | 364–366 | 431–433 |
+
+**复现条件。** 以 `69f462e` 的生产构建运行 `benchmark.html`。使用本地 HTTP/1.1，所有响应设为 `Cache-Control: public,max-age=600`。GLB、页面脚本及清单使用 HTTP gzip。高斯文件保留自身的 gzip 容器。按整文件、分块、分块、整文件的次序串行启动四个全新 Chromium 156.0.8078.4 进程，各建一个临时上下文，视口 1440 × 1000、DPR 1，保持前台和默认 HTTP 缓存。每次依次加载管道房、办公室、管道房、办公室，每步等双栏就绪后再切换。办公室首次切入时页面脚本和渲染器已经初始化。
+
+分块服务按场景使用固定 URL `piece-0.bin`、`piece-1.bin` 等。第 *i* 个响应取原 gzip 字节区间 `[i × 4194304, min((i + 1) × 4194304, 文件大小))`。页面在现有 PLY 读取入口用以下响应替代整文件。`fileURL` 是原 gzip 的绝对 URL，`count` 在管道房和办公室分别取 16 和 12。分块均走浏览器原生 HTTP 缓存，按序获取。
+
+```js
+function chunkedResponse(fileURL, count, signal) {
+  let index = 0;
+  return new Response(new ReadableStream({
+    async pull(controller) {
+      const url = new URL(`piece-${index}.bin`, fileURL);
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error(String(response.status));
+      controller.enqueue(new Uint8Array(await response.arrayBuffer()));
+      if (++index === count) controller.close();
+    }
+  }));
+}
+```
+
+服务器请求计数与 Resource Timing 的非零 `transferSize` 请求数逐次相符。切回时，包含逐块接收、展开与收集的 `gaussianReadDecode` 在管道房从 193–198 ms 变为 252–253 ms，在办公室从 145–146 ms 变为 214–217 ms。该实现等待每块的 `arrayBuffer()` 完成后再交给解码器。差值包含额外请求、缓冲和解码等待。公网时延、并行取块、浏览器内部淘汰顺序及显示器实际呈现时刻均未测量。
+
+**完整性与画质。** 两份 gzip 的分块按序拼回后均匹配发布清单的 SHA-256，展开后分别为 70,801,551 和 54,618,559 字节。16 次加载的两侧标定视角画布 PNG 摘要均与同场景整文件匹配。首组整文件和分块还分别核对了管道房的 2 个留出视角（768 × 505）、办公室的 4 个留出视角（768 × 500），3DGS 和 Mesh 逐视角的 PSNR、SSIM 与 MAE 全部相同。进入漫游后从高斯画布中心拖动 32 × 10 CSS 像素，两场景的双栏画面摘要也匹配。

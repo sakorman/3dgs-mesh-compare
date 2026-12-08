@@ -1,0 +1,566 @@
+{
+  "codeCommit": "69f462e500b5fc7fabd14d8fe374520078d25d3f",
+  "bundle": "main-CoWJMXcx.js",
+  "bundleSha256": "2b99ffac29eb2a7af769e1e0e757d6c2c84a9f81109bd30346b8df21649f7e26",
+  "environment": {
+    "date": "2026-12-08",
+    "os": "macOS 26.5.1 arm64",
+    "chromium": "156.0.8078.4",
+    "playwright": "1.64.0",
+    "viewport": [
+      1440,
+      1000
+    ],
+    "dpr": 1,
+    "transport": "HTTP/1.1 loopback",
+    "cacheControl": "public,max-age=600",
+    "pieceBytes": 4194304,
+    "processOrder": [
+      "whole1",
+      "parts1",
+      "parts2",
+      "whole2"
+    ]
+  },
+  "assets": {
+    "pipes": {
+      "gzipBytes": 64843796,
+      "gzipSha256": "55b311c225e5ac53a2e2c3d6e2fa2cafd228dd16c7d5d6ac56daaf9efbf76734",
+      "decodedBytes": 70801551,
+      "decodedSha256": "b716afb08b23e18feed481eb8307238da7ba0788aea705601c7c66e022a51caf",
+      "meshSha256": "c9f765c29b6c96d7dd5503c9e7d40c68c733c0aeaa12a9b47e30f143be2090ff",
+      "pieces": 16,
+      "lastPieceBytes": 1929236
+    },
+    "office": {
+      "gzipBytes": 49050760,
+      "gzipSha256": "0786facf28ff0c2d6f47e3e9f7c392823a7eb3d892cf2e41b52d1964067e6b89",
+      "decodedBytes": 54618559,
+      "decodedSha256": "0af14259673b165001a9e84f27b6e19a55e924e0432e491e9701229f1c24e276",
+      "meshSha256": "a9cef8d575f6bffc16f528a4e508d81802899dfe70779faeafc23c1cfef1abba",
+      "pieces": 12,
+      "lastPieceBytes": 2913416
+    }
+  },
+  "runs": [
+    {
+      "condition": "whole1",
+      "loads": [
+        {
+          "scene": "pipes",
+          "visit": 1,
+          "networkRequests": 1,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64844096,
+          "readyMs": 506.8,
+          "stageDurationsMs": {
+            "metadata": 18.9,
+            "gaussianReadDecode": 213.1,
+            "meshRead": 192.3,
+            "meshParse": 41.6,
+            "gaussianInitialize": 137.4,
+            "settle": 119.2
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 1,
+          "networkRequests": 1,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49051060,
+          "readyMs": 407.3,
+          "stageDurationsMs": {
+            "metadata": 14,
+            "gaussianReadDecode": 157.2,
+            "meshRead": 176.4,
+            "gaussianInitialize": 106.5,
+            "meshParse": 22.8,
+            "settle": 119.4
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        },
+        {
+          "scene": "pipes",
+          "visit": 2,
+          "networkRequests": 1,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64844096,
+          "readyMs": 420.2,
+          "stageDurationsMs": {
+            "metadata": 6.1,
+            "gaussianReadDecode": 197.5,
+            "meshRead": 105.6,
+            "meshParse": 109.8,
+            "gaussianInitialize": 122.1,
+            "settle": 90.9
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 2,
+          "networkRequests": 1,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49051060,
+          "readyMs": 363.6,
+          "stageDurationsMs": {
+            "metadata": 5.8,
+            "gaussianReadDecode": 144.9,
+            "meshRead": 158.8,
+            "gaussianInitialize": 98.8,
+            "meshParse": 21.6,
+            "settle": 111.3
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "parts1",
+      "loads": [
+        {
+          "scene": "pipes",
+          "visit": 1,
+          "networkRequests": 16,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64848596,
+          "readyMs": 521.6,
+          "stageDurationsMs": {
+            "metadata": 12.8,
+            "gaussianReadDecode": 258.7,
+            "meshRead": 19.8,
+            "meshParse": 37.3,
+            "gaussianInitialize": 126.8,
+            "settle": 108.1
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 1,
+          "networkRequests": 12,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49054360,
+          "readyMs": 433.1,
+          "stageDurationsMs": {
+            "metadata": 6.7,
+            "gaussianReadDecode": 212.8,
+            "meshRead": 44.5,
+            "meshParse": 39.2,
+            "gaussianInitialize": 90.7,
+            "settle": 116.7
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        },
+        {
+          "scene": "pipes",
+          "visit": 2,
+          "networkRequests": 16,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64848596,
+          "readyMs": 468.6,
+          "stageDurationsMs": {
+            "metadata": 6.7,
+            "meshRead": 18.8,
+            "gaussianReadDecode": 252.4,
+            "meshParse": 34.1,
+            "gaussianInitialize": 114.6,
+            "settle": 91.8
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 2,
+          "networkRequests": 12,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49054360,
+          "readyMs": 430.8,
+          "stageDurationsMs": {
+            "metadata": 6.5,
+            "meshRead": 45,
+            "gaussianReadDecode": 217.1,
+            "meshParse": 39.8,
+            "gaussianInitialize": 91.1,
+            "settle": 113.5
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        }
+      ],
+      "immediateRepeat": {
+        "url": "/scenes/office/piece-11.bin",
+        "transfer": 0,
+        "delivery": "cache",
+        "bytes": 2913416,
+        "serverCount": 0
+      }
+    },
+    {
+      "condition": "parts2",
+      "loads": [
+        {
+          "scene": "pipes",
+          "visit": 1,
+          "networkRequests": 16,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64848596,
+          "readyMs": 512.3,
+          "stageDurationsMs": {
+            "metadata": 12.1,
+            "gaussianReadDecode": 264.6,
+            "meshRead": 19.7,
+            "meshParse": 37.3,
+            "gaussianInitialize": 122.4,
+            "settle": 96.4
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 1,
+          "networkRequests": 12,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49054360,
+          "readyMs": 431.2,
+          "stageDurationsMs": {
+            "metadata": 6.5,
+            "gaussianReadDecode": 214.8,
+            "meshRead": 45.5,
+            "meshParse": 40.4,
+            "gaussianInitialize": 93,
+            "settle": 110
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        },
+        {
+          "scene": "pipes",
+          "visit": 2,
+          "networkRequests": 16,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64848596,
+          "readyMs": 479.1,
+          "stageDurationsMs": {
+            "metadata": 6.6,
+            "meshRead": 18.9,
+            "gaussianReadDecode": 252.6,
+            "meshParse": 34.1,
+            "gaussianInitialize": 116.7,
+            "settle": 100.1
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 2,
+          "networkRequests": 12,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49054360,
+          "readyMs": 433.4,
+          "stageDurationsMs": {
+            "metadata": 8.7,
+            "meshRead": 43.7,
+            "gaussianReadDecode": 213.9,
+            "meshParse": 38.6,
+            "gaussianInitialize": 91.3,
+            "settle": 112.7
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        }
+      ],
+      "immediateRepeat": {
+        "url": "/scenes/office/piece-11.bin",
+        "transfer": 0,
+        "delivery": "cache",
+        "bytes": 2913416,
+        "serverCount": 0
+      }
+    },
+    {
+      "condition": "whole2",
+      "loads": [
+        {
+          "scene": "pipes",
+          "visit": 1,
+          "networkRequests": 1,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64844096,
+          "readyMs": 467,
+          "stageDurationsMs": {
+            "metadata": 12.5,
+            "gaussianReadDecode": 203.7,
+            "meshRead": 143.5,
+            "meshParse": 73.6,
+            "gaussianInitialize": 129.4,
+            "settle": 103.8
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 1,
+          "networkRequests": 1,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49051060,
+          "readyMs": 364.6,
+          "stageDurationsMs": {
+            "metadata": 6.7,
+            "gaussianReadDecode": 141.2,
+            "meshRead": 153.7,
+            "gaussianInitialize": 97.8,
+            "meshParse": 18,
+            "settle": 112.3
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        },
+        {
+          "scene": "pipes",
+          "visit": 2,
+          "networkRequests": 1,
+          "serverBodyBytes": 64843796,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 64844096,
+          "readyMs": 402.1,
+          "stageDurationsMs": {
+            "metadata": 6.3,
+            "meshRead": 126.5,
+            "gaussianReadDecode": 192.9,
+            "meshParse": 79.2,
+            "gaussianInitialize": 116.6,
+            "settle": 80.8
+          },
+          "canvasPngSha256": [
+            "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+            "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+          ]
+        },
+        {
+          "scene": "office",
+          "visit": 2,
+          "networkRequests": 1,
+          "serverBodyBytes": 49050760,
+          "cacheHits": 0,
+          "resourceTransferSizeSum": 49051060,
+          "readyMs": 366,
+          "stageDurationsMs": {
+            "metadata": 7,
+            "gaussianReadDecode": 145.9,
+            "meshRead": 157.5,
+            "gaussianInitialize": 96.2,
+            "meshParse": 21.4,
+            "settle": 114.3
+          },
+          "canvasPngSha256": [
+            "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+            "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+          ]
+        }
+      ]
+    }
+  ],
+  "qualityAndOrbit": {
+    "compared": [
+      "whole1",
+      "parts1"
+    ],
+    "canvasOrder": [
+      "gaussian",
+      "mesh"
+    ],
+    "equal": true,
+    "scenes": {
+      "office": {
+        "scores": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.14224972070788,
+                "ssim": 0.854074841185931,
+                "mae": 19.42663628472222
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.609404955593412,
+                "ssim": 0.9030411354183728,
+                "mae": 24.478438368055556
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.281057627991563,
+                "ssim": 0.7627602027580822,
+                "mae": 36.04847569444444
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.781069172415165,
+                "ssim": 0.8361942484912689,
+                "mae": 15.425102430555556
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.953445369177004,
+              "ssim": 0.8390176069634138,
+              "mae": 23.844663194444443
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "orbitPngSha256": [
+          "3c39a850a31908d33837883368f05b26ddbc7229e0dda00a243d57ee1b6369e4",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      },
+      "pipes": {
+        "scores": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 18.7454079234687,
+                "ssim": 0.7833699625373709,
+                "mae": 23.128159378437843
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.792416915886214,
+                "ssim": 0.6784728649187745,
+                "mae": 43.79629228547855
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 16.268912419677456,
+              "ssim": 0.7309214137280726,
+              "mae": 33.46222583195819
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "orbitPngSha256": [
+          "8474ac29c28e3a9a70a57f089871409f9df0c9690b05bcaa9306041476b2d903",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      }
+    }
+  }
+}
