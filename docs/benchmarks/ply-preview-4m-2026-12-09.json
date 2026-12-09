@@ -1,0 +1,738 @@
+{
+  "baselineCommit": "2e33e0bfc1f2249cc4163b14e5dd1ad316e02066",
+  "date": "2026-12-09",
+  "platform": "macOS arm64",
+  "browser": "156.0.8078.4",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "gaussianBytesPerSecond": 8388608,
+  "serverBurstBytes": 262144,
+  "firstStageMaxGaussianBytes": 4194304,
+  "order": [
+    "direct-1",
+    "staged-1",
+    "staged-2",
+    "direct-2"
+  ],
+  "qualityPass": "quality-preview independently held first stage for measurement",
+  "source": {
+    "pipes": {
+      "sceneJsonSha256": "28ad6efb21a7567669d5df591520f5dac8a84313eb1119c42d3761ca65b0f2bf",
+      "meshSha256": "c9f765c29b6c96d7dd5503c9e7d40c68c733c0aeaa12a9b47e30f143be2090ff",
+      "full": {
+        "bytes": 64843796,
+        "sha256": "55b311c225e5ac53a2e2c3d6e2fa2cafd228dd16c7d5d6ac56daaf9efbf76734",
+        "count": 300000,
+        "decodedBytes": 70801551
+      },
+      "preview": {
+        "url": "preview.ply.gz",
+        "count": 18000,
+        "bytes": 3900052,
+        "decodedBytes": 4249550,
+        "sha256": "e77aa07b49ac895336110e62a0463b62fbf1d5d55e2afb2dc5c197c7de0a0a6d"
+      },
+      "previewPlySha256": "f5feb75c7e2761dd5b1b02452932d9fe3d320b4a3b039972ac3b38304af6e5a8"
+    },
+    "office": {
+      "sceneJsonSha256": "840e705a3e1f2223b2bac360e195ffb4eb158fe6a129dcac533c104dacdc11d2",
+      "meshSha256": "a9cef8d575f6bffc16f528a4e508d81802899dfe70779faeafc23c1cfef1abba",
+      "full": {
+        "bytes": 49050760,
+        "sha256": "0786facf28ff0c2d6f47e3e9f7c392823a7eb3d892cf2e41b52d1964067e6b89",
+        "count": 231428,
+        "decodedBytes": 54618559
+      },
+      "preview": {
+        "url": "preview.ply.gz",
+        "count": 18000,
+        "bytes": 3875326,
+        "decodedBytes": 4249550,
+        "sha256": "fccb7463920f106ea5a03da14eee9df7e7d8782ab419fea07a44127440dc24d9"
+      },
+      "previewPlySha256": "cc6dba6a2d5633054fa3fb5e4c6a03afbc5de31a76eae9606dc7b96aad0571ac"
+    }
+  },
+  "previewEncoder": {
+    "python": "3.12.14",
+    "zlib": "1.2.12",
+    "gzipLevel": 9,
+    "mtime": 0
+  },
+  "timings": [
+    {
+      "scene": "pipes",
+      "run": "direct-1",
+      "events": [
+        {
+          "countLabel": "300,000 个高斯",
+          "visibleMs": 8208.800000190735,
+          "hidden": false,
+          "paintOpportunityMs": 8218.400000572205
+        }
+      ],
+      "resources": [
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 64843796,
+          "transferSize": 64844096,
+          "startMs": 160.19999980926514,
+          "endMs": 7894
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 3049269,
+          "transferSize": 3049569,
+          "startMs": 160.30000019073486,
+          "endMs": 172.30000019073486
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 26.199999809265137,
+        "gaussianReadDecode": 7767.10000038147,
+        "meshRead": 16.100000381469727,
+        "meshParse": 17,
+        "gaussianInitialize": 156.30000019073486,
+        "settle": 115.80000019073486
+      }
+    },
+    {
+      "scene": "pipes",
+      "run": "staged-1",
+      "events": [
+        {
+          "countLabel": "18,000 个高斯",
+          "visibleMs": 745.1000003814697,
+          "hidden": false,
+          "paintOpportunityMs": 754.1999998092651,
+          "reloadMs": 754.1999998092651
+        },
+        {
+          "countLabel": "300,000 个高斯",
+          "visibleMs": 8750.60000038147,
+          "hidden": false,
+          "paintOpportunityMs": 8753.89999961853
+        }
+      ],
+      "resources": [
+        {
+          "name": "preview.ply.gz",
+          "encodedBytes": 3900052,
+          "transferSize": 3900352,
+          "startMs": 127.69999980926514,
+          "endMs": 595.8999996185303
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 3049269,
+          "transferSize": 3049569,
+          "startMs": 127.80000019073486,
+          "endMs": 141.89999961853027
+        },
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 64843796,
+          "transferSize": 64844096,
+          "startMs": 758.1000003814697,
+          "endMs": 8491.39999961853
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 3049269,
+          "transferSize": 0,
+          "startMs": 758.1999998092651,
+          "endMs": 767.8999996185303
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 2,
+        "gaussianReadDecode": 7751.300000190735,
+        "meshRead": 12.699999809265137,
+        "meshParse": 10.40000057220459,
+        "gaussianInitialize": 139.89999961853027,
+        "settle": 100.59999942779541
+      }
+    },
+    {
+      "scene": "pipes",
+      "run": "staged-2",
+      "events": [
+        {
+          "countLabel": "18,000 个高斯",
+          "visibleMs": 750,
+          "hidden": false,
+          "paintOpportunityMs": 759.2000007629395,
+          "reloadMs": 759.2000007629395
+        },
+        {
+          "countLabel": "300,000 个高斯",
+          "visibleMs": 8772.70000076294,
+          "hidden": false,
+          "paintOpportunityMs": 8775.70000076294
+        }
+      ],
+      "resources": [
+        {
+          "name": "preview.ply.gz",
+          "encodedBytes": 3900052,
+          "transferSize": 3900352,
+          "startMs": 113.70000076293945,
+          "endMs": 582.8000001907349
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 3049269,
+          "transferSize": 3049569,
+          "startMs": 113.80000019073486,
+          "endMs": 126.90000057220459
+        },
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 64843796,
+          "transferSize": 64844096,
+          "startMs": 766.1000003814697,
+          "endMs": 8500.5
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 3049269,
+          "transferSize": 0,
+          "startMs": 766.2000007629395,
+          "endMs": 777.5
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 4.5,
+        "gaussianReadDecode": 7759.400000572205,
+        "meshRead": 14.699999809265137,
+        "meshParse": 10.199999809265137,
+        "gaussianInitialize": 140.10000038146973,
+        "settle": 106.5
+      }
+    },
+    {
+      "scene": "pipes",
+      "run": "direct-2",
+      "events": [
+        {
+          "countLabel": "300,000 个高斯",
+          "visibleMs": 8121.199999809265,
+          "hidden": false,
+          "paintOpportunityMs": 8130.5
+        }
+      ],
+      "resources": [
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 64843796,
+          "transferSize": 64844096,
+          "startMs": 110.09999942779541,
+          "endMs": 7843.099999427795
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 3049269,
+          "transferSize": 3049569,
+          "startMs": 110.19999980926514,
+          "endMs": 122.89999961853027
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 16.300000190734863,
+        "gaussianReadDecode": 7755.699999809265,
+        "meshRead": 16.200000762939453,
+        "meshParse": 11.699999809265137,
+        "gaussianInitialize": 141.5,
+        "settle": 109.19999980926514
+      }
+    },
+    {
+      "scene": "office",
+      "run": "direct-1",
+      "events": [
+        {
+          "countLabel": "231,428 个高斯",
+          "visibleMs": 6262.900000572205,
+          "hidden": false,
+          "paintOpportunityMs": 6267.10000038147
+        }
+      ],
+      "resources": [
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 49050760,
+          "transferSize": 49051060,
+          "startMs": 118.5,
+          "endMs": 5967.60000038147
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 5518707,
+          "transferSize": 5519007,
+          "startMs": 118.60000038146973,
+          "endMs": 144.19999980926514
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 16.300000190734863,
+        "gaussianReadDecode": 5870.099999427795,
+        "meshRead": 32.30000019073486,
+        "meshParse": 20.899999618530273,
+        "gaussianInitialize": 120.5,
+        "settle": 149.10000038146973
+      }
+    },
+    {
+      "scene": "office",
+      "run": "staged-1",
+      "events": [
+        {
+          "countLabel": "18,000 个高斯",
+          "visibleMs": 788.8999996185303,
+          "hidden": false,
+          "paintOpportunityMs": 793,
+          "reloadMs": 793
+        },
+        {
+          "countLabel": "231,428 个高斯",
+          "visibleMs": 6918.699999809265,
+          "hidden": false,
+          "paintOpportunityMs": 6925.89999961853
+        }
+      ],
+      "resources": [
+        {
+          "name": "preview.ply.gz",
+          "encodedBytes": 3875326,
+          "transferSize": 3875626,
+          "startMs": 140.39999961853027,
+          "endMs": 604.2999992370605
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 5518707,
+          "transferSize": 5519007,
+          "startMs": 140.5,
+          "endMs": 165.19999980926514
+        },
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 49050760,
+          "transferSize": 49051060,
+          "startMs": 800,
+          "endMs": 6649.199999809265
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 5518707,
+          "transferSize": 0,
+          "startMs": 800.1999998092651,
+          "endMs": 822.0999994277954
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 5.100000381469727,
+        "gaussianReadDecode": 5872.300000190735,
+        "meshRead": 28.100000381469727,
+        "meshParse": 18.199999809265137,
+        "gaussianInitialize": 114.60000038146973,
+        "settle": 131.39999961853027
+      }
+    },
+    {
+      "scene": "office",
+      "run": "staged-2",
+      "events": [
+        {
+          "countLabel": "18,000 个高斯",
+          "visibleMs": 801.1999998092651,
+          "hidden": false,
+          "paintOpportunityMs": 809.8999996185303,
+          "reloadMs": 809.8999996185303
+        },
+        {
+          "countLabel": "231,428 个高斯",
+          "visibleMs": 6939,
+          "hidden": false,
+          "paintOpportunityMs": 6944
+        }
+      ],
+      "resources": [
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 5518707,
+          "transferSize": 5519007,
+          "startMs": 137.5,
+          "endMs": 162.39999961853027
+        },
+        {
+          "name": "preview.ply.gz",
+          "encodedBytes": 3875326,
+          "transferSize": 3875626,
+          "startMs": 137.5,
+          "endMs": 602.8000001907349
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 5518707,
+          "transferSize": 0,
+          "startMs": 817.6999998092651,
+          "endMs": 842
+        },
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 49050760,
+          "transferSize": 49051060,
+          "startMs": 817.6999998092651,
+          "endMs": 6668.099999427795
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 4.600000381469727,
+        "gaussianReadDecode": 5871.199999809265,
+        "meshRead": 30.5,
+        "meshParse": 18.100000381469727,
+        "gaussianInitialize": 115.5,
+        "settle": 134.0999994277954
+      }
+    },
+    {
+      "scene": "office",
+      "run": "direct-2",
+      "events": [
+        {
+          "countLabel": "231,428 个高斯",
+          "visibleMs": 6241.199999809265,
+          "hidden": false,
+          "paintOpportunityMs": 6244.799999237061
+        }
+      ],
+      "resources": [
+        {
+          "name": "gaussians.ply.gz",
+          "encodedBytes": 49050760,
+          "transferSize": 49051060,
+          "startMs": 115.79999923706055,
+          "endMs": 5965.299999237061
+        },
+        {
+          "name": "mesh.glb",
+          "encodedBytes": 5518707,
+          "transferSize": 5519007,
+          "startMs": 115.89999961853027,
+          "endMs": 140.5
+        }
+      ],
+      "endStageDurationsMs": {
+        "metadata": 16.09999942779541,
+        "gaussianReadDecode": 5867.199999809265,
+        "meshRead": 31.100000381469727,
+        "meshParse": 20.5,
+        "gaussianInitialize": 119.59999942779541,
+        "settle": 133.80000019073486
+      }
+    }
+  ],
+  "quality": {
+    "pipes": {
+      "full": {
+        "report": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 18.7454079234687,
+                "ssim": 0.7833699625373709,
+                "mae": 23.128159378437843
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.792416915886214,
+                "ssim": 0.6784728649187745,
+                "mae": 43.79629228547855
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 16.268912419677456,
+              "ssim": 0.7309214137280726,
+              "mae": 33.46222583195819
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbitPngSha256": [
+          "8474ac29c28e3a9a70a57f089871409f9df0c9690b05bcaa9306041476b2d903",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      },
+      "preview": {
+        "report": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 14.536057979285706,
+                "ssim": 0.6302758998353283,
+                "mae": 40.96098391089109
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 12.447786100274016,
+                "ssim": 0.6079569714493549,
+                "mae": 52.22033312706271
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 13.491922039779862,
+              "ssim": 0.6191164356423415,
+              "mae": 46.590658518976895
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "f99d11c1cf795f3f2bf1c5f1cc1543d9058afb6299645e231830064174d9a087",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbitPngSha256": [
+          "645c28736f051bca802ad2dd2a7165c1c9d5be0092ce3b072af219f703c59223",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      }
+    },
+    "office": {
+      "full": {
+        "report": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.14224972070788,
+                "ssim": 0.854074841185931,
+                "mae": 19.42663628472222
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.609404955593412,
+                "ssim": 0.9030411354183728,
+                "mae": 24.478438368055556
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.281057627991563,
+                "ssim": 0.7627602027580822,
+                "mae": 36.04847569444444
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.781069172415165,
+                "ssim": 0.8361942484912689,
+                "mae": 15.425102430555556
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.953445369177004,
+              "ssim": 0.8390176069634138,
+              "mae": 23.844663194444443
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbitPngSha256": [
+          "3c39a850a31908d33837883368f05b26ddbc7229e0dda00a243d57ee1b6369e4",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      },
+      "preview": {
+        "report": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 16.858961668608245,
+                "ssim": 0.7299021200008935,
+                "mae": 27.85470486111111
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 16.174771029910445,
+                "ssim": 0.8153426693849485,
+                "mae": 34.683527777777776
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 12.984923979630008,
+                "ssim": 0.6492673504728051,
+                "mae": 44.36987934027778
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 16.263074613025072,
+                "ssim": 0.7139380431291775,
+                "mae": 27.882941840277777
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 15.570432822793443,
+              "ssim": 0.727112545746956,
+              "mae": 33.69776345486111
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "96897c7dbd64272f813ee4454b3c0433ef2da55aee4207c03ca21d8b5fecbcbc",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbitPngSha256": [
+          "fedd2ac5d2c09c62bca5ec7e75a76d32ba10cc00ce146c5ffab335917f2c1da1",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      }
+    }
+  },
+  "screenshotOrder": [
+    "gaussian",
+    "mesh"
+  ],
+  "verifiedFullAfterPreviewEqualsDirect": true
+}

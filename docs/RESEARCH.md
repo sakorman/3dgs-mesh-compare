@@ -1,6 +1,12 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-08。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-09。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-09 · 小字节预算下保留场景覆盖
+
+PlayCanvas SplatTransform v3.13.1 于 12-02 发布（MIT）。12-01 提交所含的矩匹配实现对邻近高斯按面积与不透明度加权，合并后重新计算均值、协方差和不透明度。此次 4 MiB 基线仅按近似面积和不透明度全局选点，六个留出视角均损失细节。下一项可在同一压缩字节上限下比较局部合并的画质及离线成本，再决定是否保留预览。此次采用 CPU 选点与 WebGL2 渲染，未测 SplatTransform 的 WebGPU 路径、原生 Metal 或 CUDA。[发行说明](https://github.com/playcanvas/splat-transform/releases/tag/v3.13.1) · [提交](https://github.com/playcanvas/splat-transform/commit/da8caaf341f0d82f6f28e2f13f0321a138172398) · [合并实现](https://github.com/playcanvas/splat-transform/blob/v3.13.1/src/lib/decimate/moment-match.ts) · [场景结果](PLY-PREVIEW.md)
+
+Lee 等的 SafeguardGS（WACV 2026）讨论全局阈值可能移除一条视线上的全部有效高斯，并以逐像素贡献排名约束裁剪。预印本 v2 于 2024-11-22 发布，采用 CC BY 4.0。作者仓库于 2026-03-05 更新，运行要求 CUDA，根许可证将使用限定于非商业研究和评估。本项目只验证了全局选点的画质损失，未运行作者训练器或测量射线覆盖率。[论文](https://openaccess.thecvf.com/content/WACV2026/papers/Lee_SafeguardGS_3D_Gaussian_Primitive_Pruning_While_Avoiding_Catastrophic_Scene_Destruction_WACV_2026_paper.pdf) · [作者实现](https://github.com/ASU-ESIC-FAN-Lab/SafeguardGS/tree/539ca22e52a4acf12594433217a898bdfcdcc75c) · [代码许可](https://github.com/ASU-ESIC-FAN-Lab/SafeguardGS/blob/539ca22e52a4acf12594433217a898bdfcdcc75c/LICENSE.md)
 
 ## 2026-12-08 · 可缓存的文件与可显示的首批数据
 

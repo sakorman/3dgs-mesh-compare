@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-09 · 实测 4 MiB 高斯预览的等待时间与画质
+
+- 在本机 8 MiB/s 高斯传输限速下，两处场景的首张预览在 0.745–0.801 秒可见。随后载入完整模型，两组对照中最终就绪均比直接加载晚 0.54–0.70 秒。[逐次计时](docs/benchmarks/ply-preview-4m-2026-12-09.json)
+- 仅保留面积与不透明度权重最高的 18,000 个高斯，管道房和办公室的平均 PSNR 分别下降 2.78、3.38 dB，管线和桌椅轮廓变糊。保留现有默认模型。[同视角与漫游对照](docs/PLY-PREVIEW.md#画质代价)
+- 切回完整版后，六个留出视角的评分及两处场景的画布摘要均匹配直接加载。后续可在相同字节预算下测试局部合并。[SplatTransform 源码](https://github.com/playcanvas/splat-transform/blob/v3.13.1/src/lib/decimate/moment-match.ts) · [SafeguardGS 论文](https://arxiv.org/abs/2405.17793)
+
 ## 2026-12-08 · 4 MiB 分块未减少场景切回流量
 
 - 在本机 Chromium 临时会话中，两组场景往返共发出 56 个切回请求，高斯分块全部重传。立即重读办公室末块则两次都命中缓存。[逐次记录](docs/benchmarks/ply-chunk-cache-2026-12-08.json)
