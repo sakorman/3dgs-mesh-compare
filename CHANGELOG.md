@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-15 · 4 MiB 局部高斯合并优于全局选点
+
+- 在相同 18,000 个高斯与 ≤ 4 MiB gzip PLY 预算下，用 SplatTransform v3.13.1 均匀矩匹配合并替代全局选点，两处室内场景的平均 PSNR 由 13.49 / 15.57 dB 升至 15.63 / 19.11 dB（分别提升 2.14 / 3.54 dB），平均 SSIM 升至 0.7087 / 0.8349。[逐视角画质与漫游对照](docs/PLY-PREVIEW.md#局部高斯合并对照2026-12-15)
+- 均匀合并保留了管线、阀门、显示器与桌椅轮廓，且在两场景中均优于误差自适应合并（15.58 / 18.65 dB）；但管道房较完整 30 万高斯仍低 0.64 dB（SSIM 低 0.0222），近景文字与颗粒略柔，且受 Spark 2.4.0 限制需将超过 1 的线性不透明度截断为 logit，暂不替换默认模型。
+- 在 Apple M5 WebGL2 固定机位 160 帧 AB/BA 串行评测中，18,000 高斯均匀合并将稳态 GPU 绘制中位耗时由 5.59–5.60 ms 降至 3.51–3.64 ms（管道房）、由 4.71–4.74 ms 降至 2.47–2.49 ms（办公室），初始化由 136–142 ms / 111–114 ms 降至 23 ms / 32–34 ms。[原始样本](docs/benchmarks/ply-preview-merge-2026-12-15.json)
+- 核对 [SplatTransform v3.13.1](https://github.com/playcanvas/splat-transform/releases/tag/v3.13.1)、[Spark SOG v3 支持](https://github.com/sparkjsdev/spark/commit/7703c46720ba51a17463419c727dc955c404b160)、[Brush 瓦片求交优化](https://github.com/ArthurBrussee/brush/commit/94ee1d8fdf540fcb2eae984ac993d9699cf6594b)与 [Speedy-Splat](https://arxiv.org/abs/2412.00578)、[Coreset 剪枝](https://arxiv.org/abs/2607.02721)及[无相机剪枝论文](https://arxiv.org/abs/2603.21933)；下一步验证不隐藏预览、不重解析 Mesh 的后台完整模型接替流程。
+
 ## 2026-12-09 · 实测 4 MiB 高斯预览的等待时间与画质
 
 - 在本机 8 MiB/s 高斯传输限速下，两处场景的首张预览在 0.745–0.801 秒可见。随后载入完整模型，两组对照中最终就绪均比直接加载晚 0.54–0.70 秒。[逐次计时](docs/benchmarks/ply-preview-4m-2026-12-09.json)

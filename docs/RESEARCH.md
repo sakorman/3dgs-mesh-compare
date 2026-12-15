@@ -1,6 +1,16 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-09。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-15。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-15 · 局部高斯合并、SOG v3 不透明度与剔除/剪枝候选
+
+PlayCanvas SplatTransform v3.13.1（2026-12-02 发布，MIT，`6a750f9`）的局部矩匹配合并（`moment-match.ts` / `edge-cost-cpu.ts`）已在 pipes 与 office 18,000 高斯 / ≤ 4 MiB 预算下完成验证：均匀合并（`--decimate 18000`）在两场景均优于误差自适应合并（`--decimate-adaptive 18000`），且相对全局选点提升 2.14 / 3.54 dB PSNR、稳态 WebGL2 GPU 绘制降低约 36% / 48%。[合并与渲染实测](PLY-PREVIEW.md#局部高斯合并对照2026-12-15)
+
+Spark 主分支于 2026-12-08 合入 [PR #506（`7703c46`，MIT）](https://github.com/sparkjsdev/spark/commit/7703c46720ba51a17463419c727dc955c404b160)以支持 SOG v3。说明明确指出 Spark 尚未实现 PlayCanvas 针对不透明度 > 1（最高 1.5625）的渲染补偿，因此在解码时将超过 1 的值截断至 1。本项目使用的 Spark 仍为 v2.4.0（2026-10-20，MIT），本次局部合并使用 `--ply-inria` / `--ply-logit-opacity` 输出标准 logit 不透明度以兼容 WebGL2 渲染器；未测试 SOG v3、WebGPU、原生 Metal 或 CUDA。
+
+Brush 主分支于 2026-11-22 合入 [PR #512（`94ee1d8`，Apache-2.0）](https://github.com/ArthurBrussee/brush/commit/94ee1d8fdf540fcb2eae984ac993d9699cf6594b)，在瓦片求交中采用源自 [Speedy-Splat](https://arxiv.org/abs/2412.00578)（`arXiv:2412.00578`，v1 2024-11-30，v3 2025-08-14）的 SnugBox 与 AccuTile 算法。该优化面向计算着色器瓦片光栅化（Brush wgpu / CUDA），与本项目当前 Spark WebGL2 硬件四边形绘制路径不同，暂不移植。Gaussian Splat Lite 于 2026-11-28 发布 [v1.11.1（Apache-2.0）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/releases/tag/v1.11.1)，暴露浏览器端 RAD/SOG 转换器接口（Three.js >= 0.187.0，WebGL2/WebGPU），继续列为参考候选。
+
+纯选点剪枝论文方面，[Provable Pruning via Coresets](https://arxiv.org/abs/2607.02721)（2026-07-02，CC BY 4.0）按分辨率敏感度采样带权重子集，[Camera-Agnostic Pruning via Descriptor-Based Beta Evidence](https://arxiv.org/abs/2603.21933)（v1 2026-03-23，v3 2026-08-28，arXiv 非独占许可）仅凭 `.ply` 邻域属性估计可靠度；两者均未在本机运行，且纯选点路径不合并邻近协方差。
 
 ## 2026-12-09 · 小字节预算下保留场景覆盖
 

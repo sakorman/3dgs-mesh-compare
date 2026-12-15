@@ -1,0 +1,922 @@
+{
+  "baselineCommit": "1e38d3ee92e555c80c6ed57c996618f8de654adf",
+  "siteBuildCommit": "2e33e0bfc1f2249cc4163b14e5dd1ad316e02066",
+  "date": "2026-12-15",
+  "platform": "macOS arm64",
+  "browser": "156.0.8078.4",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "tool": {
+    "name": "@playcanvas/splat-transform",
+    "version": "3.13.1",
+    "commit": "6a750f9",
+    "flags": [
+      "-g",
+      "cpu",
+      "--ply-inria"
+    ],
+    "decimateTarget": 18000,
+    "gzip": {
+      "python": "3.12",
+      "level": 9,
+      "mtime": 0
+    }
+  },
+  "offlineDecimateSeconds": {
+    "pipes": {
+      "uniform": 11.21,
+      "adaptive": 9.9
+    },
+    "office": {
+      "uniform": 7.74,
+      "adaptive": 8.16
+    }
+  },
+  "assets": {
+    "pipes": {
+      "full": {
+        "count": 300000,
+        "bytes": 64843796,
+        "decodedBytes": 70801551,
+        "sha256": "55b311c225e5ac53a2e2c3d6e2fa2cafd228dd16c7d5d6ac56daaf9efbf76734"
+      },
+      "global": {
+        "url": "preview.ply.gz",
+        "count": 18000,
+        "bytes": 3900052,
+        "decodedBytes": 4249550,
+        "sha256": "e77aa07b49ac895336110e62a0463b62fbf1d5d55e2afb2dc5c197c7de0a0a6d"
+      },
+      "uniform": {
+        "url": "pipes-uniform-18k.ply.gz",
+        "count": 18000,
+        "bytes": 4028377,
+        "decodedBytes": 4465604,
+        "sha256": "b5bd6bf8a779e3b688eb44e9326f8c8791abb6591bda8fd4bf299dfdf4ff4ee1",
+        "rawSha256": "f43a7390e60c122ed6e966f57f250f6d9cd82c12ff525f84d6e8cd1bf78a26bb"
+      },
+      "adaptive": {
+        "url": "pipes-adaptive-18k.ply.gz",
+        "count": 18000,
+        "bytes": 4033727,
+        "decodedBytes": 4465604,
+        "sha256": "f5a638828b8c4fedfb31484af714fab005504065ec31dbe7ac1b376e287d399f",
+        "rawSha256": "9d2483a98af1a526fb5843fb50f6ef7ba8a4c416eaa04e6e6de038e360d7c6cf"
+      }
+    },
+    "office": {
+      "full": {
+        "count": 231428,
+        "bytes": 49050760,
+        "decodedBytes": 54618559,
+        "sha256": "0786facf28ff0c2d6f47e3e9f7c392823a7eb3d892cf2e41b52d1964067e6b89"
+      },
+      "global": {
+        "url": "preview.ply.gz",
+        "count": 18000,
+        "bytes": 3875326,
+        "decodedBytes": 4249550,
+        "sha256": "fccb7463920f106ea5a03da14eee9df7e7d8782ab419fea07a44127440dc24d9"
+      },
+      "uniform": {
+        "url": "office-uniform-18k.ply.gz",
+        "count": 18000,
+        "bytes": 3984505,
+        "decodedBytes": 4465604,
+        "sha256": "4fca63c5a85186985a3c221cc7930b0f5552fae3ebc0a03741027e1c8a4ea6e7",
+        "rawSha256": "147d3bbcc637b85668a845e90f28c301e751ba8afe6b0a3790544cbf6ad01a92"
+      },
+      "adaptive": {
+        "url": "office-adaptive-18k.ply.gz",
+        "count": 18000,
+        "bytes": 4035421,
+        "decodedBytes": 4465604,
+        "sha256": "6eac93594274cad06f09ded8390ead814830bb0113d4cb589404ddde2449affb",
+        "rawSha256": "eaa22bc96180153da364b726d33a149fba543367f019823dbb860eaa30f24669"
+      }
+    }
+  },
+  "quality": {
+    "pipes": {
+      "full": {
+        "report": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 18.7454079234687,
+                "ssim": 0.7833699625373709,
+                "mae": 23.128159378437843
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.792416915886214,
+                "ssim": 0.6784728649187745,
+                "mae": 43.79629228547855
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 16.268912419677456,
+              "ssim": 0.7309214137280726,
+              "mae": 33.46222583195819
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbitPngSha256": [
+          "8474ac29c28e3a9a70a57f089871409f9df0c9690b05bcaa9306041476b2d903",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      },
+      "global": {
+        "report": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 14.536057979285706,
+                "ssim": 0.6302758998353283,
+                "mae": 40.96098391089109
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 12.447786100274016,
+                "ssim": 0.6079569714493549,
+                "mae": 52.22033312706271
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 13.491922039779862,
+              "ssim": 0.6191164356423415,
+              "mae": 46.590658518976895
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "f99d11c1cf795f3f2bf1c5f1cc1543d9058afb6299645e231830064174d9a087",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbitPngSha256": [
+          "645c28736f051bca802ad2dd2a7165c1c9d5be0092ce3b072af219f703c59223",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      },
+      "uniform": {
+        "report": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 17.61260471388861,
+                "ssim": 0.7459225019894518,
+                "mae": 26.100776093234323
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.646444273009486,
+                "ssim": 0.6714548512364606,
+                "mae": 44.776996527777776
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 15.629524493449049,
+              "ssim": 0.7086886766129562,
+              "mae": 35.43888631050605
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "43f1b185ab1a29fc704c2ebead6be6bb63753c2153f2cd3158340819ad3b1b02",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbitPngSha256": [
+          "bfdee3adf47714c38cf3f5f4ff49f74b017a6418f95eea23616ab96fec6a6542",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      },
+      "adaptive": {
+        "report": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 17.63021068901348,
+                "ssim": 0.7111285733105291,
+                "mae": 26.993229166666666
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.524628563172065,
+                "ssim": 0.6539419046039072,
+                "mae": 45.13186967134214
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 15.577419626092773,
+              "ssim": 0.6825352389572181,
+              "mae": 36.0625494190044
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "ac56df79fe5ac1cdac2663ac44a8e9d7ad729cc53642971b097b7b5bbe426f27",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbitPngSha256": [
+          "baa098d9b445689d2798cf0dc675d0cbf3537a0c7694d0acb1084404eb07cdb7",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      }
+    },
+    "office": {
+      "full": {
+        "report": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.14224972070788,
+                "ssim": 0.854074841185931,
+                "mae": 19.42663628472222
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.609404955593412,
+                "ssim": 0.9030411354183728,
+                "mae": 24.478438368055556
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.281057627991563,
+                "ssim": 0.7627602027580822,
+                "mae": 36.04847569444444
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.781069172415165,
+                "ssim": 0.8361942484912689,
+                "mae": 15.425102430555556
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.953445369177004,
+              "ssim": 0.8390176069634138,
+              "mae": 23.844663194444443
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbitPngSha256": [
+          "3c39a850a31908d33837883368f05b26ddbc7229e0dda00a243d57ee1b6369e4",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      },
+      "global": {
+        "report": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 16.858961668608245,
+                "ssim": 0.7299021200008935,
+                "mae": 27.85470486111111
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 16.174771029910445,
+                "ssim": 0.8153426693849485,
+                "mae": 34.683527777777776
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 12.984923979630008,
+                "ssim": 0.6492673504728051,
+                "mae": 44.36987934027778
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 16.263074613025072,
+                "ssim": 0.7139380431291775,
+                "mae": 27.882941840277777
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 15.570432822793443,
+              "ssim": 0.727112545746956,
+              "mae": 33.69776345486111
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "96897c7dbd64272f813ee4454b3c0433ef2da55aee4207c03ca21d8b5fecbcbc",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbitPngSha256": [
+          "fedd2ac5d2c09c62bca5ec7e75a76d32ba10cc00ce146c5ffab335917f2c1da1",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      },
+      "uniform": {
+        "report": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.246741546557743,
+                "ssim": 0.8449803852604441,
+                "mae": 19.58996527777778
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 19.155691350702003,
+                "ssim": 0.9195026044771768,
+                "mae": 22.705932291666667
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.489912514629495,
+                "ssim": 0.7517236064764787,
+                "mae": 34.677958333333336
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.54510843287821,
+                "ssim": 0.8232261748644435,
+                "mae": 15.76763888888889
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 19.10936346119186,
+              "ssim": 0.8348581927696358,
+              "mae": 23.185373697916667
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "5eb860215fe3d11f5e8635a065c849248af2087bd45bb9e5f50202dcc34bf35e",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbitPngSha256": [
+          "1cb752a59c7c90691ba20e4dcb6a7d4c0f5acbbfc86b2bed7bd97044bbd58326",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      },
+      "adaptive": {
+        "report": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 19.852206293305986,
+                "ssim": 0.8126321750244733,
+                "mae": 20.564961805555555
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.922524596843417,
+                "ssim": 0.9125241831652149,
+                "mae": 23.382784722222222
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 14.836031267873775,
+                "ssim": 0.7199478285153929,
+                "mae": 37.13191579861111
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 20.98466783442431,
+                "ssim": 0.7908517002664172,
+                "mae": 16.7959609375
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.648857498111873,
+              "ssim": 0.8089889717428747,
+              "mae": 24.468905815972224
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibratedPngSha256": [
+          "8eeaf1fe86a356dc28dad20f3f43a06c628eacd58c3790c7901adc84435f0ad2",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbitPngSha256": [
+          "786d4ff98170e35cfbcd6f2cde7ec8911fc00ab0adfe1b48d11cdc4d6c3d46e9",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      }
+    }
+  },
+  "performance": {
+    "pipes": {
+      "order": [
+        "full-1",
+        "uniform-1",
+        "uniform-2",
+        "full-2"
+      ],
+      "runs": [
+        {
+          "variant": "full",
+          "rep": 1,
+          "gaussian": {
+            "cpuMedianMs": 0,
+            "cpuP95Ms": 0.10000038146972656,
+            "gpuMedianMs": 5.5887915,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.01200120012003
+          },
+          "mesh": {
+            "cpuMedianMs": 0,
+            "cpuP95Ms": 0.10000038146972656,
+            "gpuMedianMs": 0.30381199999999997,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.08405884118882
+          },
+          "loadingSpansMs": {
+            "metadata": 58.5,
+            "gaussianReadDecode": 225.5,
+            "meshRead": 42.39999961853027,
+            "meshParse": 58.39999961853027,
+            "gaussianInitialize": 141.89999961853027,
+            "settle": 107.60000038146973
+          },
+          "loadTotalMs": 554.3999996185303
+        },
+        {
+          "variant": "uniform",
+          "rep": 1,
+          "gaussian": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.19999980926513672,
+            "gpuMedianMs": 3.6441665,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.00300007500186
+          },
+          "mesh": {
+            "cpuMedianMs": 0,
+            "cpuP95Ms": 0.10000038146972656,
+            "gpuMedianMs": 0.3061245,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 119.994000299985
+          },
+          "loadingSpansMs": {
+            "metadata": 37.10000038146973,
+            "gaussianReadDecode": 18.300000190734863,
+            "meshRead": 27.700000762939453,
+            "gaussianInitialize": 23.40000057220459,
+            "meshParse": 13,
+            "settle": 97
+          },
+          "loadTotalMs": 192.89999961853027
+        },
+        {
+          "variant": "uniform",
+          "rep": 2,
+          "gaussian": {
+            "cpuMedianMs": 0,
+            "cpuP95Ms": 0.10500035285949537,
+            "gpuMedianMs": 3.5084365,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.00300007500184
+          },
+          "mesh": {
+            "cpuMedianMs": 0,
+            "cpuP95Ms": 0.10000038146972656,
+            "gpuMedianMs": 0.305708,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.00300007500189
+          },
+          "loadingSpansMs": {
+            "metadata": 36.19999980926514,
+            "gaussianReadDecode": 18.40000057220459,
+            "meshRead": 27.100000381469727,
+            "gaussianInitialize": 22.699999809265137,
+            "meshParse": 13.699999809265137,
+            "settle": 100.09999942779541
+          },
+          "loadTotalMs": 194.39999961853027
+        },
+        {
+          "variant": "full",
+          "rep": 2,
+          "gaussian": {
+            "cpuMedianMs": 0,
+            "cpuP95Ms": 0.10000038146972656,
+            "gpuMedianMs": 5.599062,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.02100367564326
+          },
+          "mesh": {
+            "cpuMedianMs": 0,
+            "cpuP95Ms": 0.19999980926513672,
+            "gpuMedianMs": 0.3044785,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 119.99400029998502
+          },
+          "loadingSpansMs": {
+            "metadata": 34.59999942779541,
+            "gaussianReadDecode": 213.5999994277954,
+            "meshRead": 38.30000019073486,
+            "meshParse": 55,
+            "gaussianInitialize": 136.19999980926514,
+            "settle": 95.30000019073486
+          },
+          "loadTotalMs": 497
+        }
+      ]
+    },
+    "office": {
+      "order": [
+        "full-1",
+        "uniform-1",
+        "uniform-2",
+        "full-2"
+      ],
+      "runs": [
+        {
+          "variant": "full",
+          "rep": 1,
+          "gaussian": {
+            "cpuMedianMs": 0.04999971389770508,
+            "cpuP95Ms": 0.10000038146972656,
+            "gpuMedianMs": 4.741312,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.00300007500189
+          },
+          "mesh": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.19999980926513672,
+            "gpuMedianMs": 0.624583,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.01200120012003
+          },
+          "loadingSpansMs": {
+            "metadata": 44.5,
+            "gaussianReadDecode": 186.20000076293945,
+            "meshRead": 44.10000038146973,
+            "meshParse": 65.69999980926514,
+            "gaussianInitialize": 111.39999961853027,
+            "settle": 152.80000019073486
+          },
+          "loadTotalMs": 512.9000005722046
+        },
+        {
+          "variant": "uniform",
+          "rep": 1,
+          "gaussian": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.10000038146972656,
+            "gpuMedianMs": 2.485187,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.08405884118879
+          },
+          "mesh": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.19999980926513672,
+            "gpuMedianMs": 0.6273120000000001,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 119.90407673860913
+          },
+          "loadingSpansMs": {
+            "metadata": 36.89999961853027,
+            "gaussianReadDecode": 18.5,
+            "meshRead": 43,
+            "gaussianInitialize": 34.29999923706055,
+            "meshParse": 23,
+            "settle": 143.19999980926514
+          },
+          "loadTotalMs": 264.1000003814697
+        },
+        {
+          "variant": "uniform",
+          "rep": 2,
+          "gaussian": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.19999980926513672,
+            "gpuMedianMs": 2.4741660000000003,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.07504690431514
+          },
+          "mesh": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.20000076293945312,
+            "gpuMedianMs": 0.627562,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 119.99400029998502
+          },
+          "loadingSpansMs": {
+            "metadata": 39.30000019073486,
+            "gaussianReadDecode": 18.699999809265137,
+            "meshRead": 41.60000038146973,
+            "gaussianInitialize": 32.19999980926514,
+            "meshParse": 22.300000190734863,
+            "settle": 144.29999923706055
+          },
+          "loadTotalMs": 266
+        },
+        {
+          "variant": "full",
+          "rep": 2,
+          "gaussian": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.19999980926513672,
+            "gpuMedianMs": 4.7105415,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 119.98500187476566
+          },
+          "mesh": {
+            "cpuMedianMs": 0.09999942779541016,
+            "cpuP95Ms": 0.19999980926513672,
+            "gpuMedianMs": 0.625291,
+            "frameMedianMs": 8.300000000000182,
+            "fps": 120.01200120012003
+          },
+          "loadingSpansMs": {
+            "metadata": 34.09999942779541,
+            "gaussianReadDecode": 179.4000005722046,
+            "meshRead": 54.39999961853027,
+            "meshParse": 63.40000057220459,
+            "gaussianInitialize": 114.40000057220459,
+            "settle": 152.20000076293945
+          },
+          "loadTotalMs": 500.6000003814697
+        }
+      ]
+    }
+  }
+}
