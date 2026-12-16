@@ -75,3 +75,29 @@
 1. 使用 Node v24.20.0 运行 `@playcanvas/splat-transform@3.13.1`（`-g cpu --ply-inria`），对 `public/scenes/{pipes,office}/gaussians.ply` 分别执行 `-d 18000` 与 `--decimate-adaptive 18000`，并以 Python zlib `compresslevel=9, mtime=0` 生成独立 gzip 预览产物。
 2. 沿用 `2e33e0b` 隔离生产的 `benchmark.html` 构建，在本地 HTTP `no-store` 服务下依次评测 `full`、`global`、`uniform`、`adaptive` 的全部留出视角及标定/自由漫游（画布中心拖动 `+32, +10` CSS px）截图。
 3. 同一页面下按 `full-1 → uniform-1 → uniform-2 → full-2` 串行采集 160 帧 AB/BA 性能指标与加载分段计时。未测受控限速网络下后台无缝接替完整版的总等待、移动设备与原生 Metal/WebGPU 渲染。
+
+## 后台完整模型接替与持续浏览对照（2026-12-16）
+
+基于前一节的均匀局部合并预览（18,000 个高斯，管道房 4,028,377 B / 办公室 3,984,505 B），在 `a85ed07` 隔离生产构建中验证“先显示并持续交互预览、后台下载完整 PLY 后原地替换”的两阶段接替流程：预览与 Mesh 就绪后保持画布可见与交互可用，后台仅请求一次完整 `gaussians.ply.gz`，不再重读 `scene.json` 或重解析 `mesh.glb`。[完整基准 JSON](benchmarks/ply-preview-handoff-2026-12-16.json)
+
+### 8 MiB/s 受控加载计时（ABBA 串行对照）
+
+在 Chromium 156.0.8078.4（Apple M5 WebGL2，视口 1440 × 1000，DPR 1，高斯响应按 8 MiB/s、256 KiB 突发限速）下按 `direct-1 → handoff-1 → handoff-2 → direct-2` 串行测量：
+
+| 场景与方式 | 直接加载完整模型（#1 / #2） | 后台接替：预览可见（#1 / #2） | 后台接替：完整模型就绪（#1 / #2） | 相对直接加载的最终差值 |
+| --- | ---: | ---: | ---: | ---: |
+| 管道房 | 8.11 / 8.14 s | **0.764 / 0.746 s** | 8.71 / 8.68 s | +0.55–0.60 s |
+| 办公室 | 6.25 / 6.25 s | **0.772 / 0.789 s** | 6.80 / 6.81 s | +0.55–0.56 s |
+
+- **消除中断与重复解析**：服务端确认 `handoff` 每次仅请求 1 次 `scene.json` 和 1 次 `mesh.glb`（2026-12-09 整页重载方案为 2 次）。整个接替过程中画布从未进入 `awaiting-scene` 隐藏状态。
+- **持续浏览与镜头保持**：在两场景预览就绪后、完整模型仍在后台下载期间开启「自由查看」并拖动画布（`+32, +10` CSS px），每 50 ms 采样均观测到 0 次黑屏（`blankSamples = 0`）；后台完整模型接替后保持当前自由观察机位原地锐化，未重置相机或跳变（见下图）。
+- **切出取消与画质一致性**：在管道房后台下载完整版途中切换至办公室时，管道房 `gaussians.ply.gz` 在发送 3,670,016 / 64,843,796 B 后提前关闭（`closedEarly = true`），办公室正常完成预览与完整接替。接替完成后，两场景 6 个留出视角的 PSNR / SSIM / MAE、4 张标定及自由漫游画布 PNG SHA-256 与直接加载完全一致。
+- **双文件额外传输成本**：尽管去除了二次解析开销，由于 `preview.ply.gz` 与完整 `gaussians.ply.gz` 不共享编码前缀，8 MiB/s 链路下额外下载约 4 MB 预览仍使完整模型就绪延后 0.55–0.59 秒。当前线上默认页面与资产保持不变；若要同时获得早期预览且不增加总传输字节，需验证单流或前缀共享的渐进格式（如 Spark RAD 分页/LoD）。
+
+![每行从左至右为后台下载完整版途中拖动预览（18,000 个高斯）与原地接替完整模型后同一视角（管道房 300,000 / 办公室 231,428 个高斯）。上行为管道房，下行为办公室。](images/ply-preview-handoff-2026-12-16.jpg)
+
+### 复现步骤
+
+1. 从提交 `a85ed07` 提取纯净构建至 `.qa/preview-handoff/site`，在隔离副本中为 `CompareViewer.load()` 增加基于 `gaussianPreview` 的后台 `SplatMesh` 接替、`LoadScope.release()` 及预览期间允许交互但锁定评测按钮的控制逻辑。
+2. 复用 `.qa/preview-4m-merge/{pipes,office}-uniform-18k.ply.gz` 作为 `preview.ply.gz`，在本地 8 MiB/s 限速服务下按 `direct-1 → handoff-1 → handoff-2 → direct-2` 串行采集首次可见时间、完整接替时间、第 1 轮留出评分与标定/漫游画布摘要。
+3. 另行在预览就绪后立刻开启自由查看并拖动（`+32, +10` CSS px），于接替前后分别截图并每 50 ms 检查隐藏状态；最后在管道房后台升级途中点击切换至办公室，核对旧响应提前终止。未测真实公网波动、移动设备、显存峰值与 WebGPU/Metal 后端。
