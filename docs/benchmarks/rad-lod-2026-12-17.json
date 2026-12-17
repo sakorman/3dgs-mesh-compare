@@ -1,0 +1,2318 @@
+{
+  "baselineCommit": "cf46c6ffeb08c59a0429fe0c6cdb27f74cf4237c",
+  "date": "2026-12-17",
+  "platform": "macOS arm64",
+  "browser": "156.0.8078.4",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "sparkSourceCommit": "ffe210dc0a45d0515a06c9235878108112827d61",
+  "sparkVersion": "2.4.0",
+  "buildLodFlags": [
+    "--gsplat",
+    "--quality",
+    "--rad-chunked"
+  ],
+  "viewerOptions": {
+    "enableLod": true,
+    "pagedExtSplats": true,
+    "maxPagedSplats": 1048576,
+    "sortRadial": false,
+    "paged": true
+  },
+  "assets": {
+    "pipes": {
+      "plyGz": {
+        "count": 300000,
+        "bytes": 64843796,
+        "decodedBytes": 70801551,
+        "sha256": "55b311c225e5ac53a2e2c3d6e2fa2cafd228dd16c7d5d6ac56daaf9efbf76734"
+      },
+      "radChunked": {
+        "totalBytes": 18026832,
+        "files": [
+          {
+            "name": "pipes-lod-0.radc",
+            "bytes": 3166968,
+            "sha256": "54a2927df99fe96db50f97ff0b38d38f463e6ce289f1136e6fcfd4ca4645b973"
+          },
+          {
+            "name": "pipes-lod-1.radc",
+            "bytes": 3188520,
+            "sha256": "a73ab396bd46edc6d34b4f5dac2326f3313c6779f6006d21be9e6122a9dbb1eb"
+          },
+          {
+            "name": "pipes-lod-2.radc",
+            "bytes": 3023536,
+            "sha256": "940680f66d5d58821f307da136ac7a4540ecd392bda5c74f840b37697d5e156e"
+          },
+          {
+            "name": "pipes-lod-3.radc",
+            "bytes": 3093280,
+            "sha256": "c7ce3569bbcd906128175d02aad2a2f13bcd07421f5668362c2c0ae7c555a065"
+          },
+          {
+            "name": "pipes-lod-4.radc",
+            "bytes": 3061624,
+            "sha256": "c4ec1d6353bad1a95a9045e725960c7eb1e856ef4412d31c595dee6a8999813a"
+          },
+          {
+            "name": "pipes-lod-5.radc",
+            "bytes": 2490976,
+            "sha256": "8a2afeaab9bddd0a7467204b0db11f3dde9392ebf7ff6a84b742f7e3a20828d1"
+          },
+          {
+            "name": "pipes-lod.rad",
+            "bytes": 1928,
+            "sha256": "c6296172c17a017843c4089b90eb19d89168782425ab116da0da9aeb0d31ad3e"
+          }
+        ]
+      }
+    },
+    "office": {
+      "plyGz": {
+        "count": 231428,
+        "bytes": 49050760,
+        "decodedBytes": 54618559,
+        "sha256": "0786facf28ff0c2d6f47e3e9f7c392823a7eb3d892cf2e41b52d1964067e6b89"
+      },
+      "radChunked": {
+        "totalBytes": 13246128,
+        "files": [
+          {
+            "name": "office-lod-0.radc",
+            "bytes": 3080144,
+            "sha256": "cc9d68751b8501403a5c2e64e353cadb6e3fea0dc2db29cee1acaab0d0668712"
+          },
+          {
+            "name": "office-lod-1.radc",
+            "bytes": 2923632,
+            "sha256": "e0afd10341808fd52e64d122ebc7be633ace38307e759094b77900b07b899d49"
+          },
+          {
+            "name": "office-lod-2.radc",
+            "bytes": 2922224,
+            "sha256": "84c5b88df6657410e1727796bcf4455f22f31aafe93b87092785003591474421"
+          },
+          {
+            "name": "office-lod-3.radc",
+            "bytes": 2859656,
+            "sha256": "6ec8d6db65f1d870bc6dd614e63cd09461e8b3d42ca86c67a5fbddc6d4747908"
+          },
+          {
+            "name": "office-lod-4.radc",
+            "bytes": 1458632,
+            "sha256": "474258d3b367b3d26beb2ec9d9cdedeb73bbaa214c02022a2d9741317aaa2114"
+          },
+          {
+            "name": "office-lod.rad",
+            "bytes": 1840,
+            "sha256": "ceda30a1d8b418dc6abd62d56371a20c08060a3bc420f33fa7555814891ac1ac"
+          }
+        ]
+      }
+    }
+  },
+  "quality": {
+    "pipes": [
+      {
+        "tag": "qual-ply",
+        "scene": "pipes",
+        "mode": "ply",
+        "lodScale": 1,
+        "pace8M": false,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 656.5999994277954,
+          "hidden": false,
+          "countLabel": "300,000 个高斯",
+          "paintOpportunityMs": 665.0999994277954
+        },
+        "radFirstRender": null,
+        "requests": [
+          {
+            "name": "gaussians.ply.gz",
+            "bytes": 64843796
+          }
+        ],
+        "totalGaussianBytes": 64843796,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "pipes",
+          "createdAt": "2026-12-17T00:04:58.650Z",
+          "totalMs": 542.3999996185303,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 8.09999942779541,
+              "endMs": 32.39999961853027,
+              "durationMs": 24.300000190734863
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 39.5,
+              "endMs": 257.0999994277954,
+              "durationMs": 217.5999994277954
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 39.69999980926514,
+              "endMs": 75.5,
+              "durationMs": 35.80000019073486
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 75.5,
+              "endMs": 131.5999994277954,
+              "durationMs": 56.09999942779541
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 257.0999994277954,
+              "endMs": 405.5,
+              "durationMs": 148.4000005722046
+            },
+            {
+              "stage": "settle",
+              "startMs": 405.5999994277954,
+              "endMs": 542.3999996185303,
+              "durationMs": 136.80000019073486
+            }
+          ],
+          "resolution": [
+            768,
+            505
+          ],
+          "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        },
+        "quality": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 18.7454079234687,
+                "ssim": 0.7833699625373709,
+                "mae": 23.128159378437843
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.792416915886214,
+                "ssim": 0.6784728649187745,
+                "mae": 43.79629228547855
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 16.268912419677456,
+              "ssim": 0.7309214137280726,
+              "mae": 33.46222583195819
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibrated": [
+          "bb47e8fdff4b21a54a8e28ab3e2b6ceb6a905e464bf5a8cbbdd45dc9ff6f73f5",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbit": [
+          "8474ac29c28e3a9a70a57f089871409f9df0c9690b05bcaa9306041476b2d903",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      },
+      {
+        "tag": "qual-rad-1x",
+        "scene": "pipes",
+        "mode": "rad-paged",
+        "lodScale": 1,
+        "pace8M": false,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 705.1000003814697,
+          "hidden": false,
+          "countLabel": "300,000 个高斯",
+          "paintOpportunityMs": 709.1999998092651
+        },
+        "radFirstRender": {
+          "numSplats": 104982,
+          "ms": 501.1000003814697
+        },
+        "requests": [
+          {
+            "name": "pipes-lod.rad",
+            "bytes": 1928
+          },
+          {
+            "name": "pipes-lod-0.radc",
+            "bytes": 3166968
+          },
+          {
+            "name": "pipes-lod-2.radc",
+            "bytes": 3023536
+          },
+          {
+            "name": "pipes-lod-1.radc",
+            "bytes": 3188520
+          },
+          {
+            "name": "pipes-lod-3.radc",
+            "bytes": 3093280
+          },
+          {
+            "name": "pipes-lod-4.radc",
+            "bytes": 3061624
+          },
+          {
+            "name": "pipes-lod-5.radc",
+            "bytes": 2490976
+          }
+        ],
+        "totalGaussianBytes": 18026832,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "pipes",
+          "createdAt": "2026-12-17T00:05:01.747Z",
+          "totalMs": 611.5999994277954,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.399999618530273,
+              "endMs": 24.09999942779541,
+              "durationMs": 16.699999809265137
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 31.800000190734863,
+              "endMs": 31.800000190734863,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 31.800000190734863,
+              "endMs": 32.69999980926514,
+              "durationMs": 0.8999996185302734
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 32.30000019073486,
+              "endMs": 46.39999961853027,
+              "durationMs": 14.09999942779541
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 46.39999961853027,
+              "endMs": 58.80000019073486,
+              "durationMs": 12.40000057220459
+            },
+            {
+              "stage": "settle",
+              "startMs": 58.89999961853027,
+              "endMs": 611.5999994277954,
+              "durationMs": 552.6999998092651
+            }
+          ],
+          "resolution": [
+            768,
+            505
+          ],
+          "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        },
+        "quality": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 18.75035956125706,
+                "ssim": 0.7836915300007806,
+                "mae": 23.12006583470847
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.790388149584018,
+                "ssim": 0.6783758707077114,
+                "mae": 43.80737761276128
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 16.270373855420537,
+              "ssim": 0.731033700354246,
+              "mae": 33.46372172373488
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibrated": [
+          "550ef0c1c1d62767e0fbd0ee981624a8a2ce895cbc876a68913afba50a4f1a6f",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbit": [
+          "51b9c6ec7f8e2c7ec628f7767fc1ee59092c5799cdb3442e87f4f354ed341477",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      },
+      {
+        "tag": "qual-rad-2x",
+        "scene": "pipes",
+        "mode": "rad-paged",
+        "lodScale": 2,
+        "pace8M": false,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 532,
+          "hidden": false,
+          "countLabel": "300,000 个高斯",
+          "paintOpportunityMs": 534.3000001907349
+        },
+        "radFirstRender": {
+          "numSplats": 54735,
+          "ms": 267.5
+        },
+        "requests": [
+          {
+            "name": "pipes-lod.rad",
+            "bytes": 1928
+          },
+          {
+            "name": "pipes-lod-0.radc",
+            "bytes": 3166968
+          },
+          {
+            "name": "pipes-lod-2.radc",
+            "bytes": 3023536
+          },
+          {
+            "name": "pipes-lod-1.radc",
+            "bytes": 3188520
+          },
+          {
+            "name": "pipes-lod-3.radc",
+            "bytes": 3093280
+          },
+          {
+            "name": "pipes-lod-4.radc",
+            "bytes": 3061624
+          },
+          {
+            "name": "pipes-lod-5.radc",
+            "bytes": 2490976
+          }
+        ],
+        "totalGaussianBytes": 18026832,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "pipes",
+          "createdAt": "2026-12-17T00:05:05.369Z",
+          "totalMs": 442,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.59999942779541,
+              "endMs": 23.699999809265137,
+              "durationMs": 16.100000381469727
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 31.199999809265137,
+              "endMs": 31.199999809265137,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 31.199999809265137,
+              "endMs": 31.899999618530273,
+              "durationMs": 0.6999998092651367
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 31.59999942779541,
+              "endMs": 46.09999942779541,
+              "durationMs": 14.5
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 46.09999942779541,
+              "endMs": 57.69999980926514,
+              "durationMs": 11.600000381469727
+            },
+            {
+              "stage": "settle",
+              "startMs": 57.69999980926514,
+              "endMs": 441.8999996185303,
+              "durationMs": 384.19999980926514
+            }
+          ],
+          "resolution": [
+            768,
+            505
+          ],
+          "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        },
+        "quality": {
+          "resolution": [
+            768,
+            505
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+              "gaussian": {
+                "psnr": 18.75035956125706,
+                "ssim": 0.7836915300007806,
+                "mae": 23.12006583470847
+              },
+              "mesh": {
+                "psnr": 16.203956014134363,
+                "ssim": 0.6405673672234332,
+                "mae": 24.89255277090209
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+              "gaussian": {
+                "psnr": 13.790388149584018,
+                "ssim": 0.6783758707077114,
+                "mae": 43.80737761276128
+              },
+              "mesh": {
+                "psnr": 10.703182508757498,
+                "ssim": 0.44565281751496727,
+                "mae": 55.57786286441144
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 16.270373855420537,
+              "ssim": 0.731033700354246,
+              "mae": 33.46372172373488
+            },
+            "mesh": {
+              "psnr": 13.453569261445931,
+              "ssim": 0.5431100923692003,
+              "mae": 40.235207817656764
+            }
+          }
+        },
+        "calibrated": [
+          "550ef0c1c1d62767e0fbd0ee981624a8a2ce895cbc876a68913afba50a4f1a6f",
+          "f2e7fddcbdd797e98c10c10791b350c4e60e086901504bc91917401ec22ed88f"
+        ],
+        "orbit": [
+          "51b9c6ec7f8e2c7ec628f7767fc1ee59092c5799cdb3442e87f4f354ed341477",
+          "6975ea48969c43256a1a051240619b798c23024513dbc58ce392bc8eb03c8c2b"
+        ]
+      }
+    ],
+    "office": [
+      {
+        "tag": "qual-ply",
+        "scene": "office",
+        "mode": "ply",
+        "lodScale": 1,
+        "pace8M": false,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 535.3999996185303,
+          "hidden": false,
+          "countLabel": "231,428 个高斯",
+          "paintOpportunityMs": 541
+        },
+        "radFirstRender": null,
+        "requests": [
+          {
+            "name": "gaussians.ply.gz",
+            "bytes": 49050760
+          }
+        ],
+        "totalGaussianBytes": 49050760,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "office",
+          "createdAt": "2026-12-17T00:05:52.022Z",
+          "totalMs": 435.79999923706055,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.5,
+              "endMs": 23.799999237060547,
+              "durationMs": 16.299999237060547
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 31,
+              "endMs": 200.79999923706055,
+              "durationMs": 169.79999923706055
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 31.199999809265137,
+              "endMs": 89.59999942779541,
+              "durationMs": 58.39999961853027
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 89.59999942779541,
+              "endMs": 148.5999994277954,
+              "durationMs": 59
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 200.89999961853027,
+              "endMs": 300.8999996185303,
+              "durationMs": 100
+            },
+            {
+              "stage": "settle",
+              "startMs": 300.8999996185303,
+              "endMs": 435.79999923706055,
+              "durationMs": 134.89999961853027
+            }
+          ],
+          "resolution": [
+            768,
+            500
+          ],
+          "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        },
+        "quality": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.14224972070788,
+                "ssim": 0.854074841185931,
+                "mae": 19.42663628472222
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.609404955593412,
+                "ssim": 0.9030411354183728,
+                "mae": 24.478438368055556
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.281057627991563,
+                "ssim": 0.7627602027580822,
+                "mae": 36.04847569444444
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.781069172415165,
+                "ssim": 0.8361942484912689,
+                "mae": 15.425102430555556
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.953445369177004,
+              "ssim": 0.8390176069634138,
+              "mae": 23.844663194444443
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibrated": [
+          "614a769ee27cb42cb72ce072ea1ca85b31b095cce78cb298965826a50f4ce826",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbit": [
+          "3c39a850a31908d33837883368f05b26ddbc7229e0dda00a243d57ee1b6369e4",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      },
+      {
+        "tag": "qual-rad-1x",
+        "scene": "office",
+        "mode": "rad-paged",
+        "lodScale": 1,
+        "pace8M": false,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 555.9000005722046,
+          "hidden": false,
+          "countLabel": "231,428 个高斯",
+          "paintOpportunityMs": 560.3000001907349
+        },
+        "radFirstRender": {
+          "numSplats": 54230,
+          "ms": 278
+        },
+        "requests": [
+          {
+            "name": "office-lod.rad",
+            "bytes": 1840
+          },
+          {
+            "name": "office-lod-0.radc",
+            "bytes": 3080144
+          },
+          {
+            "name": "office-lod-1.radc",
+            "bytes": 2923632
+          },
+          {
+            "name": "office-lod-2.radc",
+            "bytes": 2922224
+          },
+          {
+            "name": "office-lod-3.radc",
+            "bytes": 2859656
+          },
+          {
+            "name": "office-lod-4.radc",
+            "bytes": 1458632
+          }
+        ],
+        "totalGaussianBytes": 13246128,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "office",
+          "createdAt": "2026-12-17T00:05:56.015Z",
+          "totalMs": 458.80000019073486,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.399999618530273,
+              "endMs": 23.399999618530273,
+              "durationMs": 16
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 30.699999809265137,
+              "endMs": 30.699999809265137,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 30.699999809265137,
+              "endMs": 31.399999618530273,
+              "durationMs": 0.6999998092651367
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 31.199999809265137,
+              "endMs": 58.5,
+              "durationMs": 27.300000190734863
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 58.60000038146973,
+              "endMs": 77.10000038146973,
+              "durationMs": 18.5
+            },
+            {
+              "stage": "settle",
+              "startMs": 77.19999980926514,
+              "endMs": 458.80000019073486,
+              "durationMs": 381.6000003814697
+            }
+          ],
+          "resolution": [
+            768,
+            500
+          ],
+          "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        },
+        "quality": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.142623495593842,
+                "ssim": 0.8540031252325543,
+                "mae": 19.42779079861111
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.61156868662539,
+                "ssim": 0.9030115533155494,
+                "mae": 24.474288194444444
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.282014676927393,
+                "ssim": 0.7629941779127422,
+                "mae": 36.04499131944444
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.77689098576758,
+                "ssim": 0.836203411381346,
+                "mae": 15.439774305555556
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.95327446122855,
+              "ssim": 0.839053066960548,
+              "mae": 23.846711154513887
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibrated": [
+          "9bf6d1a897f3304c370eb55ac27005e7f4d1ac9e35199c85f529bcd2e82e700d",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbit": [
+          "1d04abe6901ee3ec1283d544b42ea3cf9beeb061ac73ac1923fd19804ac0f087",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      },
+      {
+        "tag": "qual-rad-2x",
+        "scene": "office",
+        "mode": "rad-paged",
+        "lodScale": 2,
+        "pace8M": false,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 553.0999994277954,
+          "hidden": false,
+          "countLabel": "231,428 个高斯",
+          "paintOpportunityMs": 557.5
+        },
+        "radFirstRender": {
+          "numSplats": 54230,
+          "ms": 284
+        },
+        "requests": [
+          {
+            "name": "office-lod.rad",
+            "bytes": 1840
+          },
+          {
+            "name": "office-lod-0.radc",
+            "bytes": 3080144
+          },
+          {
+            "name": "office-lod-1.radc",
+            "bytes": 2923632
+          },
+          {
+            "name": "office-lod-2.radc",
+            "bytes": 2922224
+          },
+          {
+            "name": "office-lod-3.radc",
+            "bytes": 2859656
+          },
+          {
+            "name": "office-lod-4.radc",
+            "bytes": 1458632
+          }
+        ],
+        "totalGaussianBytes": 13246128,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "office",
+          "createdAt": "2026-12-17T00:05:59.549Z",
+          "totalMs": 458.80000019073486,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 8.199999809265137,
+              "endMs": 25.5,
+              "durationMs": 17.300000190734863
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 33.19999980926514,
+              "endMs": 33.19999980926514,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 33.19999980926514,
+              "endMs": 34,
+              "durationMs": 0.8000001907348633
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 33.69999980926514,
+              "endMs": 62,
+              "durationMs": 28.300000190734863
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 62,
+              "endMs": 81.19999980926514,
+              "durationMs": 19.199999809265137
+            },
+            {
+              "stage": "settle",
+              "startMs": 81.30000019073486,
+              "endMs": 458.69999980926514,
+              "durationMs": 377.3999996185303
+            }
+          ],
+          "resolution": [
+            768,
+            500
+          ],
+          "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        },
+        "quality": {
+          "resolution": [
+            768,
+            500
+          ],
+          "views": [
+            {
+              "index": 0,
+              "name": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+              "gaussian": {
+                "psnr": 20.142623495593842,
+                "ssim": 0.8540031252325543,
+                "mae": 19.42779079861111
+              },
+              "mesh": {
+                "psnr": 12.908715161761181,
+                "ssim": 0.5523269728757447,
+                "mae": 43.283671875
+              }
+            },
+            {
+              "index": 8,
+              "name": "0008-1c6da61406eb4744893572435799058c.jpg",
+              "gaussian": {
+                "psnr": 18.61156868662539,
+                "ssim": 0.9030115533155494,
+                "mae": 24.474288194444444
+              },
+              "mesh": {
+                "psnr": 13.659212822977622,
+                "ssim": 0.7938037629857664,
+                "mae": 35.42440972222222
+              }
+            },
+            {
+              "index": 16,
+              "name": "0016-69c038bffab749d38aa143d9c0f0d1fe.jpg",
+              "gaussian": {
+                "psnr": 15.282014676927393,
+                "ssim": 0.7629941779127422,
+                "mae": 36.04499131944444
+              },
+              "mesh": {
+                "psnr": 13.199993005936507,
+                "ssim": 0.514409906920705,
+                "mae": 41.8853125
+              }
+            },
+            {
+              "index": 24,
+              "name": "0024-3c37121ca00f4afb9fe71c76daf95848.jpg",
+              "gaussian": {
+                "psnr": 21.77689098576758,
+                "ssim": 0.836203411381346,
+                "mae": 15.439774305555556
+              },
+              "mesh": {
+                "psnr": 13.618649893923978,
+                "ssim": 0.5806073766403183,
+                "mae": 34.43380555555556
+              }
+            }
+          ],
+          "averages": {
+            "gaussian": {
+              "psnr": 18.95327446122855,
+              "ssim": 0.839053066960548,
+              "mae": 23.846711154513887
+            },
+            "mesh": {
+              "psnr": 13.346642721149822,
+              "ssim": 0.6102870048556336,
+              "mae": 38.75679991319444
+            }
+          }
+        },
+        "calibrated": [
+          "9bf6d1a897f3304c370eb55ac27005e7f4d1ac9e35199c85f529bcd2e82e700d",
+          "b0201bdfb43540a26ce4692f6dea53ddf8aebdc99e6e79c2b12863f9ef1228d5"
+        ],
+        "orbit": [
+          "1d04abe6901ee3ec1283d544b42ea3cf9beeb061ac73ac1923fd19804ac0f087",
+          "6f505ba16abdfde5320c144a18d405baedc7c4cb03df6e3754417f59021185f0"
+        ]
+      }
+    ]
+  },
+  "plyVsRadCanvasDiff": {
+    "pipes": {
+      "static": {
+        "psnr": 50.43986728205724,
+        "mae": 0.47641209433443343,
+        "maxAbs": 26
+      },
+      "orbit": {
+        "psnr": 49.97808678720812,
+        "mae": 0.5143701870187019,
+        "maxAbs": 18
+      }
+    },
+    "office": {
+      "static": {
+        "psnr": 50.45357766038016,
+        "mae": 0.48609375,
+        "maxAbs": 10
+      },
+      "orbit": {
+        "psnr": 50.64165214199591,
+        "mae": 0.4675668402777778,
+        "maxAbs": 12
+      }
+    }
+  },
+  "streamingPerConn8M": {
+    "pipes": [
+      {
+        "tag": "stream-ply-1",
+        "scene": "pipes",
+        "mode": "ply",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 8131.800000190735,
+          "hidden": false,
+          "countLabel": "300,000 个高斯",
+          "paintOpportunityMs": 8140.099999427795
+        },
+        "radFirstRender": null,
+        "requests": [
+          {
+            "name": "gaussians.ply.gz",
+            "bytes": 64843796
+          }
+        ],
+        "totalGaussianBytes": 64843796,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "pipes",
+          "createdAt": "2026-12-17T00:05:08.284Z",
+          "totalMs": 8037.89999961853,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 8.699999809265137,
+              "endMs": 25.59999942779541,
+              "durationMs": 16.899999618530273
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 33.19999980926514,
+              "endMs": 7785.300000190735,
+              "durationMs": 7752.10000038147
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 33.30000019073486,
+              "endMs": 47.69999980926514,
+              "durationMs": 14.399999618530273
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 47.69999980926514,
+              "endMs": 60.89999961853027,
+              "durationMs": 13.199999809265137
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 7785.5,
+              "endMs": 7928.599999427795,
+              "durationMs": 143.0999994277954
+            },
+            {
+              "stage": "settle",
+              "startMs": 7928.699999809265,
+              "endMs": 8037.800000190735,
+              "durationMs": 109.10000038146973
+            }
+          ],
+          "resolution": [
+            768,
+            505
+          ],
+          "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      },
+      {
+        "tag": "stream-rad-1",
+        "scene": "pipes",
+        "mode": "rad-paged",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 1713.8999996185303,
+          "hidden": false,
+          "countLabel": "300,000 个高斯",
+          "paintOpportunityMs": 1722.5
+        },
+        "radFirstRender": {
+          "numSplats": 54735,
+          "ms": 664.3000001907349
+        },
+        "requests": [
+          {
+            "name": "pipes-lod.rad",
+            "bytes": 1928
+          },
+          {
+            "name": "pipes-lod-0.radc",
+            "bytes": 3166968
+          },
+          {
+            "name": "pipes-lod-2.radc",
+            "bytes": 3023536
+          },
+          {
+            "name": "pipes-lod-1.radc",
+            "bytes": 3188520
+          },
+          {
+            "name": "pipes-lod-3.radc",
+            "bytes": 3093280
+          },
+          {
+            "name": "pipes-lod-4.radc",
+            "bytes": 3061624
+          },
+          {
+            "name": "pipes-lod-5.radc",
+            "bytes": 2490976
+          }
+        ],
+        "totalGaussianBytes": 18026832,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "pipes",
+          "createdAt": "2026-12-17T00:05:16.877Z",
+          "totalMs": 1626.6999998092651,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.5,
+              "endMs": 23.699999809265137,
+              "durationMs": 16.199999809265137
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 30.899999618530273,
+              "endMs": 30.899999618530273,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 30.899999618530273,
+              "endMs": 31.59999942779541,
+              "durationMs": 0.6999998092651367
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 31.199999809265137,
+              "endMs": 44.89999961853027,
+              "durationMs": 13.699999809265137
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 44.89999961853027,
+              "endMs": 56.29999923706055,
+              "durationMs": 11.399999618530273
+            },
+            {
+              "stage": "settle",
+              "startMs": 56.39999961853027,
+              "endMs": 1626.6999998092651,
+              "durationMs": 1570.3000001907349
+            }
+          ],
+          "resolution": [
+            768,
+            505
+          ],
+          "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      },
+      {
+        "tag": "stream-rad-2",
+        "scene": "pipes",
+        "mode": "rad-paged",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 1772.3999996185303,
+          "hidden": false,
+          "countLabel": "300,000 个高斯",
+          "paintOpportunityMs": 1778.6999998092651
+        },
+        "radFirstRender": {
+          "numSplats": 54735,
+          "ms": 670.5999994277954
+        },
+        "requests": [
+          {
+            "name": "pipes-lod.rad",
+            "bytes": 1928
+          },
+          {
+            "name": "pipes-lod-0.radc",
+            "bytes": 3166968
+          },
+          {
+            "name": "pipes-lod-2.radc",
+            "bytes": 3023536
+          },
+          {
+            "name": "pipes-lod-1.radc",
+            "bytes": 3188520
+          },
+          {
+            "name": "pipes-lod-3.radc",
+            "bytes": 3093280
+          },
+          {
+            "name": "pipes-lod-4.radc",
+            "bytes": 3061624
+          },
+          {
+            "name": "pipes-lod-5.radc",
+            "bytes": 2490976
+          }
+        ],
+        "totalGaussianBytes": 18026832,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "pipes",
+          "createdAt": "2026-12-17T00:05:19.559Z",
+          "totalMs": 1672.3999996185303,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.199999809265137,
+              "endMs": 22.699999809265137,
+              "durationMs": 15.5
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 30.199999809265137,
+              "endMs": 30.199999809265137,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 30.199999809265137,
+              "endMs": 30.899999618530273,
+              "durationMs": 0.6999998092651367
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 30.59999942779541,
+              "endMs": 43.79999923706055,
+              "durationMs": 13.199999809265137
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 43.79999923706055,
+              "endMs": 55.29999923706055,
+              "durationMs": 11.5
+            },
+            {
+              "stage": "settle",
+              "startMs": 55.39999961853027,
+              "endMs": 1672.3999996185303,
+              "durationMs": 1617
+            }
+          ],
+          "resolution": [
+            768,
+            505
+          ],
+          "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      },
+      {
+        "tag": "stream-ply-2",
+        "scene": "pipes",
+        "mode": "ply",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 8138.800000190735,
+          "hidden": false,
+          "countLabel": "300,000 个高斯",
+          "paintOpportunityMs": 8147.400000572205
+        },
+        "radFirstRender": null,
+        "requests": [
+          {
+            "name": "gaussians.ply.gz",
+            "bytes": 64843796
+          }
+        ],
+        "totalGaussianBytes": 64843796,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "pipes",
+          "createdAt": "2026-12-17T00:05:22.299Z",
+          "totalMs": 8038.5,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.199999809265137,
+              "endMs": 22.800000190734863,
+              "durationMs": 15.600000381469727
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 29.800000190734863,
+              "endMs": 7787.800000190735,
+              "durationMs": 7758
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 30,
+              "endMs": 43.60000038146973,
+              "durationMs": 13.600000381469727
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 43.60000038146973,
+              "endMs": 55.39999961853027,
+              "durationMs": 11.799999237060547
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 7787.89999961853,
+              "endMs": 7933.89999961853,
+              "durationMs": 146
+            },
+            {
+              "stage": "settle",
+              "startMs": 7933.89999961853,
+              "endMs": 8038.5,
+              "durationMs": 104.60000038146973
+            }
+          ],
+          "resolution": [
+            768,
+            505
+          ],
+          "camera": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      }
+    ],
+    "office": [
+      {
+        "tag": "stream-ply-1",
+        "scene": "office",
+        "mode": "ply",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 6234.800000190735,
+          "hidden": false,
+          "countLabel": "231,428 个高斯",
+          "paintOpportunityMs": 6239.800000190735
+        },
+        "radFirstRender": null,
+        "requests": [
+          {
+            "name": "gaussians.ply.gz",
+            "bytes": 49050760
+          }
+        ],
+        "totalGaussianBytes": 49050760,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "office",
+          "createdAt": "2026-12-17T00:06:03.085Z",
+          "totalMs": 6147.10000038147,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 8,
+              "endMs": 24.300000190734863,
+              "durationMs": 16.300000190734863
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 33.19999980926514,
+              "endMs": 5895.800000190735,
+              "durationMs": 5862.60000038147
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 33.5,
+              "endMs": 61.80000019073486,
+              "durationMs": 28.300000190734863
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 61.80000019073486,
+              "endMs": 81.60000038146973,
+              "durationMs": 19.800000190734863
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 5895.89999961853,
+              "endMs": 6005.39999961853,
+              "durationMs": 109.5
+            },
+            {
+              "stage": "settle",
+              "startMs": 6005.5,
+              "endMs": 6147,
+              "durationMs": 141.5
+            }
+          ],
+          "resolution": [
+            768,
+            500
+          ],
+          "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      },
+      {
+        "tag": "stream-rad-1",
+        "scene": "office",
+        "mode": "rad-paged",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 1623.6999998092651,
+          "hidden": false,
+          "countLabel": "231,428 个高斯",
+          "paintOpportunityMs": 1626.8000001907349
+        },
+        "radFirstRender": {
+          "numSplats": 54230,
+          "ms": 677
+        },
+        "requests": [
+          {
+            "name": "office-lod.rad",
+            "bytes": 1840
+          },
+          {
+            "name": "office-lod-0.radc",
+            "bytes": 3080144
+          },
+          {
+            "name": "office-lod-1.radc",
+            "bytes": 2923632
+          },
+          {
+            "name": "office-lod-2.radc",
+            "bytes": 2922224
+          },
+          {
+            "name": "office-lod-3.radc",
+            "bytes": 2859656
+          },
+          {
+            "name": "office-lod-4.radc",
+            "bytes": 1458632
+          }
+        ],
+        "totalGaussianBytes": 13246128,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "office",
+          "createdAt": "2026-12-17T00:06:09.799Z",
+          "totalMs": 1535.5,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.300000190734863,
+              "endMs": 23.5,
+              "durationMs": 16.199999809265137
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 30.699999809265137,
+              "endMs": 30.699999809265137,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 30.699999809265137,
+              "endMs": 31.399999618530273,
+              "durationMs": 0.6999998092651367
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 31.199999809265137,
+              "endMs": 59,
+              "durationMs": 27.800000190734863
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 59,
+              "endMs": 78.80000019073486,
+              "durationMs": 19.800000190734863
+            },
+            {
+              "stage": "settle",
+              "startMs": 78.89999961853027,
+              "endMs": 1535.3999996185303,
+              "durationMs": 1456.5
+            }
+          ],
+          "resolution": [
+            768,
+            500
+          ],
+          "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      },
+      {
+        "tag": "stream-rad-2",
+        "scene": "office",
+        "mode": "rad-paged",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 1600.5,
+          "hidden": false,
+          "countLabel": "231,428 个高斯",
+          "paintOpportunityMs": 1603.1999998092651
+        },
+        "radFirstRender": {
+          "numSplats": 54230,
+          "ms": 679.6999998092651
+        },
+        "requests": [
+          {
+            "name": "office-lod.rad",
+            "bytes": 1840
+          },
+          {
+            "name": "office-lod-0.radc",
+            "bytes": 3080144
+          },
+          {
+            "name": "office-lod-1.radc",
+            "bytes": 2923632
+          },
+          {
+            "name": "office-lod-2.radc",
+            "bytes": 2922224
+          },
+          {
+            "name": "office-lod-3.radc",
+            "bytes": 2859656
+          },
+          {
+            "name": "office-lod-4.radc",
+            "bytes": 1458632
+          }
+        ],
+        "totalGaussianBytes": 13246128,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "office",
+          "createdAt": "2026-12-17T00:06:12.397Z",
+          "totalMs": 1504.7000007629395,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 8.300000190734863,
+              "endMs": 24.5,
+              "durationMs": 16.199999809265137
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 31.800000190734863,
+              "endMs": 31.800000190734863,
+              "durationMs": 0
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 31.800000190734863,
+              "endMs": 32.5,
+              "durationMs": 0.6999998092651367
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 32.30000019073486,
+              "endMs": 59.80000019073486,
+              "durationMs": 27.5
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 59.80000019073486,
+              "endMs": 78.60000038146973,
+              "durationMs": 18.800000190734863
+            },
+            {
+              "stage": "settle",
+              "startMs": 78.80000019073486,
+              "endMs": 1504.6000003814697,
+              "durationMs": 1425.8000001907349
+            }
+          ],
+          "resolution": [
+            768,
+            500
+          ],
+          "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      },
+      {
+        "tag": "stream-ply-2",
+        "scene": "office",
+        "mode": "ply",
+        "lodScale": 1,
+        "pace8M": true,
+        "browser": "156.0.8078.4",
+        "settledEvent": {
+          "visibleMs": 6252,
+          "hidden": false,
+          "countLabel": "231,428 个高斯",
+          "paintOpportunityMs": 6261.900000572205
+        },
+        "radFirstRender": null,
+        "requests": [
+          {
+            "name": "gaussians.ply.gz",
+            "bytes": 49050760
+          }
+        ],
+        "totalGaussianBytes": 49050760,
+        "loading": {
+          "schemaVersion": 1,
+          "scene": "office",
+          "createdAt": "2026-12-17T00:06:14.971Z",
+          "totalMs": 6155.800000190735,
+          "spans": [
+            {
+              "stage": "metadata",
+              "startMs": 7.5,
+              "endMs": 23.5,
+              "durationMs": 16
+            },
+            {
+              "stage": "gaussianReadDecode",
+              "startMs": 30.40000057220459,
+              "endMs": 5894.10000038147,
+              "durationMs": 5863.699999809265
+            },
+            {
+              "stage": "meshRead",
+              "startMs": 30.699999809265137,
+              "endMs": 58.80000019073486,
+              "durationMs": 28.100000381469727
+            },
+            {
+              "stage": "meshParse",
+              "startMs": 58.80000019073486,
+              "endMs": 79.30000019073486,
+              "durationMs": 20.5
+            },
+            {
+              "stage": "gaussianInitialize",
+              "startMs": 5894.199999809265,
+              "endMs": 6015.300000190735,
+              "durationMs": 121.10000038146973
+            },
+            {
+              "stage": "settle",
+              "startMs": 6015.300000190735,
+              "endMs": 6155.699999809265,
+              "durationMs": 140.39999961853027
+            }
+          ],
+          "resolution": [
+            768,
+            500
+          ],
+          "camera": "0000-d6b9e20971974066a4e7b9aa5a6d7dbf.jpg",
+          "visibility": "foreground",
+          "cache": "uncontrolled",
+          "scope": "scene-load-to-settled-submission",
+          "execution": "parallel-model-loading"
+        }
+      }
+    ]
+  },
+  "streamingShared8M": {
+    "pipes": [
+      {
+        "scene": "pipes",
+        "mode": "ply",
+        "rep": 1,
+        "settledEvent": {
+          "visibleMs": 8129.60000038147,
+          "countLabel": "300,000 个高斯"
+        },
+        "radFirstRender": null,
+        "totalSentBytes": 64843796,
+        "requests": [
+          {
+            "scene": "pipes",
+            "name": "gaussians.ply.gz",
+            "bytes": 64843796,
+            "total": 64843796
+          }
+        ]
+      },
+      {
+        "scene": "pipes",
+        "mode": "rad-paged",
+        "rep": 1,
+        "settledEvent": {
+          "visibleMs": 2675.4000005722046,
+          "countLabel": "300,000 个高斯"
+        },
+        "radFirstRender": {
+          "numSplats": 54735,
+          "ms": 623.9000005722046
+        },
+        "totalSentBytes": 18026832,
+        "requests": [
+          {
+            "scene": "pipes",
+            "name": "pipes-lod.rad",
+            "bytes": 1928,
+            "total": 1928
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-0.radc",
+            "bytes": 3166968,
+            "total": 3166968
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-2.radc",
+            "bytes": 3023536,
+            "total": 3023536
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-1.radc",
+            "bytes": 3188520,
+            "total": 3188520
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-3.radc",
+            "bytes": 3093280,
+            "total": 3093280
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-4.radc",
+            "bytes": 3061624,
+            "total": 3061624
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-5.radc",
+            "bytes": 2490976,
+            "total": 2490976
+          }
+        ]
+      },
+      {
+        "scene": "pipes",
+        "mode": "rad-paged",
+        "rep": 2,
+        "settledEvent": {
+          "visibleMs": 2683.8999996185303,
+          "countLabel": "300,000 个高斯"
+        },
+        "radFirstRender": {
+          "numSplats": 54735,
+          "ms": 612.7999992370605
+        },
+        "totalSentBytes": 18026832,
+        "requests": [
+          {
+            "scene": "pipes",
+            "name": "pipes-lod.rad",
+            "bytes": 1928,
+            "total": 1928
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-0.radc",
+            "bytes": 3166968,
+            "total": 3166968
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-2.radc",
+            "bytes": 3023536,
+            "total": 3023536
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-1.radc",
+            "bytes": 3188520,
+            "total": 3188520
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-3.radc",
+            "bytes": 3093280,
+            "total": 3093280
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-4.radc",
+            "bytes": 3061624,
+            "total": 3061624
+          },
+          {
+            "scene": "pipes",
+            "name": "pipes-lod-5.radc",
+            "bytes": 2490976,
+            "total": 2490976
+          }
+        ]
+      },
+      {
+        "scene": "pipes",
+        "mode": "ply",
+        "rep": 2,
+        "settledEvent": {
+          "visibleMs": 8126,
+          "countLabel": "300,000 个高斯"
+        },
+        "radFirstRender": null,
+        "totalSentBytes": 64843796,
+        "requests": [
+          {
+            "scene": "pipes",
+            "name": "gaussians.ply.gz",
+            "bytes": 64843796,
+            "total": 64843796
+          }
+        ]
+      }
+    ],
+    "office": [
+      {
+        "scene": "office",
+        "mode": "ply",
+        "rep": 1,
+        "settledEvent": {
+          "visibleMs": 6246.900000572205,
+          "countLabel": "231,428 个高斯"
+        },
+        "radFirstRender": null,
+        "totalSentBytes": 49050760,
+        "requests": [
+          {
+            "scene": "office",
+            "name": "gaussians.ply.gz",
+            "bytes": 49050760,
+            "total": 49050760
+          }
+        ]
+      },
+      {
+        "scene": "office",
+        "mode": "rad-paged",
+        "rep": 1,
+        "settledEvent": {
+          "visibleMs": 2255.199999809265,
+          "countLabel": "231,428 个高斯"
+        },
+        "radFirstRender": {
+          "numSplats": 54230,
+          "ms": 624.8999996185303
+        },
+        "totalSentBytes": 13246128,
+        "requests": [
+          {
+            "scene": "office",
+            "name": "office-lod.rad",
+            "bytes": 1840,
+            "total": 1840
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-0.radc",
+            "bytes": 3080144,
+            "total": 3080144
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-1.radc",
+            "bytes": 2923632,
+            "total": 2923632
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-2.radc",
+            "bytes": 2922224,
+            "total": 2922224
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-3.radc",
+            "bytes": 2859656,
+            "total": 2859656
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-4.radc",
+            "bytes": 1458632,
+            "total": 1458632
+          }
+        ]
+      },
+      {
+        "scene": "office",
+        "mode": "rad-paged",
+        "rep": 2,
+        "settledEvent": {
+          "visibleMs": 2236.800000190735,
+          "countLabel": "231,428 个高斯"
+        },
+        "radFirstRender": {
+          "numSplats": 54230,
+          "ms": 630.1999998092651
+        },
+        "totalSentBytes": 13246128,
+        "requests": [
+          {
+            "scene": "office",
+            "name": "office-lod.rad",
+            "bytes": 1840,
+            "total": 1840
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-0.radc",
+            "bytes": 3080144,
+            "total": 3080144
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-1.radc",
+            "bytes": 2923632,
+            "total": 2923632
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-2.radc",
+            "bytes": 2922224,
+            "total": 2922224
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-3.radc",
+            "bytes": 2859656,
+            "total": 2859656
+          },
+          {
+            "scene": "office",
+            "name": "office-lod-4.radc",
+            "bytes": 1458632,
+            "total": 1458632
+          }
+        ]
+      },
+      {
+        "scene": "office",
+        "mode": "ply",
+        "rep": 2,
+        "settledEvent": {
+          "visibleMs": 6264.60000038147,
+          "countLabel": "231,428 个高斯"
+        },
+        "radFirstRender": null,
+        "totalSentBytes": 49050760,
+        "requests": [
+          {
+            "scene": "office",
+            "name": "gaussians.ply.gz",
+            "bytes": 49050760,
+            "total": 49050760
+          }
+        ]
+      }
+    ]
+  },
+  "performance": {
+    "pipes": [
+      {
+        "tag": "perf-ply-1",
+        "mode": "ply",
+        "gaussian": {
+          "cpuMedian": 0.10000038146972656,
+          "cpuP95": 0.2999992847442627,
+          "gpuMedian": 5.2779785,
+          "frameMedian": 8.299999999999727,
+          "fps": 120.00300007500194
+        },
+        "mesh": {
+          "cpuMedian": 0.19999980926513672,
+          "cpuP95": 0.39999961853027344,
+          "gpuMedian": 0.359937,
+          "fps": 119.97600479904013
+        }
+      },
+      {
+        "tag": "perf-rad-1",
+        "mode": "rad-paged",
+        "gaussian": {
+          "cpuMedian": 0.10000038146972656,
+          "cpuP95": 0.3000001907348633,
+          "gpuMedian": 5.1749165,
+          "frameMedian": 8.300000000000182,
+          "fps": 119.97600479904018
+        },
+        "mesh": {
+          "cpuMedian": 0.19999980926513672,
+          "cpuP95": 0.3000001907348633,
+          "gpuMedian": 0.5576875,
+          "fps": 119.88610819721262
+        }
+      },
+      {
+        "tag": "perf-rad-2",
+        "mode": "rad-paged",
+        "gaussian": {
+          "cpuMedian": 0.19999980926513672,
+          "cpuP95": 0.39999961853027344,
+          "gpuMedian": 5.1872915,
+          "frameMedian": 8.300000000000182,
+          "fps": 120.1652271873827
+        },
+        "mesh": {
+          "cpuMedian": 0.20000076293945312,
+          "cpuP95": 0.39999961853027344,
+          "gpuMedian": 0.3835415,
+          "fps": 119.88610819721264
+        }
+      },
+      {
+        "tag": "perf-ply-2",
+        "mode": "ply",
+        "gaussian": {
+          "cpuMedian": 0.09999942779541016,
+          "cpuP95": 0.20000076293945312,
+          "gpuMedian": 5.267604,
+          "frameMedian": 8.300000000000182,
+          "fps": 120.09307213090149
+        },
+        "mesh": {
+          "cpuMedian": 0.10000038146972656,
+          "cpuP95": 0.3000001907348633,
+          "gpuMedian": 0.3358535,
+          "fps": 120.18327950123934
+        }
+      }
+    ],
+    "office": [
+      {
+        "tag": "perf-ply-1",
+        "mode": "ply",
+        "gaussian": {
+          "cpuMedian": 0.19999980926513672,
+          "cpuP95": 0.3000001907348633,
+          "gpuMedian": 4.6329165,
+          "frameMedian": 8.300000000000182,
+          "fps": 119.88610819721266
+        },
+        "mesh": {
+          "cpuMedian": 0.3000001907348633,
+          "cpuP95": 0.40000057220458984,
+          "gpuMedian": 0.7971455000000001,
+          "fps": 120.02100367564319
+        }
+      },
+      {
+        "tag": "perf-rad-1",
+        "mode": "rad-paged",
+        "gaussian": {
+          "cpuMedian": 0.19999980926513672,
+          "cpuP95": 0.3000001907348633,
+          "gpuMedian": 4.597144999999999,
+          "frameMedian": 8.300000000000182,
+          "fps": 120.03000750187549
+        },
+        "mesh": {
+          "cpuMedian": 0.3000001907348633,
+          "cpuP95": 0.40000057220458984,
+          "gpuMedian": 0.7559994999999999,
+          "fps": 119.96700907250504
+        }
+      },
+      {
+        "tag": "perf-rad-2",
+        "mode": "rad-paged",
+        "gaussian": {
+          "cpuMedian": 0.19999980926513672,
+          "cpuP95": 0.40000057220458984,
+          "gpuMedian": 4.613354,
+          "frameMedian": 8.300000000000068,
+          "fps": 119.85916548056028
+        },
+        "mesh": {
+          "cpuMedian": 0.2999992370605469,
+          "cpuP95": 0.5,
+          "gpuMedian": 0.850583,
+          "fps": 120.13815888271512
+        }
+      },
+      {
+        "tag": "perf-ply-2",
+        "mode": "ply",
+        "gaussian": {
+          "cpuMedian": 0.19999980926513672,
+          "cpuP95": 0.3000001907348633,
+          "gpuMedian": 4.6394165,
+          "frameMedian": 8.299999999999955,
+          "fps": 119.88610819721264
+        },
+        "mesh": {
+          "cpuMedian": 0.3000001907348633,
+          "cpuP95": 0.40000057220458984,
+          "gpuMedian": 0.6553535,
+          "fps": 120.11110277006233
+        }
+      }
+    ]
+  },
+  "switchPipesOfficePipesQuality": {
+    "resolution": [
+      768,
+      505
+    ],
+    "views": [
+      {
+        "index": 0,
+        "name": "0000-2bd85cc2e3134090b614199e2671400c.jpg",
+        "gaussian": {
+          "psnr": 18.75035956125706,
+          "ssim": 0.7836915300007806,
+          "mae": 23.12006583470847
+        },
+        "mesh": {
+          "psnr": 16.203956014134363,
+          "ssim": 0.6405673672234332,
+          "mae": 24.89255277090209
+        }
+      },
+      {
+        "index": 8,
+        "name": "0008-c7b3f806b12a4caf9962b87c64e03392.jpg",
+        "gaussian": {
+          "psnr": 13.790388149584018,
+          "ssim": 0.6783758707077114,
+          "mae": 43.80737761276128
+        },
+        "mesh": {
+          "psnr": 10.703182508757498,
+          "ssim": 0.44565281751496727,
+          "mae": 55.57786286441144
+        }
+      }
+    ],
+    "averages": {
+      "gaussian": {
+        "psnr": 16.270373855420537,
+        "ssim": 0.731033700354246,
+        "mae": 33.46372172373488
+      },
+      "mesh": {
+        "psnr": 13.453569261445931,
+        "ssim": 0.5431100923692003,
+        "mae": 40.235207817656764
+      }
+    }
+  }
+}

@@ -1,6 +1,16 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-16。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-17。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-17 · Spark RAD 分页 LoD 与近期上游修复
+
+Spark v2.4.0（2026-10-20，MIT，`ffe210dc`）自带的 `build-lod`（`--gsplat --quality --rad-chunked`）与 `SplatMesh({ paged: true })` 已在 pipes 与 office 完成实测：两场景模型总字节由 64.84 / 49.05 MB 降至 18.03 / 13.25 MB（−72.2% / −73.0%，分块 1.46–3.19 MB），共享 8 MiB/s 链路下约 0.62 秒显示首批 5.4 万点、2.68 / 2.24 秒全部分块稳定，留出视角 PSNR 与 PLY 相差仅 +0.0015 / −0.0002 dB，稳态 WebGL2 GPU 绘制无退化。[完整 RAD 对照](RAD-LOD.md)
+
+核对 2026-12-16 上游仓库更新：
+- [Spark PR #513（`de2bebb`，MIT）](https://github.com/sparkjsdev/spark/commit/de2bebb66c6c294a051b49d6d598594ef37d26d4) 将 SPZ v4 ZSTD 解码由 `ruzstd` 换为作者维护的纯 Rust `zrip 0.8.31`（要求 Rust 1.89）；PR 说明在 Node 24 WASM 下测量 5 组场景 ZSTD 流耗时降至约三分之一，但 `poll_sections` 从缓冲区头部移出数据仍是大图总耗时的主要瓶颈。本仓库仍锁定 Spark 2.4.0，尚未测量新版 WASM 与本项目 `pipes`/`office` 的耗时。
+- [Spark PR #505（`8bfd00d`，MIT）](https://github.com/sparkjsdev/spark/commit/8bfd00dfe1ab0d8137cdab3fe86d3904f026825c) 为 `SparkRenderer` 增加 `trimAccumulators()`，用于在场景点数大幅下降并完成一次完整更新和排序后回收过大的 `SplatAccumulator` 显存；后续切出大模型时可参考。
+- [Spark PR #470（`9e09240`，MIT）](https://github.com/sparkjsdev/spark/commit/9e09240) 修复 `encodeExtSh12Rgb` 读取二阶 SH 系数的步长错误（stride 5 改为 3）；[PR #526（`d727a9d`，MIT）](https://github.com/sparkjsdev/spark/commit/d727a9dd677667885b492c54a737a2e46c5c9c80) 修复自定义 `splatEncoding` 生成 LoD 时的 SH 频带缩放解码错误。
+- [SplatTransform `f880c5c`（2026-12-16，MIT）](https://github.com/playcanvas/splat-transform/commit/f880c5c18bb10cc8dadbf2947d62ba9c40a3a6d9) 将 SOG 位置四舍五入到最近 16 位步长（`#393`）；[Brush `28ee6ee`（2026-12-16，Apache-2.0）](https://github.com/ArthurBrussee/brush/commit/28ee6ee) 在 CLI 训练 panic 时以非零状态退出（`#582`）。上述均在 WebGL2 之外或尚未升级依赖，待各自接入条件核验后再测。
 
 ## 2026-12-16 · 预览无缝接替与单流渐进边界
 

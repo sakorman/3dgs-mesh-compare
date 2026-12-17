@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-17 · 验证 Spark RAD 分页 LoD 的体积、首帧与画质
+
+- 使用固定版 Spark 2.4.0 `build-lod --gsplat --quality --rad-chunked` 生成 pipes 与 office 的单流分块 LoD（`F16` 不透明度 + `F32` 坐标 + 8 位 SH）：总传输字节分别从 64.84 / 49.05 MB 降至 18.03 / 13.25 MB（减少 72.2% / 73.0%），全部分块控制在 1.46–3.19 MB。[详细实验报告](docs/RAD-LOD.md)
+- 在共享 8 MiB/s 总带宽、Chromium 156 WebGL2 隔离构建下，RAD 分页在 0.61–0.63 秒渲染首批约 5.4 万点，并在 2.68 / 2.24 秒稳定全部分块（对比 PLY 为 8.13 / 6.25 秒），无双文件重复传输开销；默认 `maxPagedSplats` 需显式下调以防 256 页纹理数组过度预分配。[原始样本](docs/benchmarks/rad-lod-2026-12-17.json)
+- 6 个留出视角平均 PSNR（16.2704 / 18.9533 dB）与 PLY（16.2689 / 18.9534 dB）几乎一致，标定与漫游画布差值约 50 dB；160 帧 ABBA 稳态 GPU 中位耗时为 5.18–5.19 / 4.60–4.61 ms（PLY 为 5.27–5.28 / 4.63–4.64 ms）。因尚待补齐分块 404/断连取消与峰值内存验证，暂不替换默认资产。
+- 核对 12-16 上游提交：[Spark SPZ v4 换用 zrip 解码](https://github.com/sparkjsdev/spark/commit/de2bebb66c6c294a051b49d6d598594ef37d26d4)、[`trimAccumulators` 显存回收](https://github.com/sparkjsdev/spark/commit/8bfd00dfe1ab0d8137cdab3fe86d3904f026825c)、[二阶 SH 步长与 LoD 缩放修复](https://github.com/sparkjsdev/spark/commit/d727a9dd677667885b492c54a737a2e46c5c9c80)及 [SplatTransform SOG 位置舍入](https://github.com/playcanvas/splat-transform/commit/f880c5c18bb10cc8dadbf2947d62ba9c40a3a6d9)。
+
 ## 2026-12-16 · 验证后台接替完整模型与持续浏览预览
 
 - 在 8 MiB/s 受控传输与隔离构建下验证局部合并预览的后台原地接替：管道房与办公室分别在 0.746–0.764 秒和 0.772–0.789 秒进入可自由查看的 18,000 高斯预览，且 Mesh 仅请求和解析一次（之前整页重载为两次）。[对比报告与截图](docs/PLY-PREVIEW.md#后台完整模型接替与持续浏览对照2026-12-16)
