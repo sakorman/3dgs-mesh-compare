@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-18 · 验证 Spark RAD 分页错误隔离与分页池内存边界
+
+- 在隔离原型中复现并修复 Spark 2.4.0 `SplatPager` 的分块故障/取消卡死：基线面对 `pipes-lod.rad` 404、分块 503 与损坏 `.radc` 均需 15.15–15.16 秒等待 `settleFrames` 超时（期间反复重试 29–30 次，且 404 失败后 3 秒仍继续退避告警）；接入外部 `AbortSignal` 联动的 `PagedSplatsFetcher`、`fetchDecodeChunk` 报错传播与 `pager.removeSplats()` 后，三类故障分别在 148 / 273 / 253 ms 内报错停止，重新加载恢复由 8.24–8.25 秒缩短至 0.48–0.51 秒。[错误与内存对照报告](docs/RAD-LOD.md#分块错误隔离加载中止与分页内存验证2026-12-18)
+- 验证限速 1 MiB/s 下点击取消及途中切至 `office`：两种路径均立即中止管道房未完成 HTTP 分块流；清理 `SplatPager` 队列后取消 2.5 秒状态完全归零（基线仍滞留 `isFetching = true`），切换后正常结算 231,428 个高斯且无报错。[原始基准 JSON](docs/benchmarks/rad-lod-p0-memory-2026-12-18.json)
+- 实测开启 `pagedExtSplats: true` 与 SH3 时，6 张 `DataArrayTexture` 按 96 字节/点预先分配 CPU 后备缓冲：Spark 默认 `maxPagedSplats`（`16,777,216` / 256 页）占用 `1,536 MiB`（`pipes` 初载 JS 堆达 `1,590.55 MiB`），限制为 `1,048,576` / `524,288` 后后备缓冲分别降至 `96 / 48 MiB`（降低 93.75% / 96.88%），在 8 页紧边界往返 `pipes → office → pipes` 仍保持画布 SHA-256 完全一致，`viewer.dispose()` 均触发全部分页纹理与索引纹理 `dispose`（物理 VRAM 回收及真实磁盘缓存仍待后续验证）。
+- 核对上游仓库与论文：[Spark PR #524（`fb6c0bc`）](https://github.com/sparkjsdev/spark/commit/fb6c0bc) 将 SPZ v4 解码改为最多 1 MiB 切片的 `zrip` 流式解码，以及虚页换入论文 [arXiv:2506.19415](https://arxiv.org/abs/2506.19415)（CC BY-NC-ND 4.0）与外存 LoD 论文 [arXiv:2507.01110](https://arxiv.org/abs/2507.01110)（CC BY-NC-ND 4.0）；上述仅作技术参考，暂未修改默认站点代码或资产。
+
 ## 2026-12-17 · 验证 Spark RAD 分页 LoD 的体积、首帧与画质
 
 - 使用固定版 Spark 2.4.0 `build-lod --gsplat --quality --rad-chunked` 生成 pipes 与 office 的单流分块 LoD（`F16` 不透明度 + `F32` 坐标 + 8 位 SH）：总传输字节分别从 64.84 / 49.05 MB 降至 18.03 / 13.25 MB（减少 72.2% / 73.0%），全部分块控制在 1.46–3.19 MB。[详细实验报告](docs/RAD-LOD.md)

@@ -1,0 +1,990 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-18T00:08:54.430Z",
+  "p0FaultCases": [
+    {
+      "case": "404:pipes-lod.rad",
+      "guarded": false,
+      "outcome": "加载失败：高斯排序未就绪，请重试。请重试。",
+      "settledOrErrorMs": 15157,
+      "reqCountAtDecision": 1,
+      "quietTargetHits": 0,
+      "quietTotalRadReqs": 0,
+      "warnTotal": 38,
+      "warnDuringQuiet": 7,
+      "errorTotal": 3,
+      "pagerStateAtDecision": {
+        "hasGaussian": false,
+        "pagerExists": true,
+        "isPending": true,
+        "isFetching": true,
+        "fetchPriorityLen": 1,
+        "fetchersLen": 1,
+        "retryVisible": true
+      },
+      "retryRecovered": true,
+      "retryMs": 491,
+      "retryCount": "300,000 个高斯"
+    },
+    {
+      "case": "404:pipes-lod.rad",
+      "guarded": true,
+      "outcome": "加载失败：高斯模型或分块请求失败 (404): http://127.0.0.1:53202/scenes/pipes/pipes-lod.rad。请重试。",
+      "settledOrErrorMs": 148,
+      "reqCountAtDecision": 1,
+      "quietTargetHits": 0,
+      "quietTotalRadReqs": 0,
+      "warnTotal": 0,
+      "warnDuringQuiet": 0,
+      "errorTotal": 3,
+      "pagerStateAtDecision": {
+        "hasGaussian": false,
+        "pagerExists": false,
+        "isPending": false,
+        "isFetching": false,
+        "fetchPriorityLen": 0,
+        "fetchersLen": 0,
+        "retryVisible": true
+      },
+      "retryRecovered": true,
+      "retryMs": 520,
+      "retryCount": "300,000 个高斯"
+    },
+    {
+      "case": "503:pipes-lod-1.radc",
+      "guarded": false,
+      "outcome": "加载失败：高斯排序未就绪，请重试。请重试。",
+      "settledOrErrorMs": 15150,
+      "reqCountAtDecision": 29,
+      "quietTargetHits": 0,
+      "quietTotalRadReqs": 0,
+      "warnTotal": 29,
+      "warnDuringQuiet": 0,
+      "errorTotal": 30,
+      "pagerStateAtDecision": {
+        "hasGaussian": false,
+        "pagerExists": true,
+        "isPending": true,
+        "isFetching": true,
+        "fetchPriorityLen": 6,
+        "fetchersLen": 1,
+        "retryVisible": true
+      },
+      "retryRecovered": true,
+      "retryMs": 8248,
+      "retryCount": "300,000 个高斯"
+    },
+    {
+      "case": "503:pipes-lod-1.radc",
+      "guarded": true,
+      "outcome": "加载失败：高斯模型或分块请求失败 (503): http://127.0.0.1:53249/scenes/pipes/pipes-lod-1.radc。请重试。",
+      "settledOrErrorMs": 273,
+      "reqCountAtDecision": 1,
+      "quietTargetHits": 0,
+      "quietTotalRadReqs": 0,
+      "warnTotal": 2,
+      "warnDuringQuiet": 0,
+      "errorTotal": 2,
+      "pagerStateAtDecision": {
+        "hasGaussian": false,
+        "pagerExists": true,
+        "isPending": false,
+        "isFetching": false,
+        "fetchPriorityLen": 0,
+        "fetchersLen": 0,
+        "retryVisible": true
+      },
+      "retryRecovered": true,
+      "retryMs": 510,
+      "retryCount": "300,000 个高斯"
+    },
+    {
+      "case": "corrupt:pipes-lod-1.radc",
+      "guarded": false,
+      "outcome": "加载失败：高斯排序未就绪，请重试。请重试。",
+      "settledOrErrorMs": 15161,
+      "reqCountAtDecision": 30,
+      "quietTargetHits": 0,
+      "quietTotalRadReqs": 0,
+      "warnTotal": 60,
+      "warnDuringQuiet": 0,
+      "errorTotal": 1,
+      "pagerStateAtDecision": {
+        "hasGaussian": false,
+        "pagerExists": true,
+        "isPending": true,
+        "isFetching": true,
+        "fetchPriorityLen": 6,
+        "fetchersLen": 1,
+        "retryVisible": true
+      },
+      "retryRecovered": true,
+      "retryMs": 8242,
+      "retryCount": "300,000 个高斯"
+    },
+    {
+      "case": "corrupt:pipes-lod-1.radc",
+      "guarded": true,
+      "outcome": "加载失败：Invalid RAD magic: 0xffffffff。请重试。",
+      "settledOrErrorMs": 253,
+      "reqCountAtDecision": 1,
+      "quietTargetHits": 0,
+      "quietTotalRadReqs": 0,
+      "warnTotal": 4,
+      "warnDuringQuiet": 0,
+      "errorTotal": 1,
+      "pagerStateAtDecision": {
+        "hasGaussian": false,
+        "pagerExists": true,
+        "isPending": false,
+        "isFetching": false,
+        "fetchPriorityLen": 0,
+        "fetchersLen": 0,
+        "retryVisible": true
+      },
+      "retryRecovered": true,
+      "retryMs": 481,
+      "retryCount": "300,000 个高斯"
+    }
+  ],
+  "p0AbortAndSwitch": [
+    {
+      "guarded": false,
+      "cancel": {
+        "pipesClosedEarlyOnCancel": 1,
+        "afterCancelRequests": 0,
+        "cancelSnapshot": {
+          "status": "加载已取消，可重新加载或选择其他场景。",
+          "hasGaussian": false,
+          "isFetching": true,
+          "fetchPriorityLen": 1,
+          "fetchersLen": 1,
+          "pageLruSize": 0
+        }
+      },
+      "midSwitch": {
+        "switchSettleMs": 8512,
+        "pipesClosedEarlyOnSwitch": 1,
+        "pipesReqsDuringSwitchPhase": 2,
+        "officeLoadedState": {
+          "sceneId": "office",
+          "countLabel": "231,428 个高斯",
+          "pagedMeshesInPager": 1,
+          "pageLruSize": 5,
+          "fetchPriorityLen": 5
+        }
+      },
+      "errors": []
+    },
+    {
+      "guarded": true,
+      "cancel": {
+        "pipesClosedEarlyOnCancel": 1,
+        "afterCancelRequests": 0,
+        "cancelSnapshot": {
+          "status": "加载已取消，可重新加载或选择其他场景。",
+          "hasGaussian": false,
+          "isFetching": false,
+          "fetchPriorityLen": 0,
+          "fetchersLen": 0,
+          "pageLruSize": 0
+        }
+      },
+      "midSwitch": {
+        "switchSettleMs": 8487,
+        "pipesClosedEarlyOnSwitch": 1,
+        "pipesReqsDuringSwitchPhase": 2,
+        "officeLoadedState": {
+          "sceneId": "office",
+          "countLabel": "231,428 个高斯",
+          "pagedMeshesInPager": 1,
+          "pageLruSize": 5,
+          "fetchPriorityLen": 5
+        }
+      },
+      "errors": []
+    }
+  ],
+  "p1MemoryLifecycle": [
+    {
+      "maxPagedSplatsParam": "default",
+      "lodCleanupTimeoutMs": "default(3000)",
+      "pixelEqual": true,
+      "rows": [
+        {
+          "stage": "pipes-loaded",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "pipes",
+          "numSplatsRendered": 288775,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 12,
+            "textures": 12
+          },
+          "pager": {
+            "maxPages": 256,
+            "maxSplats": 16777216,
+            "extSplats": true,
+            "pageFreelistLen": 250,
+            "pageLruSize": 6,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 1610612736,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 268435456
+              },
+              {
+                "name": "ext",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh0",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh1",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh2",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh3",
+                "byteLength": 268435456
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 1667811428,
+            "totalJSHeapSize": 1672398816
+          },
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "stage": "office-loaded-after-pipes",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "office",
+          "numSplatsRendered": 225643,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 21,
+            "textures": 21
+          },
+          "pager": {
+            "maxPages": 256,
+            "maxSplats": 16777216,
+            "extSplats": true,
+            "pageFreelistLen": 251,
+            "pageLruSize": 5,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 1610612736,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 268435456
+              },
+              {
+                "name": "ext",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh0",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh1",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh2",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh3",
+                "byteLength": 268435456
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 1746860859,
+            "totalJSHeapSize": 1750875711
+          },
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "stage": "pipes-reloaded-after-office",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "pipes",
+          "numSplatsRendered": 288775,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 12,
+            "textures": 12
+          },
+          "pager": {
+            "maxPages": 256,
+            "maxSplats": 16777216,
+            "extSplats": true,
+            "pageFreelistLen": 250,
+            "pageLruSize": 6,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 1610612736,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 268435456
+              },
+              {
+                "name": "ext",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh0",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh1",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh2",
+                "byteLength": 268435456
+              },
+              {
+                "name": "sh3",
+                "byteLength": 268435456
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 1669883290,
+            "totalJSHeapSize": 1673906822
+          },
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        }
+      ],
+      "releaseCheck": {
+        "beforeDisposeMem": {
+          "gaussian": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "mesh": {
+            "geometries": 12,
+            "textures": 12
+          }
+        },
+        "afterDisposeMem": {
+          "gaussian": {
+            "geometries": 1,
+            "textures": 2
+          },
+          "mesh": {
+            "geometries": 0,
+            "textures": 0
+          }
+        },
+        "pagerTexturesDisposed": [
+          {
+            "name": "packed",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "ext",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh0",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh1",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh2",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh3",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          }
+        ],
+        "indicesDisposedCount": 1,
+        "sparkPagerCleared": true,
+        "disposedFlag": true
+      },
+      "errors": []
+    },
+    {
+      "maxPagedSplatsParam": "1048576",
+      "lodCleanupTimeoutMs": "default(3000)",
+      "pixelEqual": true,
+      "rows": [
+        {
+          "stage": "pipes-loaded",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "pipes",
+          "numSplatsRendered": 288775,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 12,
+            "textures": 12
+          },
+          "pager": {
+            "maxPages": 16,
+            "maxSplats": 1048576,
+            "extSplats": true,
+            "pageFreelistLen": 10,
+            "pageLruSize": 6,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 100663296,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 16777216
+              },
+              {
+                "name": "ext",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh0",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh1",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh2",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh3",
+                "byteLength": 16777216
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 125583740,
+            "totalJSHeapSize": 129320268
+          },
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "stage": "office-loaded-after-pipes",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "office",
+          "numSplatsRendered": 225643,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 21,
+            "textures": 21
+          },
+          "pager": {
+            "maxPages": 16,
+            "maxSplats": 1048576,
+            "extSplats": true,
+            "pageFreelistLen": 11,
+            "pageLruSize": 5,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 100663296,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 16777216
+              },
+              {
+                "name": "ext",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh0",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh1",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh2",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh3",
+                "byteLength": 16777216
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 199442107,
+            "totalJSHeapSize": 202581667
+          },
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "stage": "pipes-reloaded-after-office",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "pipes",
+          "numSplatsRendered": 288775,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 12,
+            "textures": 12
+          },
+          "pager": {
+            "maxPages": 16,
+            "maxSplats": 1048576,
+            "extSplats": true,
+            "pageFreelistLen": 10,
+            "pageLruSize": 6,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 100663296,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 16777216
+              },
+              {
+                "name": "ext",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh0",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh1",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh2",
+                "byteLength": 16777216
+              },
+              {
+                "name": "sh3",
+                "byteLength": 16777216
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 195173881,
+            "totalJSHeapSize": 199998749
+          },
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        }
+      ],
+      "releaseCheck": {
+        "beforeDisposeMem": {
+          "gaussian": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "mesh": {
+            "geometries": 12,
+            "textures": 12
+          }
+        },
+        "afterDisposeMem": {
+          "gaussian": {
+            "geometries": 1,
+            "textures": 2
+          },
+          "mesh": {
+            "geometries": 0,
+            "textures": 0
+          }
+        },
+        "pagerTexturesDisposed": [
+          {
+            "name": "packed",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "ext",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh0",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh1",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh2",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh3",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          }
+        ],
+        "indicesDisposedCount": 1,
+        "sparkPagerCleared": true,
+        "disposedFlag": true
+      },
+      "errors": []
+    },
+    {
+      "maxPagedSplatsParam": "524288",
+      "lodCleanupTimeoutMs": "default(3000)",
+      "pixelEqual": true,
+      "rows": [
+        {
+          "stage": "pipes-loaded",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "pipes",
+          "numSplatsRendered": 288775,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 12,
+            "textures": 12
+          },
+          "pager": {
+            "maxPages": 8,
+            "maxSplats": 524288,
+            "extSplats": true,
+            "pageFreelistLen": 2,
+            "pageLruSize": 6,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 50331648,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 8388608
+              },
+              {
+                "name": "ext",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh0",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh1",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh2",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh3",
+                "byteLength": 8388608
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 88783404,
+            "totalJSHeapSize": 93046092
+          },
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "stage": "office-loaded-after-pipes",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "office",
+          "numSplatsRendered": 225643,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 21,
+            "textures": 21
+          },
+          "pager": {
+            "maxPages": 8,
+            "maxSplats": 524288,
+            "extSplats": true,
+            "pageFreelistLen": 3,
+            "pageLruSize": 5,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 50331648,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 8388608
+              },
+              {
+                "name": "ext",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh0",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh1",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh2",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh3",
+                "byteLength": 8388608
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 147428979,
+            "totalJSHeapSize": 152315747
+          },
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "stage": "pipes-reloaded-after-office",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "scene": "pipes",
+          "numSplatsRendered": 288775,
+          "gaussianMemory": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "meshMemory": {
+            "geometries": 12,
+            "textures": 12
+          },
+          "pager": {
+            "maxPages": 8,
+            "maxSplats": 524288,
+            "extSplats": true,
+            "pageFreelistLen": 2,
+            "pageLruSize": 6,
+            "splatsEntries": 1,
+            "uniqueBackingBytes": 50331648,
+            "allocatedTextures": [
+              {
+                "name": "packed",
+                "byteLength": 8388608
+              },
+              {
+                "name": "ext",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh0",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh1",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh2",
+                "byteLength": 8388608
+              },
+              {
+                "name": "sh3",
+                "byteLength": 8388608
+              }
+            ],
+            "activeDataTextures": [
+              "packed",
+              "ext",
+              "sh0",
+              "sh1",
+              "sh2",
+              "sh3"
+            ]
+          },
+          "jsHeap": {
+            "usedJSHeapSize": 147387917,
+            "totalJSHeapSize": 152477085
+          },
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        }
+      ],
+      "releaseCheck": {
+        "beforeDisposeMem": {
+          "gaussian": {
+            "geometries": 2,
+            "textures": 14
+          },
+          "mesh": {
+            "geometries": 12,
+            "textures": 12
+          }
+        },
+        "afterDisposeMem": {
+          "gaussian": {
+            "geometries": 1,
+            "textures": 2
+          },
+          "mesh": {
+            "geometries": 0,
+            "textures": 0
+          }
+        },
+        "pagerTexturesDisposed": [
+          {
+            "name": "packed",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "ext",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh0",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh1",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh2",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          },
+          {
+            "name": "sh3",
+            "disposeCount": 1,
+            "sourceDataIsNull": true
+          }
+        ],
+        "indicesDisposedCount": 1,
+        "sparkPagerCleared": true,
+        "disposedFlag": true
+      },
+      "errors": []
+    }
+  ]
+}

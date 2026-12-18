@@ -1,6 +1,16 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-17。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-18。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-18 · RAD 分页失败隔离、96 B/点后备缓冲与虚页论文核对
+
+对 Spark 2.4.0（`ffe210dc`，MIT）`SplatPager` 的两条生产门槛完成实测对照：[P0/P1 实测报告](RAD-LOD.md#分块错误隔离加载中止与分页内存验证2026-12-18) · [原始数据](benchmarks/rad-lod-p0-memory-2026-12-18.json)
+- **错误传播与取消**：原生 `SplatPager.driveFetchers` 对 chunk 503 与损坏字节重复退避请求 29–30 次直至 `settleFrames` 15 秒超时，且取消后仍残留待取队列；经自定义 `PagedSplatsFetcher` + `fetchDecodeChunk` 错误转发并配合 `pager.removeSplats()` 清理后，404 / 503 / 损坏分块分别在 148 / 273 / 253 ms 终止并允许 481–520 ms 内点击重试恢复，取消后即刻清空分页器。
+- **分页池后备内存**：开启 `pagedExtSplats: true` 与 SH3 时，6 张 `RGBA32UI` `DataArrayTexture` 合计按 `96 B/点` 预分配 CPU 后备缓冲——默认 `maxPagedSplats = 16,777,216`（256 页）占用 `1,536 MiB`（`pipes` 就绪 `usedJSHeapSize = 1,590.55 MiB`），限制为 `1,048,576` / `524,288` 后降至 `96 / 48 MiB` 且往返切换画布完全一致、`viewer.dispose()` 均触发全部 6 张纹理与索引纹理 `dispose`。
+
+核对 2026-12-17–12-18 上游仓库与论文（未升级依赖，以下均待在目标场景实测）：
+- [Spark PR #524（`fb6c0bc`，2026-12-17，MIT）](https://github.com/sparkjsdev/spark/commit/fb6c0bc)（随后于 [`5464c3a`](https://github.com/sparkjsdev/spark/commit/5464c3a) 更新构建产物）：在流式读取 SPZ v4 时按最多 1 MiB 切片边收边用 `zrip` push 解码并直接喂给区段解析器，不再等待整文件解码及整缓冲搬移。本项目仍使用 Spark 2.4.0，尚未测量新 SPZ v4 WASM 解码对 `pipes`/`office` 的耗时变化；`Brush`、`gsplat`、`SplatTransform`、`SuperSplat Viewer`、`Gaussian Splat Lite` 与 `WebSplatter` 自 12-16 以来均无新提交。
+- [Virtual Memory for 3D Gaussian Splatting](https://arxiv.org/abs/2506.19415)（2025-06-24 提交，CC BY-NC-ND 4.0，arXiv 页未附公开仓库）与 [A LoD of Gaussians](https://arxiv.org/abs/2507.01110)（v1 2025-07-01、v4 2026-02-17，CC BY-NC-ND 4.0，arXiv 页未附公开仓库）：分别通过虚拟纹理页表与 CPU 外存混合层次 / Sequential Point Trees 按视角动态流式换入可见高斯并降低显存；与 `SplatPager` 思路一致但未提供可复现浏览器实现，且本实验只覆盖桌面 Chromium 156 WebGL2 两个室内场景，未测 WebGPU、原生 Metal 或 CUDA。
 
 ## 2026-12-17 · Spark RAD 分页 LoD 与近期上游修复
 
