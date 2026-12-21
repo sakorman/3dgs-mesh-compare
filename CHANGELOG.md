@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-21 · 验证 Spark RAD 分块的 Chromium 缓存复用与跨进程重启
+
+- 在隔离原型中使用 `Cache-Control: public, max-age=600`、`ETag` 与 `Accept-Ranges: bytes` 完成 Chromium 156 临时上下文 ABBA 对照：两场景 RAD 合计 31.27 MB（全部 13 个文件 `≤ 3.19 MB`）完整落入 50 MiB 内存缓存，往返 `pipes → office → pipes → office` 时包括 `206 Partial Content` 根 `.rad` 在内全部命中缓存（**0 B / 0 请求**，CDP 与 Resource Timing 均为 7/7 + 6/6 命中），而同条件 PLY 每次切回仍重传 64.84 / 49.05 MB。[详细缓存对照](docs/RAD-LOD.md#浏览器-http-缓存与跨进程重启复用2026-12-21)
+- 在共享 8 MiB/s 链路下，临时上下文切回 `pipes` 与 `office` 的就绪时间由 PLY 的 8,001 / 6,117 ms 降至 RAD 的 **540 / 523 ms**（降低 93.3% / 91.5%）；持久化配置关闭浏览器并重启新进程后，两场景同样 0 字节重传（802 / 584 ms 就绪），切回与重启前后两侧画布 SHA-256 逐像素一致。[原始基准 JSON](docs/benchmarks/rad-lod-cache-2026-12-21.json)
+- 记录局限与新观测：本机零网络时延下 RAD 切回总耗时（461–574 / 434–441 ms）不低于 PLY（455–472 / 427–431 ms），且 8 MiB/s 首次进入 `pipes` 时虽 ~2.38 秒下载完 6 块 `.radc`，但 `settle()` 持续逐帧渲染期间 `SparkRenderer.sorting` 延续至 3.96–4.53 秒，列为下一步排查项；公网 CDN、缓存过期 `304`、WebGPU、原生 Metal、CUDA 与移动端均未测，暂不改动默认站点或资产。
+- 核对上游实现：[Spark PR #517（`99c8cfa`）](https://github.com/sparkjsdev/spark/commit/99c8cfa) 说明 `sortRadial` 变更在下一次排序生效并在编辑器切换时显式调用 `spark.update`；[Chromium 156 `http_cache_transaction.cc`](https://github.com/chromium/chromium/blob/156.0.8078.4/net/http/http_cache_transaction.cc#L371-L386) 的部分响应缓存路径与本次 `206` 根索引命中表现一致。
+
 ## 2026-12-18 · 验证 Spark RAD 分页错误隔离与分页池内存边界
 
 - 在隔离原型中复现并修复 Spark 2.4.0 `SplatPager` 的分块故障/取消卡死：基线面对 `pipes-lod.rad` 404、分块 503 与损坏 `.radc` 均需 15.15–15.16 秒等待 `settleFrames` 超时（期间反复重试 29–30 次，且 404 失败后 3 秒仍继续退避告警）；接入外部 `AbortSignal` 联动的 `PagedSplatsFetcher`、`fetchDecodeChunk` 报错传播与 `pager.removeSplats()` 后，三类故障分别在 148 / 273 / 253 ms 内报错停止，重新加载恢复由 8.24–8.25 秒缩短至 0.48–0.51 秒。[错误与内存对照报告](docs/RAD-LOD.md#分块错误隔离加载中止与分页内存验证2026-12-18)

@@ -1,6 +1,15 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-18。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-21。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-21 · RAD 分块浏览器缓存复用与 `sortRadial` 上游说明
+
+完成 Spark 2.4.0 RAD 分块 LoD 在 Chromium 156（Apple M5 WebGL2）下的真实 HTTP 缓存对照（`Cache-Control: public, max-age=600`、`ETag`、`Accept-Ranges: bytes`）：[缓存对照报告](RAD-LOD.md#浏览器-http-缓存与跨进程重启复用2026-12-21) · [原始数据](benchmarks/rad-lod-cache-2026-12-21.json)
+- **临时内存缓存与 `206` 根索引**：两场景 RAD 合计仅 31.27 MB（29.82 MiB）且 13 个文件均 `≤ 3.19 MB`，处于 Chromium 156 内存缓存总上限（50 MiB）与单文件上限（6.25 MiB）以内；实测在临时上下文往返 `pipes → office → pipes → office` 时，包括 `Range: bytes=0-65535` 的 `206` 根 `.rad` 在内全部 **7/7 + 6/6 命中缓存（0 B 重传）**，与 [Chromium `http_cache_transaction.cc`（BSD-3-Clause）](https://github.com/chromium/chromium/blob/156.0.8078.4/net/http/http_cache_transaction.cc#L371-L386) 的部分响应缓存路径一致；此前完整 PLY 与 4 MiB 串行分块 PLY 在相同临时上下文均 100% 重传。
+- **跨进程磁盘缓存与流式排序观测**：在共享 8 MiB/s 链路下，持久化配置重启新 Chromium 进程后 `pipes` / `office` 同样 0 字节重传（802 / 584 ms 就绪，画布 SHA-256 完全一致）；但在 8 MiB/s 首次进入 `pipes` 时发现全部分块 ~2.38 秒下载完成后，`settle()` 持续逐帧提交导致 `SparkRenderer.sorting`（深度回读/排序）延续至 3.96–4.53 秒，待后续单独核查。公网 CDN、缓存过期 `304`、WebGPU、原生 Metal、CUDA 与移动端均未验证。
+
+核对 2026-12-18–12-21 上游仓库更新：
+- [Spark PR #517（`99c8cfa`，2026-12-18，MIT）](https://github.com/sparkjsdev/spark/commit/99c8cfa) 明确文档化 `SparkRenderer.sortRadial` 变更仅在下一次排序时生效，并在编辑器示例中切换时显式调用 `spark.update({ scene, camera })`（撤回了将 `sortRadial` 变动视为视角变更的初次尝试）；本项目固定 `sortRadial: false`，若将来提供开关需显式触发更新。`Brush`、`gsplat`、`SplatTransform`、`SuperSplat Viewer`、`Gaussian Splat Lite` 与 `WebSplatter` 均无 12-16 之后的新提交。
 
 ## 2026-12-18 · RAD 分页失败隔离、96 B/点后备缓冲与虚页论文核对
 

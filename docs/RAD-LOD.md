@@ -69,13 +69,45 @@ Spark 2.4.0 的 `SplatPager.driveFetchers` 在分块加载 reject 后仅记录�
 - 在 **8 页（`524,288` 点）** 紧边界下连续切换 `pipes`（6 块）与 `office`（5 块）并切回 `pipes`，`pipes` 左右画布 SHA-256 与初载完全一致（`pixelEqual: true`），表明单场景接入 RAD 时将 `maxPagedSplats` 设为 `1,048,576` 或 `524,288` 即可节省 1.4 GiB 以上桌面 JS 堆/后备缓冲，无需默认 256 页预分配。
 - 三组配置在执行 `viewer.dispose()` 后，`packed`/`ext`/`sh0`–`sh3` 全部 6 张 `DataArrayTexture` 及 `PagedSplats.dynoIndices` 均触发 1 次 `dispose` 事件且 `source.data === null`，`spark.pager` 置空；`Gaussian` 的 `renderer.info.memory` 从 `2 geometries / 14 textures` 降至 `1 / 2`（不低于 [PLY 生命周期基线](benchmarks/lifecycle-memory-2026-11-09.json) 结束时的 `1 / 3`），但该计数与 JS 堆读数同样不直接证明浏览器图像或 GPU 驱动已回收物理显存。
 
+## 浏览器 HTTP 缓存与跨进程重启复用（2026-12-21）
+
+在 `68e0c28` 对应的隔离站点中，使用与 2026-12-08 [4 MiB 分块缓存实验](LOAD-TIMING.md#4-mib-分块与临时缓存)一致的本地 HTTP/1.1 缓存头（`Cache-Control: public, max-age=600`、`ETag`、`Accept-Ranges: bytes`），对照验证了 Chromium 156（Apple M5 WebGL2，视口 1440 × 1000，DPR 1）下完整 PLY 与 RAD 分块（`guarded=1, maxPagedSplats=524288`）在临时上下文内存缓存、8 MiB/s 共享链路切回，以及持久化磁盘缓存跨进程重启时的表现。[完整缓存基准 JSON](benchmarks/rad-lod-cache-2026-12-21.json)
+
+### 临时上下文 ABBA 对照（无带宽限速，`ply-1 → rad-1 → rad-2 → ply-2`）
+
+此前测试中，两场景完整 PLY（64.84 + 49.05 = 113.89 MB）及 4 MiB 串行分块 PLY（同为 113.89 MB，超出 Chromium 50 MiB 内存缓存容量）在临时上下文 `pipes → office → pipes → office` 切回时均 **100% 重传**。RAD 两场景合计仅 **31.27 MB（29.82 MiB）** 且 13 个文件均 `≤ 3.19 MB`（低于 6.25 MiB 单文件上限），实测结果如下：
+
+| 访问步骤（每组串行 4 步） | PLY 服务器发送（#1 / #2） | RAD 服务器发送（#1 / #2） | RAD 缓存命中（CDP / RT `cache`） | PLY 就绪 `totalMs` | RAD 就绪 `totalMs` |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `pipes` 首次进入 | 64,843,796 B（1 req） | 18,026,832 B（7 req） | 0/7（`206` 根 + 6 块 `200`） | 616 / 545 ms | 618 / 666 ms |
+| `office` 首次切入 | 49,050,760 B（1 req） | 13,246,128 B（6 req） | 0/6（`206` 根 + 5 块 `200`） | 415 / 412 ms | 477 / 501 ms |
+| `pipes` 切回 | **64,843,796 B**（1 req） | **0 B（0 req）** | **7/7**（含 `206` 根与 6 块） | 472 / 455 ms | 461 / 574 ms |
+| `office` 切回 | **49,050,760 B**（1 req） | **0 B（0 req）** | **6/6**（含 `206` 根与 5 块） | 427 / 431 ms | 441 / 434 ms |
+
+- 在零网络时延的本机不限速环境下，RAD 虽把切回传输降至 0 字节，但因分块 WASM 解码与分页上传开销，纯本机 `loadingTotalMs` 与 PLY 接近（甚至略慢 10–110 ms），不能将零网络耗时等同于整体加速。
+
+### 共享 8 MiB/s 链路切回与持久化磁盘缓存进程重启
+
+| 配置与访问步骤 | 场景 | 服务器发送高斯字节 / 请求 | CDP / RT 缓存命中 | `loadingTotalMs`（可见墙钟） | 首次可见（点数） | 画面 SHA-256 一致 |
+| --- | --- | ---: | --- | ---: | ---: | --- |
+| 临时 · 8 MiB/s · PLY 首次 | `pipes` / `office` | 64.84 / 49.05 MB（1 / 1） | 0/1 · 0/1 | 8,089 / 6,111 ms | — | — |
+| 临时 · 8 MiB/s · PLY 切回 | `pipes` / `office` | **64.84 / 49.05 MB**（1 / 1） | 0/1 · 0/1 | **8,001 / 6,117 ms** | — | `true` / `true` |
+| 临时 · 8 MiB/s · RAD 首次 | `pipes` / `office` | 18.03 / 13.25 MB（7 / 6） | 0/7 · 0/6 | 4,528 / 2,633 ms | 674 ms（54,735） | — |
+| 临时 · 8 MiB/s · RAD 切回 | `pipes` / `office` | **0 B / 0 B**（0 / 0） | **7/7 · 6/6** | **540 / 523 ms**（−93.3% / −91.5%） | — | `true` / `true` |
+| 持久化进程 1 · 8 MiB/s · RAD 首次 | `pipes` / `office` | 18.03 / 13.25 MB（7 / 6） | 0/7 · 0/6 | 4,207 / 2,758 ms | 639 ms（54,735） | — |
+| 持久化进程 1 · 8 MiB/s · RAD 切回 | `pipes` / `office` | **0 B / 0 B**（0 / 0） | **7/7 · 6/6** | **553 / 575 ms** | — | — |
+| 持久化进程 2（重启新进程）· RAD | `pipes` / `office` | **0 B / 0 B**（0 / 0） | **7/7 · 6/6** | **802 / 584 ms**（932 / 647 ms） | 381 ms（54,735） | **`true` / `true`** |
+
+- **206 Range 根索引缓存核实**：`pipes-lod.rad`（1,928 B）与 `office-lod.rad`（1,840 B）在首次请求中均带 `Range: bytes=0-65535` 并收到 `206 Partial Content`；在临时上下文切回与持久化跨进程重启中均由 Chromium HTTP 缓存直接命中（服务器 0 请求、`transferSize = 0`、`deliveryType = cache`）。
+- **流式阶段排序争用观测**：在 8 MiB/s 首次进入 `pipes` 时，全部 6 个 `.radc` 分块实际在 **~2.38 秒** 即下载完毕，但 `settle()` 持续逐帧提交 WebGL2 渲染期间 `SparkRenderer.sorting`（异步深度回读与排序）保持 `true` 至 **3.96–4.53 秒**（较 12-17 无缓存实验的 2.68 秒长约 1.5–1.8 秒）。流式传输期间连续 `requestAnimationFrame` 与 `readbackDepth` 围栏等待的争用值得后续单独排查。
+
 ## 接入门槛与未验证事项
 
-1. **已验证的前提（隔离原型）**：上述两项接入门槛均已完成实测对照——`maxPagedSplats` 限制为 `1,048,576` / `524,288` 可避免 1.5 GiB 过度预分配且保持切回像素一致；`GuardedPagedSplatsFetcher` + `fetchDecodeChunk` 包装与 `pager.removeSplats` 清理可将 404/503/损坏分块的 15 秒重试卡死缩短至 148–273 ms。因默认主干页当前处于单文件 PLY 基线且工作区另有未合入的本地重建页面修改，暂不在本次直接替换 `src/` 与默认资产。
-2. **仍待验证事项**：真实浏览器磁盘缓存与跨进程重启下的多 `.radc` 分块命中表现、大于 `lodSplatCount`（>250 万点）时的 LoD 抽稀画质，以及 WebGPU、原生 Metal、CUDA 与移动浏览器环境。
+1. **已验证的前提（隔离原型）**：`maxPagedSplats` 限制（1,536 → 96 / 48 MiB）、404/503/损坏/取消的快速失败隔离（15.2 s → 148–273 ms），以及 Chromium 156 临时内存缓存与持久化磁盘缓存跨进程重启（切回与重启均 0 B 重传、像素逐字节一致）均已在隔离原型完成验证。因工作区另有未合入的本地重建页面修改且默认查看器仍采用单文件 PLY，暂不在本次替换 `src/` 与默认资产。
+2. **仍待验证事项**：公网 CDN 延迟与缓存过期（`304` 再验证）场景、8 MiB/s 流式加载期间 `settle()` 连续渲染与 `SparkRenderer.readbackDepth` 争用原因、大于 `lodSplatCount`（>250 万点）时的 LoD 抽稀画质，以及 WebGPU、原生 Metal、CUDA 与移动浏览器环境。
 
 ## 复现步骤
 
 1. 使用 `.qa/wasm-build` 固定 Spark `ffe210dc` 工具链编译 `build-lod --no-default-features --locked`，分别对 `public/scenes/{pipes,office}/gaussians.ply` 执行 `--gsplat --quality --rad-chunked`。
 2. 从 `cf46c6f` 提取隔离站点至 `.qa/rad-lod/site`，在副本中为 `SparkRenderer` 开启 `enableLod: true, pagedExtSplats: true`，并按 URL 参数切换 `maxPagedSplats`（`default` / `1048576` / `524288`）与 `guarded`（基线 `SplatMesh({ url, paged: true })` vs `PagedSplatsFetcher` 错误/取消包装器）。
-3. 分别执行 `.qa/rad-lod/run.cjs`（画质、截图、单连接 8 MiB/s 流式、160 帧 ABBA 渲染性能）、`.qa/rad-lod/shared_stream.cjs`（共享 8 MiB/s 链路及 `pipes → office → pipes` 切换校验）与 `.qa/rad-lod/p0_memory_check.cjs`（404/503/损坏/取消隔离与分页内存生命周期）。
+3. 分别执行 `.qa/rad-lod/run.cjs`（画质、截图、单连接 8 MiB/s 流式、160 帧 ABBA 渲染性能）、`.qa/rad-lod/shared_stream.cjs`（共享 8 MiB/s 链路及 `pipes → office → pipes` 切换校验）、`.qa/rad-lod/p0_memory_check.cjs`（404/503/损坏/取消隔离与分页内存生命周期）与 `.qa/rad-lod/cache_check.cjs`（临时上下文 ABBA、8 MiB/s 切回及持久化磁盘缓存跨进程重启）。

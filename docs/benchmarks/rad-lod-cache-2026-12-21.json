@@ -1,0 +1,2632 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-21T02:13:12.850Z",
+  "cacheControl": "public, max-age=600",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "radOptions": {
+    "guarded": true,
+    "maxPagedSplats": 524288
+  },
+  "unthrottledEphemeral": [
+    {
+      "label": "ply-1",
+      "mode": "ply",
+      "bandwidthBps": 0,
+      "contextType": "ephemeral",
+      "pipesPixelEqual": true,
+      "officePixelEqual": true,
+      "steps": [
+        {
+          "step": 0,
+          "visit": "first",
+          "scene": "pipes",
+          "visibleWallMs": 746,
+          "loadingTotalMs": 616,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 64843796,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "transferSize": 64844096,
+              "encodedBodySize": 64843796,
+              "decodedBodySize": 64843796,
+              "deliveryType": "",
+              "durationMs": 264
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 1,
+          "visit": "first",
+          "scene": "office",
+          "visibleWallMs": 464,
+          "loadingTotalMs": 415,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 49050760,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "transferSize": 49051060,
+              "encodedBodySize": 49050760,
+              "decodedBodySize": 49050760,
+              "deliveryType": "",
+              "durationMs": 168
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "step": 2,
+          "visit": "switch-back",
+          "scene": "pipes",
+          "visibleWallMs": 488,
+          "loadingTotalMs": 472,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 64843796,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "transferSize": 64844096,
+              "encodedBodySize": 64843796,
+              "decodedBodySize": 64843796,
+              "deliveryType": "",
+              "durationMs": 203
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 3,
+          "visit": "switch-back",
+          "scene": "office",
+          "visibleWallMs": 457,
+          "loadingTotalMs": 427,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 49050760,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "transferSize": 49051060,
+              "encodedBodySize": 49050760,
+              "decodedBodySize": 49050760,
+              "deliveryType": "",
+              "durationMs": 177
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    },
+    {
+      "label": "rad-1",
+      "mode": "rad-paged",
+      "bandwidthBps": 0,
+      "contextType": "ephemeral",
+      "pipesPixelEqual": true,
+      "officePixelEqual": true,
+      "steps": [
+        {
+          "step": 0,
+          "visit": "first",
+          "scene": "pipes",
+          "visibleWallMs": 744,
+          "loadingTotalMs": 618,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 353,
+          "firstRenderSplats": 54735,
+          "serverGaussianBytes": 18026832,
+          "serverGaussianReqCount": 7,
+          "serverRootReqs": [
+            {
+              "file": "pipes-lod.rad",
+              "status": 206,
+              "range": "bytes=0-65535",
+              "bytesSent": 1928
+            }
+          ],
+          "serverChunkReqCount": 6,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 7,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "status": 206,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "transferSize": 2228,
+              "encodedBodySize": 1928,
+              "decodedBodySize": 1928,
+              "deliveryType": "",
+              "durationMs": 9
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "transferSize": 3167268,
+              "encodedBodySize": 3166968,
+              "decodedBodySize": 3166968,
+              "deliveryType": "",
+              "durationMs": 5
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "transferSize": 3023836,
+              "encodedBodySize": 3023536,
+              "decodedBodySize": 3023536,
+              "deliveryType": "",
+              "durationMs": 6
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "transferSize": 3188820,
+              "encodedBodySize": 3188520,
+              "decodedBodySize": 3188520,
+              "deliveryType": "",
+              "durationMs": 22
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "transferSize": 3093580,
+              "encodedBodySize": 3093280,
+              "decodedBodySize": 3093280,
+              "deliveryType": "",
+              "durationMs": 24
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "transferSize": 3061924,
+              "encodedBodySize": 3061624,
+              "decodedBodySize": 3061624,
+              "deliveryType": "",
+              "durationMs": 6
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "transferSize": 2491276,
+              "encodedBodySize": 2490976,
+              "decodedBodySize": 2490976,
+              "deliveryType": "",
+              "durationMs": 6
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 1,
+          "visit": "first",
+          "scene": "office",
+          "visibleWallMs": 524,
+          "loadingTotalMs": 477,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 1145,
+          "firstRenderSplats": 101830,
+          "serverGaussianBytes": 13246128,
+          "serverGaussianReqCount": 6,
+          "serverRootReqs": [
+            {
+              "file": "office-lod.rad",
+              "status": 206,
+              "range": "bytes=0-65535",
+              "bytesSent": 1840
+            }
+          ],
+          "serverChunkReqCount": 5,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 6,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "status": 206,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "transferSize": 2140,
+              "encodedBodySize": 1840,
+              "decodedBodySize": 1840,
+              "deliveryType": "",
+              "durationMs": 7
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "transferSize": 3080444,
+              "encodedBodySize": 3080144,
+              "decodedBodySize": 3080144,
+              "deliveryType": "",
+              "durationMs": 5
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "transferSize": 2923932,
+              "encodedBodySize": 2923632,
+              "decodedBodySize": 2923632,
+              "deliveryType": "",
+              "durationMs": 6
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "transferSize": 2922524,
+              "encodedBodySize": 2922224,
+              "decodedBodySize": 2922224,
+              "deliveryType": "",
+              "durationMs": 13
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "transferSize": 2859956,
+              "encodedBodySize": 2859656,
+              "decodedBodySize": 2859656,
+              "deliveryType": "",
+              "durationMs": 13
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "transferSize": 1458932,
+              "encodedBodySize": 1458632,
+              "decodedBodySize": 1458632,
+              "deliveryType": "",
+              "durationMs": 3
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "step": 2,
+          "visit": "switch-back",
+          "scene": "pipes",
+          "visibleWallMs": 480,
+          "loadingTotalMs": 461,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 1603,
+          "firstRenderSplats": 54735,
+          "serverGaussianBytes": 0,
+          "serverGaussianReqCount": 0,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 7,
+          "cdpGaussianFromCacheCount": 7,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "status": 206,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "status": 200,
+              "fromDiskCache": true
+            }
+          ],
+          "rtGaussianZeroTransferCount": 7,
+          "rtGaussianCacheDeliveryCount": 7,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "transferSize": 0,
+              "encodedBodySize": 1928,
+              "decodedBodySize": 1928,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3166968,
+              "decodedBodySize": 3166968,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3023536,
+              "decodedBodySize": 3023536,
+              "deliveryType": "cache",
+              "durationMs": 3
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3188520,
+              "decodedBodySize": 3188520,
+              "deliveryType": "cache",
+              "durationMs": 3
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3093280,
+              "decodedBodySize": 3093280,
+              "deliveryType": "cache",
+              "durationMs": 11
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3061624,
+              "decodedBodySize": 3061624,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2490976,
+              "decodedBodySize": 2490976,
+              "deliveryType": "cache",
+              "durationMs": 1
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 3,
+          "visit": "switch-back",
+          "scene": "office",
+          "visibleWallMs": 465,
+          "loadingTotalMs": 441,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 2240,
+          "firstRenderSplats": 54230,
+          "serverGaussianBytes": 0,
+          "serverGaussianReqCount": 0,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 6,
+          "cdpGaussianFromCacheCount": 6,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "status": 206,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": true
+            }
+          ],
+          "rtGaussianZeroTransferCount": 6,
+          "rtGaussianCacheDeliveryCount": 6,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "transferSize": 0,
+              "encodedBodySize": 1840,
+              "decodedBodySize": 1840,
+              "deliveryType": "cache",
+              "durationMs": 0
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3080144,
+              "decodedBodySize": 3080144,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2923632,
+              "decodedBodySize": 2923632,
+              "deliveryType": "cache",
+              "durationMs": 2
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2922224,
+              "decodedBodySize": 2922224,
+              "deliveryType": "cache",
+              "durationMs": 4
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2859656,
+              "decodedBodySize": 2859656,
+              "deliveryType": "cache",
+              "durationMs": 11
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "transferSize": 0,
+              "encodedBodySize": 1458632,
+              "decodedBodySize": 1458632,
+              "deliveryType": "cache",
+              "durationMs": 1
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    },
+    {
+      "label": "rad-2",
+      "mode": "rad-paged",
+      "bandwidthBps": 0,
+      "contextType": "ephemeral",
+      "pipesPixelEqual": true,
+      "officePixelEqual": true,
+      "steps": [
+        {
+          "step": 0,
+          "visit": "first",
+          "scene": "pipes",
+          "visibleWallMs": 788,
+          "loadingTotalMs": 666,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 366,
+          "firstRenderSplats": 54735,
+          "serverGaussianBytes": 18026832,
+          "serverGaussianReqCount": 7,
+          "serverRootReqs": [
+            {
+              "file": "pipes-lod.rad",
+              "status": 206,
+              "range": "bytes=0-65535",
+              "bytesSent": 1928
+            }
+          ],
+          "serverChunkReqCount": 6,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 7,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "status": 206,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "transferSize": 2228,
+              "encodedBodySize": 1928,
+              "decodedBodySize": 1928,
+              "deliveryType": "",
+              "durationMs": 8
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "transferSize": 3167268,
+              "encodedBodySize": 3166968,
+              "decodedBodySize": 3166968,
+              "deliveryType": "",
+              "durationMs": 5
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "transferSize": 3023836,
+              "encodedBodySize": 3023536,
+              "decodedBodySize": 3023536,
+              "deliveryType": "",
+              "durationMs": 5
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "transferSize": 3188820,
+              "encodedBodySize": 3188520,
+              "decodedBodySize": 3188520,
+              "deliveryType": "",
+              "durationMs": 22
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "transferSize": 3093580,
+              "encodedBodySize": 3093280,
+              "decodedBodySize": 3093280,
+              "deliveryType": "",
+              "durationMs": 23
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "transferSize": 3061924,
+              "encodedBodySize": 3061624,
+              "decodedBodySize": 3061624,
+              "deliveryType": "",
+              "durationMs": 7
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "transferSize": 2491276,
+              "encodedBodySize": 2490976,
+              "decodedBodySize": 2490976,
+              "deliveryType": "",
+              "durationMs": 8
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 1,
+          "visit": "first",
+          "scene": "office",
+          "visibleWallMs": 540,
+          "loadingTotalMs": 501,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 1112,
+          "firstRenderSplats": 54230,
+          "serverGaussianBytes": 13246128,
+          "serverGaussianReqCount": 6,
+          "serverRootReqs": [
+            {
+              "file": "office-lod.rad",
+              "status": 206,
+              "range": "bytes=0-65535",
+              "bytesSent": 1840
+            }
+          ],
+          "serverChunkReqCount": 5,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 6,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "status": 206,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "transferSize": 2140,
+              "encodedBodySize": 1840,
+              "decodedBodySize": 1840,
+              "deliveryType": "",
+              "durationMs": 7
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "transferSize": 3080444,
+              "encodedBodySize": 3080144,
+              "decodedBodySize": 3080144,
+              "deliveryType": "",
+              "durationMs": 5
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "transferSize": 2923932,
+              "encodedBodySize": 2923632,
+              "decodedBodySize": 2923632,
+              "deliveryType": "",
+              "durationMs": 5
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "transferSize": 2859956,
+              "encodedBodySize": 2859656,
+              "decodedBodySize": 2859656,
+              "deliveryType": "",
+              "durationMs": 11
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "transferSize": 2922524,
+              "encodedBodySize": 2922224,
+              "decodedBodySize": 2922224,
+              "deliveryType": "",
+              "durationMs": 11
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "transferSize": 1458932,
+              "encodedBodySize": 1458632,
+              "decodedBodySize": 1458632,
+              "deliveryType": "",
+              "durationMs": 3
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "step": 2,
+          "visit": "switch-back",
+          "scene": "pipes",
+          "visibleWallMs": 593,
+          "loadingTotalMs": 574,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 1761,
+          "firstRenderSplats": 54735,
+          "serverGaussianBytes": 0,
+          "serverGaussianReqCount": 0,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 7,
+          "cdpGaussianFromCacheCount": 7,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "status": 206,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "status": 200,
+              "fromDiskCache": true
+            }
+          ],
+          "rtGaussianZeroTransferCount": 7,
+          "rtGaussianCacheDeliveryCount": 7,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "transferSize": 0,
+              "encodedBodySize": 1928,
+              "decodedBodySize": 1928,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3166968,
+              "decodedBodySize": 3166968,
+              "deliveryType": "cache",
+              "durationMs": 2
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3023536,
+              "decodedBodySize": 3023536,
+              "deliveryType": "cache",
+              "durationMs": 2
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3188520,
+              "decodedBodySize": 3188520,
+              "deliveryType": "cache",
+              "durationMs": 3
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3093280,
+              "decodedBodySize": 3093280,
+              "deliveryType": "cache",
+              "durationMs": 10
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3061624,
+              "decodedBodySize": 3061624,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2490976,
+              "decodedBodySize": 2490976,
+              "deliveryType": "cache",
+              "durationMs": 4
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 3,
+          "visit": "switch-back",
+          "scene": "office",
+          "visibleWallMs": 455,
+          "loadingTotalMs": 434,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 2533,
+          "firstRenderSplats": 54230,
+          "serverGaussianBytes": 0,
+          "serverGaussianReqCount": 0,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 6,
+          "cdpGaussianFromCacheCount": 6,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "status": 206,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": true
+            }
+          ],
+          "rtGaussianZeroTransferCount": 6,
+          "rtGaussianCacheDeliveryCount": 6,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "transferSize": 0,
+              "encodedBodySize": 1840,
+              "decodedBodySize": 1840,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3080144,
+              "decodedBodySize": 3080144,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2923632,
+              "decodedBodySize": 2923632,
+              "deliveryType": "cache",
+              "durationMs": 2
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2922224,
+              "decodedBodySize": 2922224,
+              "deliveryType": "cache",
+              "durationMs": 2
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2859656,
+              "decodedBodySize": 2859656,
+              "deliveryType": "cache",
+              "durationMs": 11
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "transferSize": 0,
+              "encodedBodySize": 1458632,
+              "decodedBodySize": 1458632,
+              "deliveryType": "cache",
+              "durationMs": 1
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    },
+    {
+      "label": "ply-2",
+      "mode": "ply",
+      "bandwidthBps": 0,
+      "contextType": "ephemeral",
+      "pipesPixelEqual": true,
+      "officePixelEqual": true,
+      "steps": [
+        {
+          "step": 0,
+          "visit": "first",
+          "scene": "pipes",
+          "visibleWallMs": 667,
+          "loadingTotalMs": 545,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 64843796,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "transferSize": 64844096,
+              "encodedBodySize": 64843796,
+              "decodedBodySize": 64843796,
+              "deliveryType": "",
+              "durationMs": 209
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 1,
+          "visit": "first",
+          "scene": "office",
+          "visibleWallMs": 443,
+          "loadingTotalMs": 412,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 49050760,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "transferSize": 49051060,
+              "encodedBodySize": 49050760,
+              "decodedBodySize": 49050760,
+              "deliveryType": "",
+              "durationMs": 155
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "step": 2,
+          "visit": "switch-back",
+          "scene": "pipes",
+          "visibleWallMs": 479,
+          "loadingTotalMs": 455,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 64843796,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "transferSize": 64844096,
+              "encodedBodySize": 64843796,
+              "decodedBodySize": 64843796,
+              "deliveryType": "",
+              "durationMs": 210
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 3,
+          "visit": "switch-back",
+          "scene": "office",
+          "visibleWallMs": 458,
+          "loadingTotalMs": 431,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 49050760,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "transferSize": 49051060,
+              "encodedBodySize": 49050760,
+              "decodedBodySize": 49050760,
+              "deliveryType": "",
+              "durationMs": 180
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    }
+  ],
+  "paced8MiBEphemeral": [
+    {
+      "label": "ply-8MiB",
+      "mode": "ply",
+      "bandwidthBps": 8388608,
+      "contextType": "ephemeral",
+      "pipesPixelEqual": true,
+      "officePixelEqual": true,
+      "steps": [
+        {
+          "step": 0,
+          "visit": "first",
+          "scene": "pipes",
+          "visibleWallMs": 8213,
+          "loadingTotalMs": 8089,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 64843796,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "transferSize": 64844096,
+              "encodedBodySize": 64843796,
+              "decodedBodySize": 64843796,
+              "deliveryType": "",
+              "durationMs": 7756
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 1,
+          "visit": "first",
+          "scene": "office",
+          "visibleWallMs": 6142,
+          "loadingTotalMs": 6111,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 49050760,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "transferSize": 49051060,
+              "encodedBodySize": 49050760,
+              "decodedBodySize": 49050760,
+              "deliveryType": "",
+              "durationMs": 5863
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "step": 2,
+          "visit": "switch-back",
+          "scene": "pipes",
+          "visibleWallMs": 8017,
+          "loadingTotalMs": 8001,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 64843796,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/gaussians.ply.gz",
+              "transferSize": 64844096,
+              "encodedBodySize": 64843796,
+              "decodedBodySize": 64843796,
+              "deliveryType": "",
+              "durationMs": 7758
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 3,
+          "visit": "switch-back",
+          "scene": "office",
+          "visibleWallMs": 6142,
+          "loadingTotalMs": 6117,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": null,
+          "firstRenderSplats": null,
+          "serverGaussianBytes": 49050760,
+          "serverGaussianReqCount": 1,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 1,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/gaussians.ply.gz",
+              "transferSize": 49051060,
+              "encodedBodySize": 49050760,
+              "decodedBodySize": 49050760,
+              "deliveryType": "",
+              "durationMs": 5869
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    },
+    {
+      "label": "rad-8MiB",
+      "mode": "rad-paged",
+      "bandwidthBps": 8388608,
+      "contextType": "ephemeral",
+      "pipesPixelEqual": true,
+      "officePixelEqual": true,
+      "steps": [
+        {
+          "step": 0,
+          "visit": "first",
+          "scene": "pipes",
+          "visibleWallMs": 4705,
+          "loadingTotalMs": 4528,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 674,
+          "firstRenderSplats": 54735,
+          "serverGaussianBytes": 18026832,
+          "serverGaussianReqCount": 7,
+          "serverRootReqs": [
+            {
+              "file": "pipes-lod.rad",
+              "status": 206,
+              "range": "bytes=0-65535",
+              "bytesSent": 1928
+            }
+          ],
+          "serverChunkReqCount": 6,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 7,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "status": 206,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "transferSize": 2228,
+              "encodedBodySize": 1928,
+              "decodedBodySize": 1928,
+              "deliveryType": "",
+              "durationMs": 10
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "transferSize": 3167268,
+              "encodedBodySize": 3166968,
+              "decodedBodySize": 3166968,
+              "deliveryType": "",
+              "durationMs": 293
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "transferSize": 3023836,
+              "encodedBodySize": 3023536,
+              "decodedBodySize": 3023536,
+              "deliveryType": "",
+              "durationMs": 848
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "transferSize": 3093580,
+              "encodedBodySize": 3093280,
+              "decodedBodySize": 3093280,
+              "deliveryType": "",
+              "durationMs": 1099
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "transferSize": 3188820,
+              "encodedBodySize": 3188520,
+              "decodedBodySize": 3188520,
+              "deliveryType": "",
+              "durationMs": 1103
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "transferSize": 3061924,
+              "encodedBodySize": 3061624,
+              "decodedBodySize": 3061624,
+              "deliveryType": "",
+              "durationMs": 769
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "transferSize": 2491276,
+              "encodedBodySize": 2490976,
+              "decodedBodySize": 2490976,
+              "deliveryType": "",
+              "durationMs": 557
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 1,
+          "visit": "first",
+          "scene": "office",
+          "visibleWallMs": 2665,
+          "loadingTotalMs": 2633,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 5841,
+          "firstRenderSplats": 54230,
+          "serverGaussianBytes": 13246128,
+          "serverGaussianReqCount": 6,
+          "serverRootReqs": [
+            {
+              "file": "office-lod.rad",
+              "status": 206,
+              "range": "bytes=0-65535",
+              "bytesSent": 1840
+            }
+          ],
+          "serverChunkReqCount": 5,
+          "serverMeshReqs": 1,
+          "cdpGaussianCount": 6,
+          "cdpGaussianFromCacheCount": 0,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "status": 206,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": false
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": false
+            }
+          ],
+          "rtGaussianZeroTransferCount": 0,
+          "rtGaussianCacheDeliveryCount": 0,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "transferSize": 2140,
+              "encodedBodySize": 1840,
+              "decodedBodySize": 1840,
+              "deliveryType": "",
+              "durationMs": 8
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "transferSize": 3080444,
+              "encodedBodySize": 3080144,
+              "decodedBodySize": 3080144,
+              "deliveryType": "",
+              "durationMs": 293
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "transferSize": 2923932,
+              "encodedBodySize": 2923632,
+              "decodedBodySize": 2923632,
+              "deliveryType": "",
+              "durationMs": 872
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "transferSize": 2922524,
+              "encodedBodySize": 2922224,
+              "decodedBodySize": 2922224,
+              "deliveryType": "",
+              "durationMs": 1013
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "transferSize": 2859956,
+              "encodedBodySize": 2859656,
+              "decodedBodySize": 2859656,
+              "deliveryType": "",
+              "durationMs": 1010
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "transferSize": 1458932,
+              "encodedBodySize": 1458632,
+              "decodedBodySize": 1458632,
+              "deliveryType": "",
+              "durationMs": 246
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "step": 2,
+          "visit": "switch-back",
+          "scene": "pipes",
+          "visibleWallMs": 558,
+          "loadingTotalMs": 540,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 8382,
+          "firstRenderSplats": 54735,
+          "serverGaussianBytes": 0,
+          "serverGaussianReqCount": 0,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 7,
+          "cdpGaussianFromCacheCount": 7,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "status": 206,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "status": 200,
+              "fromDiskCache": true
+            }
+          ],
+          "rtGaussianZeroTransferCount": 7,
+          "rtGaussianCacheDeliveryCount": 7,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/pipes/pipes-lod.rad",
+              "transferSize": 0,
+              "encodedBodySize": 1928,
+              "decodedBodySize": 1928,
+              "deliveryType": "cache",
+              "durationMs": 0
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-0.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3166968,
+              "decodedBodySize": 3166968,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-1.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3188520,
+              "decodedBodySize": 3188520,
+              "deliveryType": "cache",
+              "durationMs": 3
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-2.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3023536,
+              "decodedBodySize": 3023536,
+              "deliveryType": "cache",
+              "durationMs": 3
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-3.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3093280,
+              "decodedBodySize": 3093280,
+              "deliveryType": "cache",
+              "durationMs": 10
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-4.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3061624,
+              "decodedBodySize": 3061624,
+              "deliveryType": "cache",
+              "durationMs": 5
+            },
+            {
+              "path": "/scenes/pipes/pipes-lod-5.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2490976,
+              "decodedBodySize": 2490976,
+              "deliveryType": "cache",
+              "durationMs": 5
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "step": 3,
+          "visit": "switch-back",
+          "scene": "office",
+          "visibleWallMs": 542,
+          "loadingTotalMs": 523,
+          "gaussianReadDecodeMs": null,
+          "firstRenderMs": 9032,
+          "firstRenderSplats": 54230,
+          "serverGaussianBytes": 0,
+          "serverGaussianReqCount": 0,
+          "serverRootReqs": [],
+          "serverChunkReqCount": 0,
+          "serverMeshReqs": 0,
+          "cdpGaussianCount": 6,
+          "cdpGaussianFromCacheCount": 6,
+          "cdpGaussianStatuses": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "status": 206,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "status": 200,
+              "fromDiskCache": true
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "status": 200,
+              "fromDiskCache": true
+            }
+          ],
+          "rtGaussianZeroTransferCount": 6,
+          "rtGaussianCacheDeliveryCount": 6,
+          "rtGaussianEntries": [
+            {
+              "path": "/scenes/office/office-lod.rad",
+              "transferSize": 0,
+              "encodedBodySize": 1840,
+              "decodedBodySize": 1840,
+              "deliveryType": "cache",
+              "durationMs": 0
+            },
+            {
+              "path": "/scenes/office/office-lod-0.radc",
+              "transferSize": 0,
+              "encodedBodySize": 3080144,
+              "decodedBodySize": 3080144,
+              "deliveryType": "cache",
+              "durationMs": 1
+            },
+            {
+              "path": "/scenes/office/office-lod-1.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2923632,
+              "decodedBodySize": 2923632,
+              "deliveryType": "cache",
+              "durationMs": 2
+            },
+            {
+              "path": "/scenes/office/office-lod-2.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2922224,
+              "decodedBodySize": 2922224,
+              "deliveryType": "cache",
+              "durationMs": 3
+            },
+            {
+              "path": "/scenes/office/office-lod-3.radc",
+              "transferSize": 0,
+              "encodedBodySize": 2859656,
+              "decodedBodySize": 2859656,
+              "deliveryType": "cache",
+              "durationMs": 10
+            },
+            {
+              "path": "/scenes/office/office-lod-4.radc",
+              "transferSize": 0,
+              "encodedBodySize": 1458632,
+              "decodedBodySize": 1458632,
+              "deliveryType": "cache",
+              "durationMs": 3
+            }
+          ],
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    }
+  ],
+  "persistentRestart": {
+    "mode": "rad-paged",
+    "bandwidthBps": 8388608,
+    "contextType": "persistent-disk-cache",
+    "restartPipesPixelEqual": true,
+    "restartOfficePixelEqual": true,
+    "process1Steps": [
+      {
+        "step": 0,
+        "visit": "first",
+        "scene": "pipes",
+        "visibleWallMs": 4332,
+        "loadingTotalMs": 4207,
+        "gaussianReadDecodeMs": null,
+        "firstRenderMs": 639,
+        "firstRenderSplats": 54735,
+        "serverGaussianBytes": 18026832,
+        "serverGaussianReqCount": 7,
+        "serverRootReqs": [
+          {
+            "file": "pipes-lod.rad",
+            "status": 206,
+            "range": "bytes=0-65535",
+            "bytesSent": 1928
+          }
+        ],
+        "serverChunkReqCount": 6,
+        "serverMeshReqs": 1,
+        "cdpGaussianCount": 7,
+        "cdpGaussianFromCacheCount": 0,
+        "cdpGaussianStatuses": [
+          {
+            "path": "/scenes/pipes/pipes-lod.rad",
+            "status": 206,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-0.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-2.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-1.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-3.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-4.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-5.radc",
+            "status": 200,
+            "fromDiskCache": false
+          }
+        ],
+        "rtGaussianZeroTransferCount": 0,
+        "rtGaussianCacheDeliveryCount": 0,
+        "rtGaussianEntries": [
+          {
+            "path": "/scenes/pipes/pipes-lod.rad",
+            "transferSize": 2228,
+            "encodedBodySize": 1928,
+            "decodedBodySize": 1928,
+            "deliveryType": "",
+            "durationMs": 4
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-0.radc",
+            "transferSize": 3167268,
+            "encodedBodySize": 3166968,
+            "decodedBodySize": 3166968,
+            "deliveryType": "",
+            "durationMs": 283
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-2.radc",
+            "transferSize": 3023836,
+            "encodedBodySize": 3023536,
+            "decodedBodySize": 3023536,
+            "deliveryType": "",
+            "durationMs": 845
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-3.radc",
+            "transferSize": 3093580,
+            "encodedBodySize": 3093280,
+            "decodedBodySize": 3093280,
+            "deliveryType": "",
+            "durationMs": 1096
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-1.radc",
+            "transferSize": 3188820,
+            "encodedBodySize": 3188520,
+            "decodedBodySize": 3188520,
+            "deliveryType": "",
+            "durationMs": 1101
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-4.radc",
+            "transferSize": 3061924,
+            "encodedBodySize": 3061624,
+            "decodedBodySize": 3061624,
+            "deliveryType": "",
+            "durationMs": 760
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-5.radc",
+            "transferSize": 2491276,
+            "encodedBodySize": 2490976,
+            "decodedBodySize": 2490976,
+            "deliveryType": "",
+            "durationMs": 553
+          }
+        ],
+        "pixelHashes": {
+          "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+          "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+        }
+      },
+      {
+        "step": 1,
+        "visit": "first",
+        "scene": "office",
+        "visibleWallMs": 2797,
+        "loadingTotalMs": 2758,
+        "gaussianReadDecodeMs": null,
+        "firstRenderMs": 5513,
+        "firstRenderSplats": 54230,
+        "serverGaussianBytes": 13246128,
+        "serverGaussianReqCount": 6,
+        "serverRootReqs": [
+          {
+            "file": "office-lod.rad",
+            "status": 206,
+            "range": "bytes=0-65535",
+            "bytesSent": 1840
+          }
+        ],
+        "serverChunkReqCount": 5,
+        "serverMeshReqs": 1,
+        "cdpGaussianCount": 6,
+        "cdpGaussianFromCacheCount": 0,
+        "cdpGaussianStatuses": [
+          {
+            "path": "/scenes/office/office-lod.rad",
+            "status": 206,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/office/office-lod-0.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/office/office-lod-1.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/office/office-lod-2.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/office/office-lod-3.radc",
+            "status": 200,
+            "fromDiskCache": false
+          },
+          {
+            "path": "/scenes/office/office-lod-4.radc",
+            "status": 200,
+            "fromDiskCache": false
+          }
+        ],
+        "rtGaussianZeroTransferCount": 0,
+        "rtGaussianCacheDeliveryCount": 0,
+        "rtGaussianEntries": [
+          {
+            "path": "/scenes/office/office-lod.rad",
+            "transferSize": 2140,
+            "encodedBodySize": 1840,
+            "decodedBodySize": 1840,
+            "deliveryType": "",
+            "durationMs": 4
+          },
+          {
+            "path": "/scenes/office/office-lod-0.radc",
+            "transferSize": 3080444,
+            "encodedBodySize": 3080144,
+            "decodedBodySize": 3080144,
+            "deliveryType": "",
+            "durationMs": 300
+          },
+          {
+            "path": "/scenes/office/office-lod-1.radc",
+            "transferSize": 2923932,
+            "encodedBodySize": 2923632,
+            "decodedBodySize": 2923632,
+            "deliveryType": "",
+            "durationMs": 892
+          },
+          {
+            "path": "/scenes/office/office-lod-3.radc",
+            "transferSize": 2859956,
+            "encodedBodySize": 2859656,
+            "decodedBodySize": 2859656,
+            "deliveryType": "",
+            "durationMs": 1007
+          },
+          {
+            "path": "/scenes/office/office-lod-2.radc",
+            "transferSize": 2922524,
+            "encodedBodySize": 2922224,
+            "decodedBodySize": 2922224,
+            "deliveryType": "",
+            "durationMs": 1011
+          },
+          {
+            "path": "/scenes/office/office-lod-4.radc",
+            "transferSize": 1458932,
+            "encodedBodySize": 1458632,
+            "decodedBodySize": 1458632,
+            "deliveryType": "",
+            "durationMs": 229
+          }
+        ],
+        "pixelHashes": {
+          "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+          "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+        }
+      },
+      {
+        "step": 2,
+        "visit": "switch-back",
+        "scene": "pipes",
+        "visibleWallMs": 576,
+        "loadingTotalMs": 553,
+        "gaussianReadDecodeMs": null,
+        "firstRenderMs": 8276,
+        "firstRenderSplats": 54735,
+        "serverGaussianBytes": 0,
+        "serverGaussianReqCount": 0,
+        "serverRootReqs": [],
+        "serverChunkReqCount": 0,
+        "serverMeshReqs": 0,
+        "cdpGaussianCount": 7,
+        "cdpGaussianFromCacheCount": 7,
+        "cdpGaussianStatuses": [
+          {
+            "path": "/scenes/pipes/pipes-lod.rad",
+            "status": 206,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-0.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-2.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-1.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-3.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-4.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-5.radc",
+            "status": 200,
+            "fromDiskCache": true
+          }
+        ],
+        "rtGaussianZeroTransferCount": 7,
+        "rtGaussianCacheDeliveryCount": 7,
+        "rtGaussianEntries": [
+          {
+            "path": "/scenes/pipes/pipes-lod.rad",
+            "transferSize": 0,
+            "encodedBodySize": 1928,
+            "decodedBodySize": 1928,
+            "deliveryType": "cache",
+            "durationMs": 1
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-0.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3166968,
+            "decodedBodySize": 3166968,
+            "deliveryType": "cache",
+            "durationMs": 4
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-2.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3023536,
+            "decodedBodySize": 3023536,
+            "deliveryType": "cache",
+            "durationMs": 4
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-1.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3188520,
+            "decodedBodySize": 3188520,
+            "deliveryType": "cache",
+            "durationMs": 5
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-3.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3093280,
+            "decodedBodySize": 3093280,
+            "deliveryType": "cache",
+            "durationMs": 5
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-4.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3061624,
+            "decodedBodySize": 3061624,
+            "deliveryType": "cache",
+            "durationMs": 6
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-5.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2490976,
+            "decodedBodySize": 2490976,
+            "deliveryType": "cache",
+            "durationMs": 6
+          }
+        ],
+        "pixelHashes": {
+          "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+          "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+        }
+      },
+      {
+        "step": 3,
+        "visit": "switch-back",
+        "scene": "office",
+        "visibleWallMs": 597,
+        "loadingTotalMs": 575,
+        "gaussianReadDecodeMs": null,
+        "firstRenderMs": 9043,
+        "firstRenderSplats": 54230,
+        "serverGaussianBytes": 0,
+        "serverGaussianReqCount": 0,
+        "serverRootReqs": [],
+        "serverChunkReqCount": 0,
+        "serverMeshReqs": 0,
+        "cdpGaussianCount": 6,
+        "cdpGaussianFromCacheCount": 6,
+        "cdpGaussianStatuses": [
+          {
+            "path": "/scenes/office/office-lod.rad",
+            "status": 206,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-0.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-1.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-2.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-3.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-4.radc",
+            "status": 200,
+            "fromDiskCache": true
+          }
+        ],
+        "rtGaussianZeroTransferCount": 6,
+        "rtGaussianCacheDeliveryCount": 6,
+        "rtGaussianEntries": [
+          {
+            "path": "/scenes/office/office-lod.rad",
+            "transferSize": 0,
+            "encodedBodySize": 1840,
+            "decodedBodySize": 1840,
+            "deliveryType": "cache",
+            "durationMs": 1
+          },
+          {
+            "path": "/scenes/office/office-lod-0.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3080144,
+            "decodedBodySize": 3080144,
+            "deliveryType": "cache",
+            "durationMs": 3
+          },
+          {
+            "path": "/scenes/office/office-lod-1.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2923632,
+            "decodedBodySize": 2923632,
+            "deliveryType": "cache",
+            "durationMs": 7
+          },
+          {
+            "path": "/scenes/office/office-lod-2.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2922224,
+            "decodedBodySize": 2922224,
+            "deliveryType": "cache",
+            "durationMs": 9
+          },
+          {
+            "path": "/scenes/office/office-lod-3.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2859656,
+            "decodedBodySize": 2859656,
+            "deliveryType": "cache",
+            "durationMs": 7
+          },
+          {
+            "path": "/scenes/office/office-lod-4.radc",
+            "transferSize": 0,
+            "encodedBodySize": 1458632,
+            "decodedBodySize": 1458632,
+            "deliveryType": "cache",
+            "durationMs": 3
+          }
+        ],
+        "pixelHashes": {
+          "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+          "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+        }
+      }
+    ],
+    "process2RestartSteps": [
+      {
+        "step": 4,
+        "visit": "first",
+        "scene": "pipes",
+        "visibleWallMs": 932,
+        "loadingTotalMs": 802,
+        "gaussianReadDecodeMs": null,
+        "firstRenderMs": 381,
+        "firstRenderSplats": 54735,
+        "serverGaussianBytes": 0,
+        "serverGaussianReqCount": 0,
+        "serverRootReqs": [],
+        "serverChunkReqCount": 0,
+        "serverMeshReqs": 0,
+        "cdpGaussianCount": 7,
+        "cdpGaussianFromCacheCount": 7,
+        "cdpGaussianStatuses": [
+          {
+            "path": "/scenes/pipes/pipes-lod.rad",
+            "status": 206,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-0.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-2.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-1.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-3.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-4.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-5.radc",
+            "status": 200,
+            "fromDiskCache": true
+          }
+        ],
+        "rtGaussianZeroTransferCount": 7,
+        "rtGaussianCacheDeliveryCount": 7,
+        "rtGaussianEntries": [
+          {
+            "path": "/scenes/pipes/pipes-lod.rad",
+            "transferSize": 0,
+            "encodedBodySize": 1928,
+            "decodedBodySize": 1928,
+            "deliveryType": "cache",
+            "durationMs": 1
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-0.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3166968,
+            "decodedBodySize": 3166968,
+            "deliveryType": "cache",
+            "durationMs": 3
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-2.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3023536,
+            "decodedBodySize": 3023536,
+            "deliveryType": "cache",
+            "durationMs": 14
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-1.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3188520,
+            "decodedBodySize": 3188520,
+            "deliveryType": "cache",
+            "durationMs": 15
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-3.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3093280,
+            "decodedBodySize": 3093280,
+            "deliveryType": "cache",
+            "durationMs": 16
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-4.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3061624,
+            "decodedBodySize": 3061624,
+            "deliveryType": "cache",
+            "durationMs": 4
+          },
+          {
+            "path": "/scenes/pipes/pipes-lod-5.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2490976,
+            "decodedBodySize": 2490976,
+            "deliveryType": "cache",
+            "durationMs": 3
+          }
+        ],
+        "pixelHashes": {
+          "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+          "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+        }
+      },
+      {
+        "step": 5,
+        "visit": "first",
+        "scene": "office",
+        "visibleWallMs": 647,
+        "loadingTotalMs": 584,
+        "gaussianReadDecodeMs": null,
+        "firstRenderMs": 1384,
+        "firstRenderSplats": 54230,
+        "serverGaussianBytes": 0,
+        "serverGaussianReqCount": 0,
+        "serverRootReqs": [],
+        "serverChunkReqCount": 0,
+        "serverMeshReqs": 0,
+        "cdpGaussianCount": 6,
+        "cdpGaussianFromCacheCount": 6,
+        "cdpGaussianStatuses": [
+          {
+            "path": "/scenes/office/office-lod.rad",
+            "status": 206,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-0.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-1.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-2.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-3.radc",
+            "status": 200,
+            "fromDiskCache": true
+          },
+          {
+            "path": "/scenes/office/office-lod-4.radc",
+            "status": 200,
+            "fromDiskCache": true
+          }
+        ],
+        "rtGaussianZeroTransferCount": 6,
+        "rtGaussianCacheDeliveryCount": 6,
+        "rtGaussianEntries": [
+          {
+            "path": "/scenes/office/office-lod.rad",
+            "transferSize": 0,
+            "encodedBodySize": 1840,
+            "decodedBodySize": 1840,
+            "deliveryType": "cache",
+            "durationMs": 1
+          },
+          {
+            "path": "/scenes/office/office-lod-0.radc",
+            "transferSize": 0,
+            "encodedBodySize": 3080144,
+            "decodedBodySize": 3080144,
+            "deliveryType": "cache",
+            "durationMs": 4
+          },
+          {
+            "path": "/scenes/office/office-lod-1.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2923632,
+            "decodedBodySize": 2923632,
+            "deliveryType": "cache",
+            "durationMs": 3
+          },
+          {
+            "path": "/scenes/office/office-lod-2.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2922224,
+            "decodedBodySize": 2922224,
+            "deliveryType": "cache",
+            "durationMs": 4
+          },
+          {
+            "path": "/scenes/office/office-lod-3.radc",
+            "transferSize": 0,
+            "encodedBodySize": 2859656,
+            "decodedBodySize": 2859656,
+            "deliveryType": "cache",
+            "durationMs": 5
+          },
+          {
+            "path": "/scenes/office/office-lod-4.radc",
+            "transferSize": 0,
+            "encodedBodySize": 1458632,
+            "decodedBodySize": 1458632,
+            "deliveryType": "cache",
+            "durationMs": 2
+          }
+        ],
+        "pixelHashes": {
+          "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+          "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+        }
+      }
+    ]
+  }
+}
