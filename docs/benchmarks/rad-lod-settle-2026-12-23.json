@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-23T02:11:10.227Z",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "radOptions": {
+    "guarded": true,
+    "maxPagedSplats": 524288
+  },
+  "parity": {
+    "pipes": {
+      "canvasEqual": true,
+      "baselineQuality": "16.27 dB / 0.7310",
+      "dirtyQuality": "16.27 dB / 0.7310"
+    },
+    "office": {
+      "canvasEqual": true,
+      "baselineQuality": "18.95 dB / 0.8391",
+      "dirtyQuality": "18.95 dB / 0.8391"
+    }
+  },
+  "rad8MiB": [
+    {
+      "scene": "pipes",
+      "mode": "rad-paged",
+      "settleMode": "baseline",
+      "bandwidthBps": 8388608,
+      "rep": 1,
+      "visibleWallMs": 2917,
+      "loadingTotalMs": 2651,
+      "firstRenderMs": 792,
+      "firstRenderSplats": 54735,
+      "numSplatsFinal": 288775,
+      "resEndMax": 2450,
+      "rendersDuringSettle": 300,
+      "readbacks": [
+        {
+          "startMs": 356,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 381,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 780,
+          "durMs": 10,
+          "numSplats": 54735
+        },
+        {
+          "startMs": 1644,
+          "durMs": 441,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 2095,
+          "durMs": 263,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 2366,
+          "durMs": 151,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 2523,
+          "durMs": 110,
+          "numSplats": 249638
+        },
+        {
+          "startMs": 2639,
+          "durMs": 85,
+          "numSplats": 288775
+        },
+        {
+          "startMs": 2731,
+          "durMs": 65,
+          "numSplats": 288775
+        }
+      ],
+      "readbackCount": 9,
+      "readbackSumMs": 1125,
+      "readbackMaxMs": 441,
+      "settledCanvasHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": {
+        "text": "16.27 dB / 0.7310",
+        "rows": []
+      }
+    },
+    {
+      "scene": "pipes",
+      "mode": "rad-paged",
+      "settleMode": "dirty",
+      "bandwidthBps": 8388608,
+      "rep": 1,
+      "visibleWallMs": 2627,
+      "loadingTotalMs": 2438,
+      "firstRenderMs": 718,
+      "firstRenderSplats": 54735,
+      "numSplatsFinal": 288775,
+      "resEndMax": 2385,
+      "rendersDuringSettle": 26,
+      "readbacks": [
+        {
+          "startMs": 290,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 297,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 711,
+          "durMs": 5,
+          "numSplats": 54735
+        },
+        {
+          "startMs": 1603,
+          "durMs": 29,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 1635,
+          "durMs": 14,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 1869,
+          "durMs": 32,
+          "numSplats": 130344
+        },
+        {
+          "startMs": 1910,
+          "durMs": 15,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 1936,
+          "durMs": 14,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 2444,
+          "durMs": 37,
+          "numSplats": 249638
+        },
+        {
+          "startMs": 2485,
+          "durMs": 19,
+          "numSplats": 288775
+        },
+        {
+          "startMs": 2528,
+          "durMs": 19,
+          "numSplats": 288775
+        }
+      ],
+      "readbackCount": 11,
+      "readbackSumMs": 184,
+      "readbackMaxMs": 37,
+      "settledCanvasHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": {
+        "text": "16.27 dB / 0.7310",
+        "rows": []
+      }
+    },
+    {
+      "scene": "pipes",
+      "mode": "rad-paged",
+      "settleMode": "dirty",
+      "bandwidthBps": 8388608,
+      "rep": 2,
+      "visibleWallMs": 2562,
+      "loadingTotalMs": 2438,
+      "firstRenderMs": 652,
+      "firstRenderSplats": 54735,
+      "numSplatsFinal": 288775,
+      "resEndMax": 2300,
+      "rendersDuringSettle": 23,
+      "readbacks": [
+        {
+          "startMs": 190,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 196,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 645,
+          "durMs": 5,
+          "numSplats": 54735
+        },
+        {
+          "startMs": 1512,
+          "durMs": 28,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 1547,
+          "durMs": 14,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 1804,
+          "durMs": 29,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 1836,
+          "durMs": 13,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 2362,
+          "durMs": 39,
+          "numSplats": 249638
+        },
+        {
+          "startMs": 2412,
+          "durMs": 19,
+          "numSplats": 288775
+        },
+        {
+          "startMs": 2445,
+          "durMs": 19,
+          "numSplats": 288775
+        }
+      ],
+      "readbackCount": 10,
+      "readbackSumMs": 166,
+      "readbackMaxMs": 39,
+      "settledCanvasHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "pipes",
+      "mode": "rad-paged",
+      "settleMode": "baseline",
+      "bandwidthBps": 8388608,
+      "rep": 2,
+      "visibleWallMs": 2784,
+      "loadingTotalMs": 2657,
+      "firstRenderMs": 648,
+      "firstRenderSplats": 54735,
+      "numSplatsFinal": 288775,
+      "resEndMax": 2296,
+      "rendersDuringSettle": 305,
+      "readbacks": [
+        {
+          "startMs": 186,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 192,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 641,
+          "durMs": 5,
+          "numSplats": 54735
+        },
+        {
+          "startMs": 1508,
+          "durMs": 446,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 1958,
+          "durMs": 284,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 2249,
+          "durMs": 181,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 2441,
+          "durMs": 133,
+          "numSplats": 288775
+        },
+        {
+          "startMs": 2583,
+          "durMs": 93,
+          "numSplats": 288775
+        }
+      ],
+      "readbackCount": 8,
+      "readbackSumMs": 1142,
+      "readbackMaxMs": 446,
+      "settledCanvasHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "office",
+      "mode": "rad-paged",
+      "settleMode": "baseline",
+      "bandwidthBps": 8388608,
+      "rep": 1,
+      "visibleWallMs": 2347,
+      "loadingTotalMs": 2239,
+      "firstRenderMs": 634,
+      "firstRenderSplats": 54230,
+      "numSplatsFinal": 225643,
+      "resEndMax": 1726,
+      "rendersDuringSettle": 246,
+      "readbacks": [
+        {
+          "startMs": 207,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 212,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 627,
+          "durMs": 5,
+          "numSplats": 54230
+        },
+        {
+          "startMs": 1444,
+          "durMs": 400,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 1853,
+          "durMs": 223,
+          "numSplats": 225643
+        },
+        {
+          "startMs": 2086,
+          "durMs": 120,
+          "numSplats": 225643
+        }
+      ],
+      "readbackCount": 6,
+      "readbackSumMs": 748,
+      "readbackMaxMs": 400,
+      "settledCanvasHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": {
+        "text": "18.95 dB / 0.8391",
+        "rows": []
+      }
+    },
+    {
+      "scene": "office",
+      "mode": "rad-paged",
+      "settleMode": "dirty",
+      "bandwidthBps": 8388608,
+      "rep": 1,
+      "visibleWallMs": 1966,
+      "loadingTotalMs": 1862,
+      "firstRenderMs": 640,
+      "firstRenderSplats": 54230,
+      "numSplatsFinal": 225643,
+      "resEndMax": 1725,
+      "rendersDuringSettle": 24,
+      "readbacks": [
+        {
+          "startMs": 212,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 217,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 633,
+          "durMs": 5,
+          "numSplats": 54230
+        },
+        {
+          "startMs": 1417,
+          "durMs": 23,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 1450,
+          "durMs": 14,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 1691,
+          "durMs": 28,
+          "numSplats": 119181
+        },
+        {
+          "startMs": 1725,
+          "durMs": 14,
+          "numSplats": 202185
+        },
+        {
+          "startMs": 1758,
+          "durMs": 20,
+          "numSplats": 202185
+        },
+        {
+          "startMs": 1791,
+          "durMs": 19,
+          "numSplats": 225643
+        },
+        {
+          "startMs": 1824,
+          "durMs": 18,
+          "numSplats": 225643
+        }
+      ],
+      "readbackCount": 10,
+      "readbackSumMs": 141,
+      "readbackMaxMs": 28,
+      "settledCanvasHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": {
+        "text": "18.95 dB / 0.8391",
+        "rows": []
+      }
+    },
+    {
+      "scene": "office",
+      "mode": "rad-paged",
+      "settleMode": "dirty",
+      "bandwidthBps": 8388608,
+      "rep": 2,
+      "visibleWallMs": 1959,
+      "loadingTotalMs": 1854,
+      "firstRenderMs": 638,
+      "firstRenderSplats": 54230,
+      "numSplatsFinal": 225643,
+      "resEndMax": 1728,
+      "rendersDuringSettle": 23,
+      "readbacks": [
+        {
+          "startMs": 217,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 222,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 630,
+          "durMs": 6,
+          "numSplats": 54230
+        },
+        {
+          "startMs": 1457,
+          "durMs": 28,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 1490,
+          "durMs": 15,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 1674,
+          "durMs": 18,
+          "numSplats": 119181
+        },
+        {
+          "startMs": 1707,
+          "durMs": 14,
+          "numSplats": 202185
+        },
+        {
+          "startMs": 1740,
+          "durMs": 20,
+          "numSplats": 202185
+        },
+        {
+          "startMs": 1790,
+          "durMs": 20,
+          "numSplats": 225643
+        },
+        {
+          "startMs": 1823,
+          "durMs": 19,
+          "numSplats": 225643
+        }
+      ],
+      "readbackCount": 10,
+      "readbackSumMs": 140,
+      "readbackMaxMs": 28,
+      "settledCanvasHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "office",
+      "mode": "rad-paged",
+      "settleMode": "baseline",
+      "bandwidthBps": 8388608,
+      "rep": 2,
+      "visibleWallMs": 2332,
+      "loadingTotalMs": 2229,
+      "firstRenderMs": 644,
+      "firstRenderSplats": 54230,
+      "numSplatsFinal": 225643,
+      "resEndMax": 1729,
+      "rendersDuringSettle": 244,
+      "readbacks": [
+        {
+          "startMs": 218,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 223,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 636,
+          "durMs": 5,
+          "numSplats": 54230
+        },
+        {
+          "startMs": 1444,
+          "durMs": 376,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 1828,
+          "durMs": 226,
+          "numSplats": 225643
+        },
+        {
+          "startMs": 2061,
+          "durMs": 137,
+          "numSplats": 225643
+        }
+      ],
+      "readbackCount": 6,
+      "readbackSumMs": 744,
+      "readbackMaxMs": 376,
+      "settledCanvasHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    }
+  ],
+  "localZeroDelay": [
+    {
+      "scene": "pipes",
+      "mode": "rad-paged",
+      "settleMode": "baseline",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 619,
+      "loadingTotalMs": 495,
+      "firstRenderMs": 299,
+      "firstRenderSplats": 54735,
+      "numSplatsFinal": 288775,
+      "resEndMax": 336,
+      "rendersDuringSettle": 45,
+      "readbacks": [
+        {
+          "startMs": 194,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 198,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 293,
+          "durMs": 5,
+          "numSplats": 54735
+        },
+        {
+          "startMs": 342,
+          "durMs": 47,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 401,
+          "durMs": 37,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 442,
+          "durMs": 33,
+          "numSplats": 288775
+        },
+        {
+          "startMs": 483,
+          "durMs": 32,
+          "numSplats": 288775
+        }
+      ],
+      "readbackCount": 7,
+      "readbackSumMs": 154,
+      "readbackMaxMs": 47,
+      "settledCanvasHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "pipes",
+      "mode": "rad-paged",
+      "settleMode": "dirty",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 556,
+      "loadingTotalMs": 452,
+      "firstRenderMs": 298,
+      "firstRenderSplats": 54735,
+      "numSplatsFinal": 288775,
+      "resEndMax": 332,
+      "rendersDuringSettle": 16,
+      "readbacks": [
+        {
+          "startMs": 193,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 198,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 291,
+          "durMs": 5,
+          "numSplats": 54735
+        },
+        {
+          "startMs": 342,
+          "durMs": 29,
+          "numSplats": 104982
+        },
+        {
+          "startMs": 375,
+          "durMs": 19,
+          "numSplats": 204018
+        },
+        {
+          "startMs": 417,
+          "durMs": 19,
+          "numSplats": 288775
+        },
+        {
+          "startMs": 458,
+          "durMs": 19,
+          "numSplats": 288775
+        }
+      ],
+      "readbackCount": 7,
+      "readbackSumMs": 91,
+      "readbackMaxMs": 29,
+      "settledCanvasHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "office",
+      "mode": "rad-paged",
+      "settleMode": "baseline",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 609,
+      "loadingTotalMs": 482,
+      "firstRenderMs": 322,
+      "firstRenderSplats": 54230,
+      "numSplatsFinal": 225643,
+      "resEndMax": 341,
+      "rendersDuringSettle": 36,
+      "readbacks": [
+        {
+          "startMs": 220,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 227,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 315,
+          "durMs": 5,
+          "numSplats": 54230
+        },
+        {
+          "startMs": 366,
+          "durMs": 38,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 408,
+          "durMs": 29,
+          "numSplats": 225643
+        },
+        {
+          "startMs": 440,
+          "durMs": 24,
+          "numSplats": 225643
+        }
+      ],
+      "readbackCount": 6,
+      "readbackSumMs": 96,
+      "readbackMaxMs": 38,
+      "settledCanvasHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "office",
+      "mode": "rad-paged",
+      "settleMode": "dirty",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 592,
+      "loadingTotalMs": 465,
+      "firstRenderMs": 331,
+      "firstRenderSplats": 54230,
+      "numSplatsFinal": 225643,
+      "resEndMax": 341,
+      "rendersDuringSettle": 13,
+      "readbacks": [
+        {
+          "startMs": 218,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 222,
+          "durMs": 0,
+          "numSplats": 0
+        },
+        {
+          "startMs": 316,
+          "durMs": 9,
+          "numSplats": 54230
+        },
+        {
+          "startMs": 367,
+          "durMs": 32,
+          "numSplats": 101830
+        },
+        {
+          "startMs": 408,
+          "durMs": 14,
+          "numSplats": 225643
+        },
+        {
+          "startMs": 432,
+          "durMs": 14,
+          "numSplats": 225643
+        }
+      ],
+      "readbackCount": 6,
+      "readbackSumMs": 69,
+      "readbackMaxMs": 32,
+      "settledCanvasHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "pipes",
+      "mode": "ply",
+      "settleMode": "baseline",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 617,
+      "loadingTotalMs": 491,
+      "firstRenderMs": null,
+      "firstRenderSplats": null,
+      "numSplatsFinal": 300000,
+      "resEndMax": 343,
+      "rendersDuringSettle": 7,
+      "readbacks": [
+        {
+          "startMs": 511,
+          "durMs": 6,
+          "numSplats": 300000
+        }
+      ],
+      "readbackCount": 1,
+      "readbackSumMs": 6,
+      "readbackMaxMs": 6,
+      "settledCanvasHash": {
+        "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "pipes",
+      "mode": "ply",
+      "settleMode": "dirty",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 622,
+      "loadingTotalMs": 494,
+      "firstRenderMs": null,
+      "firstRenderSplats": null,
+      "numSplatsFinal": 300000,
+      "resEndMax": 341,
+      "rendersDuringSettle": 2,
+      "readbacks": [
+        {
+          "startMs": 506,
+          "durMs": 10,
+          "numSplats": 300000
+        }
+      ],
+      "readbackCount": 1,
+      "readbackSumMs": 10,
+      "readbackMaxMs": 10,
+      "settledCanvasHash": {
+        "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "freshRenderHash": {
+        "gaussian": "9114d1af11588b327d62ba056d269d7a41661c28dc6d0c5d1182c93020ca2a36",
+        "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "office",
+      "mode": "ply",
+      "settleMode": "baseline",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 602,
+      "loadingTotalMs": 461,
+      "firstRenderMs": null,
+      "firstRenderSplats": null,
+      "numSplatsFinal": 231428,
+      "resEndMax": 317,
+      "rendersDuringSettle": 7,
+      "readbacks": [
+        {
+          "startMs": 455,
+          "durMs": 5,
+          "numSplats": 231428
+        }
+      ],
+      "readbackCount": 1,
+      "readbackSumMs": 5,
+      "readbackMaxMs": 5,
+      "settledCanvasHash": {
+        "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    },
+    {
+      "scene": "office",
+      "mode": "ply",
+      "settleMode": "dirty",
+      "bandwidthBps": 0,
+      "rep": 1,
+      "visibleWallMs": 592,
+      "loadingTotalMs": 470,
+      "firstRenderMs": null,
+      "firstRenderSplats": null,
+      "numSplatsFinal": 231428,
+      "resEndMax": 301,
+      "rendersDuringSettle": 2,
+      "readbacks": [
+        {
+          "startMs": 437,
+          "durMs": 10,
+          "numSplats": 231428
+        }
+      ],
+      "readbackCount": 1,
+      "readbackSumMs": 10,
+      "readbackMaxMs": 10,
+      "settledCanvasHash": {
+        "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "freshRenderHash": {
+        "gaussian": "ecf514d8b21f87434b737739c78235ddef1652f95cab076ba31af8a84a92bef3",
+        "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+      },
+      "settledMatchesFreshRender": true,
+      "qualitySummary": null
+    }
+  ],
+  "cachedSwitch": [
+    {
+      "settleMode": "baseline",
+      "steps": [
+        {
+          "scene": "pipes",
+          "loadingTotalMs": 2721,
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "scene": "office",
+          "loadingTotalMs": 2450,
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "scene": "pipes",
+          "loadingTotalMs": 443,
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "scene": "office",
+          "loadingTotalMs": 422,
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    },
+    {
+      "settleMode": "dirty",
+      "steps": [
+        {
+          "scene": "pipes",
+          "loadingTotalMs": 2446,
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "scene": "office",
+          "loadingTotalMs": 1719,
+          "pixelHashes": {
+            "gaussian": "06eec07f9e84d6fe6c732822f944a2095aab1e72c9e63486f5446503dc553a35",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        },
+        {
+          "scene": "pipes",
+          "loadingTotalMs": 368,
+          "pixelHashes": {
+            "gaussian": "7d43ec6f1d742346a9c956c3bb35dd02e1e6154dbeb4b1afe9b4ad390f26d3c2",
+            "mesh": "c3c2144e2ef68b0306e923997f7336302afc5ff7097be8b9a2926b6c5b78cdb9"
+          }
+        },
+        {
+          "scene": "office",
+          "loadingTotalMs": 394,
+          "pixelHashes": {
+            "gaussian": "b488247b87abd2de7b266eb77f99bb9f3c3dd8606866671dab4a0b9948d19895",
+            "mesh": "ac95a13722ceebb9e56bfeb53a925f674a5145242504fb1929e44f4b8b66a4e7"
+          }
+        }
+      ]
+    }
+  ]
+}

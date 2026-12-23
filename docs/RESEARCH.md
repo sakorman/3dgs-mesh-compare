@@ -1,6 +1,16 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-21。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-23。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-23 · 消除流式 `settle()` 与 `readbackDepth` 队列争用及上游新进展
+
+排查并验证了 Chromium 156（Apple M5 WebGL2）下 Spark RAD 流式阶段 `SparkRenderer.sorting` 被拖长的机制与修复：[争用分析与 ABBA 对照](RAD-LOD.md#流式阶段-settle-渲染与-gpu-深度回读争用消除2026-12-23) · [原始基准 JSON](benchmarks/rad-lod-settle-2026-12-23.json)
+- **机理与修复**：Three.js `readRenderTargetPixelsAsync` 使用 `gl.fenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE)` + 4 ms 轮询等待 GPU 队列排空；原 `settle()` 每帧（60/120 Hz）无条件重绘 3DGS 画布（8 MiB/s 首载共提交 244–305 次绘制），与异步回读竞争 Metal GPU 队列，导致单次回读峰值 376–446 ms（深积压时达 1.35–1.73 s）。改为仅首帧或 `spark.dirty === true` 时重绘、其余帧仅调用 `spark.updateInternal({ scene, camera, autoUpdate: true })` 后，绘制次数降至 23–26 次（−90%~−92%），单次最大回读降至 28–39 ms，8 MiB/s `pipes`/`office` 整体就绪分别缩短至 2,438 / 1,854–1,862 ms（−8.1% / −16.8%）且画布与 PSNR 完全一致；单次加载的 PLY 仅回读 1 次（5–10 ms），无该瓶颈。
+
+核对 2026-12-21–12-23 上游项目与论文（均未直接并入当前运行代码）：
+- [Gaussian Splat Lite v2.0.0（2026-12-21，Apache-2.0）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/releases/tag/v2.0.0) 与 [`204a30e`](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/commit/204a30e)：升级至 Three.js r188，在 WebGL2 2D 截图中默认复用上次排序避免阻塞（按需 `waitForSort: true`），将移动端 RAD 默认缓存定为 512 MiB CPU / 256 MiB GPU，并在性能面板暴露每次绘制的 GPU 时间。其不阻塞帧提交的取向与本次在 `settle()` 隔离冗余重绘的实测方向一致。
+- [Spark PR #528（`ffb10ba`，2026-12-22，MIT）](https://github.com/sparkjsdev/spark/commit/ffb10ba) 在 `src/utils.ts` 优先通过 `renderer.state.pixelStorei/getParameter` 同步 Three.js GL 状态缓存；[Brush PR #586（`f0c682c`，2026-12-22，Apache-2.0）](https://github.com/ArthurBrussee/brush/commit/f0c682c) 修复无头训练结束时的退出清理。
+- [Gaussian Stippling](https://arxiv.org/abs/2609.38488)（2026-09-29 提交，arXiv 非独占许可，页面未附公开代码仓库）通过随机点画与轻量时空重建网络规避逐帧排序，依赖额外后处理网络且未在 WebGL2 验证；另有 [AbacusGS](https://arxiv.org/abs/2611.01534)（v1 2026-11-01）已由作者于 2026-11-17 v2 撤回，暂不纳入参考依据。
 
 ## 2026-12-21 · RAD 分块浏览器缓存复用与 `sortRadial` 上游说明
 

@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-23 · 定位并消除 RAD 流式 `settle()` 与 `readbackDepth` GPU 队列争用
+
+- 复现并隔离了 Spark RAD 流式就绪拖长的原因：原 `settle()` 在 `settleFrames` 每帧（60/120 Hz）无条件调用 `render("gaussian")`，与 `SparkRenderer.readbackDepth` 内的 `THREE.WebGLRenderer.readRenderTargetPixelsAsync`（`gl.fenceSync` + 4 ms 轮询）争用 Metal/ANGLE 队列；ABBA 串行对照下 `pipes`/`office` 单次回读峰值达 376–446 ms（累计 744–1,142 ms），在队列积压深时可达 1.35–1.73 秒。[争用分析与 ABBA 报告](docs/RAD-LOD.md#流式阶段-settle-渲染与-gpu-深度回读争用消除2026-12-23)
+- 在隔离原型中将 `settle()` 改为仅首帧或 `spark.dirty === true` 时重绘、其余帧通过 `spark.updateInternal({ autoUpdate: true })` 驱动 LoD 与排序：8 MiB/s 下绘制次数由 244–305 次降至 23–26 次（−90% ~ −92%），单次最大回读缩至 28–39 ms（累计降至 140–184 ms，缩短 81%–86%），`pipes` / `office` 整体就绪分别由 2,651–2,657 / 2,229–2,239 ms 降至 **2,438 / 1,854–1,862 ms**（−8.1% / −16.8%），且缓存往返四步同样全部提速（`2,721→2,446 ms` / `2,450→1,719 ms` / `443→368 ms` / `422→394 ms`）。[原始基准 JSON](docs/benchmarks/rad-lod-settle-2026-12-23.json)
+- 核对画质与局限：改动前后两侧最终画布 SHA-256 及 6 个留出视角 PSNR/SSIM 完全一致（`16.27 dB / 0.7310`、`18.95 dB / 0.8391`）；单文件 PLY 仅在解码后执行 1 次 5–10 ms 回读，无明显加速（`491 vs 494 ms`、`461 vs 470 ms`），且未测 WebGPU、原生 Metal、CUDA 与移动端，暂不修改主干页面与默认资产。
+- 核对上游仓库与论文：[Gaussian Splat Lite v2.0.0](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/releases/tag/v2.0.0)（Apache-2.0，Three.js r188、WebGL2 按需排序截图及 GPU 绘制计时）、[Spark PR #528（`ffb10ba`）](https://github.com/sparkjsdev/spark/commit/ffb10ba) 及 [Gaussian Stippling](https://arxiv.org/abs/2609.38488)（arXiv 非独占许可）。
+
 ## 2026-12-21 · 验证 Spark RAD 分块的 Chromium 缓存复用与跨进程重启
 
 - 在隔离原型中使用 `Cache-Control: public, max-age=600`、`ETag` 与 `Accept-Ranges: bytes` 完成 Chromium 156 临时上下文 ABBA 对照：两场景 RAD 合计 31.27 MB（全部 13 个文件 `≤ 3.19 MB`）完整落入 50 MiB 内存缓存，往返 `pipes → office → pipes → office` 时包括 `206 Partial Content` 根 `.rad` 在内全部命中缓存（**0 B / 0 请求**，CDP 与 Resource Timing 均为 7/7 + 6/6 命中），而同条件 PLY 每次切回仍重传 64.84 / 49.05 MB。[详细缓存对照](docs/RAD-LOD.md#浏览器-http-缓存与跨进程重启复用2026-12-21)
