@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-24 · 完成 Spark `float16` 排序精度 ABBA 对照（未采用）
+
+- 在隔离原型中接入 Spark 提交 [`ddfa643`](https://github.com/sparkjsdev/spark/commit/ddfa6430da142f7c030c7e929fc0a21b251cc538)（MIT），对 12-23 合入的 [PR #510（`f65261f`）](https://github.com/sparkjsdev/spark/commit/f65261f) `sortPrecision: 16`（`float16` 单遍计数排序）与默认 `32`（`float32` 双遍基数排序）执行 `32 → 16 → 16 → 32` 串行 ABBA 对照。[详细实验报告](docs/SORT-PRECISION.md)
+- 在 Apple M5 Chromium 156 WebGL2 24 步漫游测试中，`sortPrecision: 16` 仅将 WASM Worker 排序由 1.2–1.9 ms 缩至 0.3–0.6 ms，而 GPU PBO `readbackDepth` 仍占 4.9–5.5 ms（PLY）/ 9.4–10.1 ms（RAD），单步总排序仅缩短 ~1 ms（PLY 7.5–8.4 → 6.7–7.1 ms），160 帧稳态 GPU 绘制无变化（5.43 vs 5.40 ms、4.75 vs 4.77 ms）。[原始基准 JSON](docs/benchmarks/sort-precision-2026-12-24.json)
+- 另一方面，`float16` 深度量化导致两个场景的留出画质退化（PLY 平均 PSNR/SSIM 由 `16.27 / 0.7309` 降至 `16.10 / 0.7178`、由 `18.95 / 0.8390` 降至 `18.70 / 0.8273`；RAD SSIM 亦降 0.0094 / 0.0097），且漫游视角下 14.8%–36.4% 像素与 `float32` 偏差超过 4/255（最大通道差 102–169），因此不采用半精度排序并保持默认 `float32`。
+- 核对上游提交与论文：[Spark PR #529（`6dffe75`）](https://github.com/sparkjsdev/spark/commit/6dffe75) 修正了偏移数组视图在 `getSplatFileType` 中的魔数读取；[Visionary（`arXiv:2512.08478`）](https://arxiv.org/abs/2512.08478) 与 [arXiv:2505.18764](https://arxiv.org/abs/2505.18764) 分别涉及 WebGPU 计算排序与硬件光栅 16 位混合精度目标，均未在当前 WebGL2 路径验证。
+
 ## 2026-12-23 · 定位并消除 RAD 流式 `settle()` 与 `readbackDepth` GPU 队列争用
 
 - 复现并隔离了 Spark RAD 流式就绪拖长的原因：原 `settle()` 在 `settleFrames` 每帧（60/120 Hz）无条件调用 `render("gaussian")`，与 `SparkRenderer.readbackDepth` 内的 `THREE.WebGLRenderer.readRenderTargetPixelsAsync`（`gl.fenceSync` + 4 ms 轮询）争用 Metal/ANGLE 队列；ABBA 串行对照下 `pipes`/`office` 单次回读峰值达 376–446 ms（累计 744–1,142 ms），在队列积压深时可达 1.35–1.73 秒。[争用分析与 ABBA 报告](docs/RAD-LOD.md#流式阶段-settle-渲染与-gpu-深度回读争用消除2026-12-23)

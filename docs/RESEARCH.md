@@ -1,6 +1,15 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-23。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-24。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-24 · Spark `float16` 排序精度实验（负面结论）及上游跟踪
+
+针对 P2 排序效率方向，在隔离构建中引入固定版 [Spark `ddfa643`（MIT）](https://github.com/sparkjsdev/spark/commit/ddfa6430da142f7c030c7e929fc0a21b251cc538)，验证 2026-12-23 合入的 [Spark PR #510（`f65261f`）](https://github.com/sparkjsdev/spark/commit/f65261f) `sortPrecision: 16`（`packHalf2x16` 深度打包 + `sort.rs` 单遍 `0x7c00` 桶计数排序）相对默认 `32`（`sort32_internal` 双遍 16 位基数排序）的实际收益与画质代价：[详细实验报告](SORT-PRECISION.md) · [原始基准 JSON](benchmarks/sort-precision-2026-12-24.json)
+- **实测结论（未采用）**：在 Chromium 156（Apple M5 WebGL2）`pipes`（300k 点）与 `office`（231k 点）ABBA 串行对照下，`sortPrecision: 16` 仅把 WASM Worker 排序从 1.2–1.9 ms 缩至 0.3–0.6 ms，而 GPU PBO `readbackDepth` 仍传输 4 字节/点并受 4 ms 轮询支配（PLY 4.9–5.5 ms、RAD 9.4–10.1 ms），漫游单步排序仅快约 1 ms、160 帧稳态绘制耗时不变（5.40 vs 5.43 ms、4.77 vs 4.75 ms）。但 10 位尾数深度量化导致 PLY 留出画质下降 0.17 / 0.25 dB、SSIM 下降 0.0131 / 0.0117（RAD SSIM 亦降 0.0094 / 0.0097），漫游视角 14.8%–36.4% 像素与 `float32` 偏差超过 4/255，不予采用。
+
+核对 2026-12-23 上游提交与排序论文：
+- [Spark PR #529（`6dffe75`，2026-12-23，MIT）](https://github.com/sparkjsdev/spark/commit/6dffe75) 修复 `getSplatFileType` 未按 `byteOffset` 读取视图导致偏移视图魔数误判，以及不足 4 字节抛出 `RangeError` 的边界缺陷；本项目现有 `src/model-bytes.ts` 与 `viewer.ts` 直接创建独立缓冲，暂无偏移视图调用，后续若接入可复用该模式。
+- [Visionary（`arXiv:2512.08478`）](https://arxiv.org/abs/2512.08478)（2025-12-09 提交，arXiv 非独占许可）将预处理与基数排序迁至 WebGPU 计算管线（称 600 万点单次排序约 0.58 ms），[Efficient Differentiable Hardware Rasterization（`arXiv:2505.18764`）](https://arxiv.org/abs/2505.18764)（2025-05-24 v1、2025-08-13 v2，arXiv 非独占许可）比较硬件光栅中 `float16`/`unorm16` 与 `float32` 渲染目标开销。两者均指向 WebGPU/可编程混合目标，与当前 WebGL2 CPU-PBO 排序路径不同，不作直接收益迁移。
 
 ## 2026-12-23 · 消除流式 `settle()` 与 `readbackDepth` 队列争用及上游新进展
 
