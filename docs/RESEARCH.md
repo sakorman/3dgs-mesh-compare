@@ -1,6 +1,16 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-24。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-25。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-25 · P2 渲染消融与 `maxStdDev` 过绘对照、Spark `#538`
+
+针对 P2 渲染效率方向，分析 Spark 2.4.0（MIT）[`splatVertex.glsl`](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/shaders/splatVertex.glsl) 绘制路径并在 Chromium 156（Apple M5 WebGL2）执行两阶段消融对照（`pipes` 30 万点、`office` 23.1 万点，160 帧 GPU 计时 + 768 px 留出画质）：[P2 渲染消融报告](MAX-STDDEV.md) · [原始基准 JSON](benchmarks/p2-render-stddev-2026-12-25.json)
+- **可行动候选（`maxStdDev = √6`，暂不直接合入默认）**：将外扩上界由 `√8` 缩至 `√6`（减少 25% 四边形面积）在凉机区间使 GPU 绘制中位耗时由 `5.387 / 4.701 ms` 降至 `4.576 / 4.092 ms`（−15.1% / −13.0%），热降频 ABBA 区间使 `office` 由 `19.18 / 18.72 ms` 降至 `14.41 / 14.31 ms`（−24.2%，105.2–108.4 → 118.3–119.3 FPS）；`pipes` 画布与 `√8` 相差仅 50.07–50.25 dB（0.23%–0.26% 像素 > 4/255），但 `office` 稀疏墙角尾部裁剪使 10.61%–13.14% 像素变化 > 4/255（留出 PSNR/SSIM 反而升至 19.1718 / 0.8421），暂留作可选画质-性能调节参数而非硬编码覆盖。
+- **其余消融验证为负面/无收益**：`clipXY = 1.15` 与 `minAlpha = 2/255, 4/255` 导致留出 PSNR 掉 0.28–2.24 dB；`extSplats = 0`（`packedSplats`）、`minPixelRadius = 0.75` 与 `maxSh = 1/0` 对 160 帧稳态 GPU 无加速。
+
+核对 2026-12-24 上游仓库与论文（未修改依赖，仅作线索留档）：
+- [Spark PR #538（`610ec48`，2026-12-24，MIT）](https://github.com/sparkjsdev/spark/commit/610ec48)（dist 于 [`dc0e12a`](https://github.com/sparkjsdev/spark/commit/dc0e12a) 更新）修复 `SparkRenderer.ownsTimer` 取反错误（`!options.timer` 误写为 `!!options.timer`），之前未传入外部 `timer` 时 `this.timer.update()` 实际从未执行；`Brush`、`gsplat`、`SplatTransform`、`Gaussian Splat Lite` 自 12-23 起无新提交。
+- [Compact Neural Appearance Models for Efficient Gaussian Splatting（`arXiv:2609.05255`）](https://arxiv.org/abs/2609.05255)（2026-09-04 提交，arXiv 非独占许可，项目页见 [fhahlbohm.github.io/efficient-gaussian-appearance](https://fhahlbohm.github.io/efficient-gaussian-appearance/)，未列出开源仓库或 MIT 许可）：用 8 维隐码与共享小 MLP 替代 192 B/点的 SH3（28 B/点）并提供 WebGL 查看器；当前模型复用 ETH3D 已有 Brush SH3 训练产物，暂不重训替换，仅保留为后续压缩与外观研究参考。
 
 ## 2026-12-24 · Spark `float16` 排序精度实验（负面结论）及上游跟踪
 

@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-25 · P2 渲染过绘与剔除/SH 消融对照（`maxStdDev = √6` 降耗 13%–24%）
+
+- 围绕 Spark 2.4.0 [`splatVertex.glsl`](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/shaders/splatVertex.glsl) 在隔离原型执行 P2 稳态绘制消融对照（Apple M5 Chromium 156 WebGL2，160 帧 AB/BA GPU 计时与 768 px 留出画质）：将 `maxStdDev` 由默认 `√8` 缩至 `√6`（减少 25% 四边形面积）在凉机阶段使管道房与办公室 GPU 绘制中位耗时分别由 5.387 / 4.701 ms 降至 **4.576 / 4.092 ms**（降低 15.1% / 13.0%），热降频 ABBA 区间在 Mesh 对照恒定下使办公室由 19.181 / 18.716 ms 降至 **14.408 / 14.313 ms**（降低 24.2%，帧率由 105.2–108.4 升至 118.3–119.3 FPS）。[详细消融与截图报告](docs/MAX-STDDEV.md)
+- 画质与一致性边界：`pipes` 下 `√6` 相对 `√8` 标定/漫游画布 PSNR 达 50.07–50.25 dB（仅 0.23% 像素差 > 4/255，留出 PSNR/SSIM `16.2941 / 0.7310` vs `16.2689 / 0.7309`）；`office` 稀疏墙角低不透明度尾部收敛使 10.61%–13.14% 像素变化 > 4/255（留出 PSNR/SSIM 由 `18.9534 / 0.8390` 升至 `19.1718 / 0.8421`），暂作为已验证候选留档，不强行覆盖默认参数。[原始基准 JSON](docs/benchmarks/p2-render-stddev-2026-12-25.json)
+- 同期排除多组无收益或掉质候选：`clipXY = 1.15` 与 `minAlpha = 2/255, 4/255` 导致留出 PSNR 下降 0.28–2.24 dB；`extSplats = 0`、`minPixelRadius = 0.75` 与 `maxSh = 1/0` 对 160 帧稳态 GPU 绘制无加速；连续压测下亦实测标注了热降频漂移区间，未测 WebGPU、原生 Metal、CUDA 与移动端。
+- 核对上游仓库与论文：[Spark PR #538（`610ec48`）](https://github.com/sparkjsdev/spark/commit/610ec48) 修复 `SparkRenderer.ownsTimer` 取反问题；[Compact Neural Appearance Models（`arXiv:2609.05255`）](https://arxiv.org/abs/2609.05255) 提出用 8 维隐码与共享小 MLP 替代 SH3 并附 WebGL 原型参考，当前保留 SH3 默认训练产物。
+
 ## 2026-12-24 · 完成 Spark `float16` 排序精度 ABBA 对照（未采用）
 
 - 在隔离原型中接入 Spark 提交 [`ddfa643`](https://github.com/sparkjsdev/spark/commit/ddfa6430da142f7c030c7e929fc0a21b251cc538)（MIT），对 12-23 合入的 [PR #510（`f65261f`）](https://github.com/sparkjsdev/spark/commit/f65261f) `sortPrecision: 16`（`float16` 单遍计数排序）与默认 `32`（`float32` 双遍基数排序）执行 `32 → 16 → 16 → 32` 串行 ABBA 对照。[详细实验报告](docs/SORT-PRECISION.md)
