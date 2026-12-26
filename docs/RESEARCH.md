@@ -1,6 +1,17 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-25。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-26。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-26 · P2 缩放一致性（`maxPixelRadius`）与抗锯齿核对照、Spark `v2.5.0` 及近作核对
+
+针对 P2 缩放一致性与抗锯齿方向，结合 Spark [`splatVertex.glsl`](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/shaders/splatVertex.glsl)（与 `v2.5.0` 在此路径无代码差异）及 Brush [`compensate_cov2d`](https://github.com/ArthurBrussee/brush/blob/main/crates/brush-render/src/kernels/helpers.rs#L169-L182)（Apache-2.0），在 Chromium 156（Apple M5 WebGL2）对 `pipes`（30 万点）与 `office`（23.1 万点）完成 `512–4096` `maxPixelRadius` 扫描、`512/768/1024 px` 留出画质、`256/512 px` 对比 4× SSAA 降尺度以及凉机 ABBA GPU 对照：[P2 缩放与抗锯齿报告](SCALE-ANTIALIAS.md) · [原始基准 JSON](benchmarks/p2-scale-antialias-2026-12-26.json)
+- **`maxPixelRadius = 512` 裁剪缺陷（已复现）**：Spark 默认 `maxPixelRadius = 512` 在 `768 / 1024 px` 对 `office` 墙/窗大高斯产生严重矩形边界截断（71.01% / 81.39% 像素变化 > 4/255），导致留出 PSNR 随分辨率升高从 `19.52` 跌至 `18.95 / 18.35 dB`；放宽至 `4096`（或 `2048`）后 `office` 恢复至 **19.9947 / 19.9307 dB（+1.041 / +1.585 dB，SSIM +0.0132 / +0.0224）**、`pipes` 提升至 **16.3685 / 16.3008 dB（+0.100 / +0.257 dB）**，且凉机 768 px GPU 仅增 **+0.207 ms / +0.061 ms**（+4.4% / +1.1%）；叠加 `maxStdDev = √6` 后 `office` GPU 降至 **4.325 / 4.364 ms**（同时保持 `19.9767 dB / 0.8519 SSIM`）。
+- **抗锯齿滤波核对照**：无裁剪（`mpr=4096`）下，`blurAmount = 0.1`（Brush Mip 核）使 256/512 px 相对 4× SSAA 一致性达 **45.18 / 47.85 dB**（`pipes`）与 **44.78 / 45.75 dB**（`office`），显著优于默认 `blurAmount = 0.3`（43.23 / 42.28 dB）与无滤波 `0.0`（41.47 / 41.65 dB）；仅匹配 Brush `mip_splatting = false` 的 `preBlurAmount = 0.3, blurAmount = 0` 虽提升 768/1024 px SSIM，但低分辨率无能量补偿会严重跌至 24.45–28.82 dB，不宜作为默认设置。
+
+核对 2026-12-26 上游版本与抗锯齿论文（尚未改动主干默认依赖）：
+- [Spark v2.5.0（`f26e845` / [`6af54f0`](https://github.com/sparkjsdev/spark/commit/6af54f0)，2026-12-25 发布，MIT）](https://github.com/sparkjsdev/spark/releases/tag/v2.5.0)：汇总 SOG v3、SPZ v4 `zrip` 流式解码、共享 `SplatEditsSdfTexture`、`sortPrecision`、`trimAccumulators` 与 `ownsTimer` 修复；核对 npm `@sparkjsdev/spark` 当前最新仍为 `2.4.0`，且 `v2.5.0` 未改动 `splatVertex.glsl` 的 `maxPixelRadius = 512` 与 `blurAmount = 0.3`。
+- [AAA-Gaussians（`arXiv:2504.12811`）](https://arxiv.org/abs/2504.12811)（ICCV 2025 Highlight，2025-04-17 提交，CC BY 4.0；公开代码 [`DerThomy/AAA-Gaussians`](https://github.com/DerThomy/AAA-Gaussians) 使用 Inria/MPII 非商业 Gaussian-Splatting License）通过 3D 自适应平滑滤波、稳定视空间包围与 3D 瓦片平面剔除消除锯齿与视锥弹出伪影（面向 CUDA/SIBR 瓦片光栅，许可及管线均不适用直接并入 Spark WebGL2）。
+- [AA-Splat（`arXiv:2603.29394`）](https://arxiv.org/abs/2603.29394)（2026-03-31 提交，CC BY 4.0；项目页 [`kaist-viclab.github.io/aasplat-site`](https://kaist-viclab.github.io/aasplat-site/)，其链接仓库 `github.com/KAIST-VICLab/AA-Splat` 在本次核对时返回 404）分析前馈 3DGS 中固定屏幕膨胀滤波在低采样率下的失真，提出 3D 频带限制与不透明度平衡以覆盖 1/4×–4× 分辨率；与本仓库实测 `preBlurAmount = 0.3` 降尺度失真及 `blurAmount = 0.1` 改善一致性的物理方向吻合，但前馈训练模型不可直接替换现有场景。
 
 ## 2026-12-25 · P2 渲染消融与 `maxStdDev` 过绘对照、Spark `#538`
 

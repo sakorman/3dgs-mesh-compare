@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-26 · P2 缩放一致性（`maxPixelRadius`）与抗锯齿核对照、Spark `v2.5.0` 跟踪
+
+- 复现并验证 Spark 2.4.0/2.5.0 默认 `maxPixelRadius = 512` 导致大高斯随分辨率升高被截断的缩放一致性缺陷（Apple M5 Chromium 156 WebGL2）：将 `maxPixelRadius` 放宽至 `4096` 后，`office` 在 768 / 1024 px 留出 PSNR/SSIM 分别由 `18.9534 / 0.8390` 与 `18.3459 / 0.8325` 恢复至 **19.9947 / 0.8522（+1.041 dB，71.01% 像素变化 > 4/255）** 与 **19.9307 / 0.8549（+1.585 dB，81.39% 像素变化 > 4/255）**，`pipes` 亦由 `16.2689 / 16.0441 dB` 升至 **16.3685 / 16.3008 dB**（+0.100 / +0.257 dB）。[缩放与抗锯齿报告](docs/SCALE-ANTIALIAS.md)
+- 在 15 秒冷却间隔的凉机 768 px ABBA 对照下（119.9–120.2 FPS，Mesh 对照 0.37–0.77 ms），放宽 `maxPixelRadius = 4096` 的稳态 GPU 开销极小：`office` 由 `4.667 / 4.753 ms` 增至 `4.876 / 4.957 ms`（+4.4%），`pipes` 由 `5.431 / 5.359 ms` 增至 `5.450 / 5.462 ms`（+1.1%）；若叠加候选 `maxStdDev = √6`，`office` GPU 降至 **4.325 / 4.364 ms**（较 `4096, √8` 降 12.6%）并保持 **19.9767 dB / 0.8519 SSIM**。[原始基准 JSON](docs/benchmarks/p2-scale-antialias-2026-12-26.json)
+- 在无裁剪（`mpr = 4096`）下对比抗锯齿核（匹配 [Brush `compensate_cov2d`](https://github.com/ArthurBrussee/brush/blob/main/crates/brush-render/src/kernels/helpers.rs#L169-L182)）：`blurAmount = 0.1`（Mip 核）使 256/512 px 相对 4× SSAA 一致性分别达到 **45.18 / 47.85 dB**（`pipes`）与 **44.78 / 45.75 dB**（`office`），偏差像素较默认 `blurAmount = 0.3` 减少约 5–11 倍；无衰减 `preBlurAmount = 0.3, blurAmount = 0` 虽提高 768/1024 px SSIM，但低分辨率膨胀严重（24.45–28.82 dB），不予采用。本次仅覆盖桌面 PLY 静态/降尺度视角，未测 RAD LoD、WebGPU 与移动端高 DPR。
+- 核对上游发布与论文：[Spark v2.5.0（`f26e845`）](https://github.com/sparkjsdev/spark/releases/tag/v2.5.0)（npm 仍为 `2.4.0`）未修改着色器模糊与半径上限；跟踪 [AAA-Gaussians（`arXiv:2504.12811`）](https://arxiv.org/abs/2504.12811)（非商业许可 CUDA 实现）与 [AA-Splat（`arXiv:2603.29394`）](https://arxiv.org/abs/2603.29394)（源码页 404）均暂不直接合入主干。
+
 ## 2026-12-25 · P2 渲染过绘与剔除/SH 消融对照（`maxStdDev = √6` 降耗 13%–24%）
 
 - 围绕 Spark 2.4.0 [`splatVertex.glsl`](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/shaders/splatVertex.glsl) 在隔离原型执行 P2 稳态绘制消融对照（Apple M5 Chromium 156 WebGL2，160 帧 AB/BA GPU 计时与 768 px 留出画质）：将 `maxStdDev` 由默认 `√8` 缩至 `√6`（减少 25% 四边形面积）在凉机阶段使管道房与办公室 GPU 绘制中位耗时分别由 5.387 / 4.701 ms 降至 **4.576 / 4.092 ms**（降低 15.1% / 13.0%），热降频 ABBA 区间在 Mesh 对照恒定下使办公室由 19.181 / 18.716 ms 降至 **14.408 / 14.313 ms**（降低 24.2%，帧率由 105.2–108.4 升至 118.3–119.3 FPS）。[详细消融与截图报告](docs/MAX-STDDEV.md)
