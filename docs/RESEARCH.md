@@ -1,6 +1,17 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-26。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-28。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-28 · RAD 分页 LoD 固定相机路径（PLY vs RAD）及近作核对
+
+在 Chromium 156（Apple M5 WebGL2，`guarded=1, maxPagedSplats=524288, settleMode=dirty`）完成 RAD 分页 LoD 下的 `maxPixelRadius` / `maxStdDev` / `lodSplatCount` 静态验证与 90 帧确定性运动相机路径（`±10°` 偏航、`±0.25 m` 推拉、`±7°/±3.5°` 弧线，120 Hz rAF）实测：[RAD 路径对照报告](RAD-LOD.md#rad-分页-lod-参数边界与-90-帧固定相机路径2026-12-28) · [原始基准 JSON](benchmarks/rad-p2-path-2026-12-28.json)
+- **静态迁移动力成立，但运动路径暴露分页树遍历开销**：RAD 下放宽 `maxPixelRadius = 4096` 同样恢复 `office` 768 / 1024 px 留出 PSNR（+1.043 / +1.588 dB），叠加 `maxStdDev = √6` 使 RAD 静态 GPU 降至 `4.621–4.628 / 4.307–4.320 ms`（−12.5% / −12.8%）。但在 90 帧连续运动中，每次相机步进均触发 `traverseLodTrees`（最大 44.6–49.1 ms）与分页更新，使 RAD 运动 GPU 中位高于连续 `ExtSplats` PLY **+58.8% / +72.3%**（`9.122 / 8.682 ms` vs `5.744 / 5.038 ms`），且 `office` 第 45 帧存在 17.91% 运动滞后。
+- **冻结 `enableDriveLod = false` 负面结论与 `150k` 抽稀权衡**：首载全部分块就绪后直接关闭 `enableDriveLod` 虽消除运动滞后（0.00%），却使分页间接纹理逐帧 98.9% 触发排序与深度回读，运动 GPU 反涨至 `14.87–15.06 ms`（95.6 FPS）与 `12.39–12.44 ms`（+46%~+59%）。相反，设 `lodSplatCount = 150,000 + √6` 将 RAD 运动 GPU 降至 `6.402 / 6.140 ms`（P95 `7.434 / 6.663 ms` 低于 PLY），静态留出 PSNR 仅降 0.01 dB，代价是推拉时前景轻度粗化（结算 vs PLY 40.82 dB、5.01% > 4/255）。
+
+核对 2026-12-26–12-28 上游项目与论文（均未合入默认运行代码）：
+- [Gaussian Splat Lite（`ce015f0` / `4828feb`，2026-12-26，Apache-2.0）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/commit/4828feb)：在 RAD LoD 与 SOG 量化路径改用 `Uint16Array` 存储子节点计数与直方图索引并提前释放 `sizes` 数组以压低构建阶段内存峰值（面向离线/浏览器打包转换器，Spark/Brush/gsplat/SplatTransform 自 12-26 起无新提交）。
+- [LODGE（`arXiv:2505.23158`）](https://arxiv.org/abs/2505.23158)（NeurIPS 2025，v1 `2025-05-29`、v2 `2025-10-29`，arXiv 非独占许可；项目页 [`lodge-gs.github.io`](https://lodge-gs.github.io/) 未附公开仓库）：面向大尺度场景提出深度感知 3D 平滑 LoD、分块缓存与跨层不透明度混合以消除边界跳变（与本测 `150k` LoD 粗化边缘可见偏差的方向一致）。
+- [WebSplatter（`arXiv:2602.03207`）](https://arxiv.org/abs/2602.03207)（`2026-02-03` 提交，arXiv 非独占许可，未检索到公开源码仓库）：通过 WebGPU 无锁层次基数排序与基于不透明度的几何剔除减少过绘与浏览器内存（目标为 WebGPU 计算管线，尚未在当前 WebGL2 查看器验证）。
 
 ## 2026-12-26 · P2 缩放一致性（`maxPixelRadius`）与抗锯齿核对照、Spark `v2.5.0` 及近作核对
 

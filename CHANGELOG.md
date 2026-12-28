@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-28 · RAD 分页 LoD 参数迁移、90 帧固定相机路径对照与 LoD 冻结负面结论
+
+- 在 `ea448bd` 隔离原型验证 RAD 分页 LoD（`guarded=1, maxPagedSplats=524288, settleMode=dirty`）与静止 PLY 的一致性：放宽 `maxPixelRadius = 4096` 同样恢复 `office` 768 / 1024 px 留出 PSNR（**+1.043 / +1.588 dB**），叠加 `maxStdDev = √6` 后两场景 768 px 凉机 GPU 分别降至 **4.628 / 4.621 ms（−12.5%）**与 **4.307 / 4.320 ms（−12.8%）**；设 `lodSplatCount = 150,000` 可将活动高斯减半（28.9 万/22.6 万 → 15 万），768 / 1024 px 静态 PSNR 仅降 0.010–0.013 dB。[RAD 路径对照报告](docs/RAD-LOD.md#rad-分页-lod-参数边界与-90-帧固定相机路径2026-12-28)
+- 首次运行 768 px **90 帧固定运动相机路径**（偏航/推拉/复合弧线，120 Hz rAF）：静态下与 PLY 相当的 RAD LoD（`√8`）在连续运动期因每次位移触发 `traverseLodTrees`（44.6–49.1 ms）与分页更新，GPU 中位耗反而高于 PLY **+58.8% / +72.3%**（`9.122 / 8.682 ms` vs `5.744 / 5.038 ms`），`office` 推拉第 45 帧实时滞后达 17.91%（39.90 dB，结算态仍 50.20 dB）。[原始基准 JSON](docs/benchmarks/rad-p2-path-2026-12-28.json)
+- 验证两项 RAD 运动策略对照：首载就绪后关闭 `enableDriveLod = false`（负面结论）虽把第 45 帧滞后归零，却使分页纹理间接寻址逐帧 98.9% 触发排序与回读，运动 GPU 反升至 **14.87–15.06 / 12.39–12.44 ms（+46%~+59%，`pipes` 掉至 95.6 FPS）**；而 `lodSplatCount = 150,000 + √6` 将 RAD 运动 GPU 压至 **6.402 / 6.140 ms**（P95 **7.434 / 6.663 ms** 低于 PLY），代价是前景轻微粗化（结算 vs PLY 40.82 dB、5.01% > 4/255）。本次未测 WebGPU、原生 Metal、CUDA 与移动端。
+- 核对上游与论文：[Gaussian Splat Lite（`ce015f0` / `4828feb`）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/commit/4828feb) 优化 RAD/SOG 构建期树内存，[LODGE（`arXiv:2505.23158`）](https://arxiv.org/abs/2505.23158) 与 [WebSplatter（`arXiv:2602.03207`）](https://arxiv.org/abs/2602.03207) 分别面向分层平滑与 WebGPU 剔除，均暂作研究参考。
+
 ## 2026-12-26 · P2 缩放一致性（`maxPixelRadius`）与抗锯齿核对照、Spark `v2.5.0` 跟踪
 
 - 复现并验证 Spark 2.4.0/2.5.0 默认 `maxPixelRadius = 512` 导致大高斯随分辨率升高被截断的缩放一致性缺陷（Apple M5 Chromium 156 WebGL2）：将 `maxPixelRadius` 放宽至 `4096` 后，`office` 在 768 / 1024 px 留出 PSNR/SSIM 分别由 `18.9534 / 0.8390` 与 `18.3459 / 0.8325` 恢复至 **19.9947 / 0.8522（+1.041 dB，71.01% 像素变化 > 4/255）** 与 **19.9307 / 0.8549（+1.585 dB，81.39% 像素变化 > 4/255）**，`pipes` 亦由 `16.2689 / 16.0441 dB` 升至 **16.3685 / 16.3008 dB**（+0.100 / +0.257 dB）。[缩放与抗锯齿报告](docs/SCALE-ANTIALIAS.md)
