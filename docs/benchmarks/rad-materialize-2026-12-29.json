@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-29T04:44:55.476Z",
+  "environment": {
+    "device": "Apple M5",
+    "browser": "Chromium 156",
+    "viewport": [
+      1440,
+      1000
+    ],
+    "devicePixelRatio": 1,
+    "renderer": "WebGL2 (@sparkjsdev/spark 2.4.0, MIT)"
+  },
+  "qualityAndLifecycle": {
+    "pipes": {
+      "firstRender": {
+        "numSplats": 54735,
+        "ms": 658.7999992370605
+      },
+      "load": {
+        "totalMs": 2613.3,
+        "handoff": {
+          "numSplats": 300000,
+          "copyMs": 149.6,
+          "totalHandoffMs": 215.4
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "heapMiB": 100.44,
+        "enableLod": false,
+        "hasPager": false
+      },
+      "quality": {
+        "768": {
+          "psnr": 16.370765790080274,
+          "ssim": 0.7330331768647133,
+          "mae": 33.28613818413091
+        },
+        "1024": {
+          "psnr": 16.30304769929804,
+          "ssim": 0.7367413279592168,
+          "mae": 33.45334120774517
+        }
+      },
+      "frontVsPly": {
+        "psnr": 50.431,
+        "mae": 0.4814,
+        "maxDiff": 12,
+        "pctGt4": 0.0402
+      },
+      "back180VsPly": {
+        "psnr": 51.731,
+        "mae": 0.4064,
+        "maxDiff": 3,
+        "pctGt4": 0
+      }
+    },
+    "office": {
+      "load": {
+        "totalMs": 1948.5,
+        "handoff": {
+          "numSplats": 231428,
+          "copyMs": 140.5,
+          "totalHandoffMs": 184.5
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "heapMiB": 114.28,
+        "enableLod": false,
+        "hasPager": false
+      },
+      "quality": {
+        "768": {
+          "psnr": 19.996242279050026,
+          "ssim": 0.8522186047312503,
+          "mae": 21.129471354166665
+        },
+        "1024": {
+          "psnr": 19.93226544932862,
+          "ssim": 0.8548986207473707,
+          "mae": 21.218265623047852
+        }
+      },
+      "frontVsPly": {
+        "psnr": 50.296,
+        "mae": 0.5012,
+        "maxDiff": 8,
+        "pctGt4": 0.0107
+      },
+      "back180VsPly": {
+        "psnr": 64.63,
+        "mae": 0.0223,
+        "maxDiff": 2,
+        "pctGt4": 0
+      }
+    }
+  },
+  "roundTrip": {
+    "pipesShaMatch": false,
+    "postDispose": {
+      "before": {
+        "geometries": 2,
+        "textures": 15
+      },
+      "after": {
+        "geometries": 1,
+        "textures": 4
+      },
+      "heapAfter": 101.54
+    },
+    "errors": [],
+    "pipesSameMethodPixelDiff": {
+      "psnr": 99.99,
+      "maxDiff": 0,
+      "pctGt4": 0
+    }
+  },
+  "movingPathAbba": {
+    "pipes": [
+      {
+        "scene": "pipes",
+        "id": "rad-paged-sd8",
+        "gpuP50": 10.706,
+        "gpuP95": 16.037,
+        "cpuP50": 0.1,
+        "cpuP95": 0.255,
+        "intP50": 8.3,
+        "intP95": 10.16,
+        "fps": 118.5,
+        "sortPct": 85.6,
+        "splatsMin": 281600,
+        "splatsMax": 292982,
+        "lag45": {
+          "psnr": 73.204,
+          "mae": 0.0027,
+          "maxDiff": 8,
+          "pctGt4": 0.0005
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": null
+      },
+      {
+        "scene": "pipes",
+        "id": "rad-mat-sd8",
+        "gpuP50": 5.675,
+        "gpuP95": 7.858,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.7,
+        "fps": 118.7,
+        "sortPct": 98.9,
+        "splatsMin": 288775,
+        "splatsMax": 288775,
+        "lag45": {
+          "psnr": 73.111,
+          "mae": 0.0027,
+          "maxDiff": 8,
+          "pctGt4": 0.0005
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": {
+          "numSplats": 288775,
+          "copyMs": 44.8,
+          "totalHandoffMs": 104.1
+        }
+      },
+      {
+        "scene": "pipes",
+        "id": "rad-mat-sd8",
+        "gpuP50": 5.599,
+        "gpuP95": 6.443,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.55,
+        "fps": 118.6,
+        "sortPct": 98.9,
+        "splatsMin": 288775,
+        "splatsMax": 288775,
+        "lag45": {
+          "psnr": 75.772,
+          "mae": 0.0017,
+          "maxDiff": 4,
+          "pctGt4": 0
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": {
+          "numSplats": 288775,
+          "copyMs": 48.6,
+          "totalHandoffMs": 118.7
+        }
+      },
+      {
+        "scene": "pipes",
+        "id": "rad-paged-sd8",
+        "gpuP50": 9.609,
+        "gpuP95": 14.731,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 10.11,
+        "fps": 118.7,
+        "sortPct": 78.9,
+        "splatsMin": 281600,
+        "splatsMax": 292933,
+        "lag45": {
+          "psnr": 44.698,
+          "mae": 1.0598,
+          "maxDiff": 15,
+          "pctGt4": 2.3198
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": null
+      }
+    ],
+    "office": [
+      {
+        "scene": "office",
+        "id": "rad-paged-sd8",
+        "gpuP50": 8.868,
+        "gpuP95": 10.498,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.95,
+        "fps": 118.9,
+        "sortPct": 73.3,
+        "splatsMin": 221395,
+        "splatsMax": 226343,
+        "lag45": {
+          "psnr": 62.962,
+          "mae": 0.0134,
+          "maxDiff": 15,
+          "pctGt4": 0.0469
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": null
+      },
+      {
+        "scene": "office",
+        "id": "rad-mat-sd8",
+        "gpuP50": 5.029,
+        "gpuP95": 5.666,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 10.05,
+        "fps": 118.7,
+        "sortPct": 93.3,
+        "splatsMin": 225643,
+        "splatsMax": 225643,
+        "lag45": {
+          "psnr": 77.91,
+          "mae": 0.001,
+          "maxDiff": 2,
+          "pctGt4": 0
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": {
+          "numSplats": 225643,
+          "copyMs": 35.1,
+          "totalHandoffMs": 98.6
+        }
+      },
+      {
+        "scene": "office",
+        "id": "rad-mat-sd8",
+        "gpuP50": 4.974,
+        "gpuP95": 5.634,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.85,
+        "fps": 118.5,
+        "sortPct": 82.2,
+        "splatsMin": 225643,
+        "splatsMax": 225643,
+        "lag45": {
+          "psnr": 77.91,
+          "mae": 0.001,
+          "maxDiff": 2,
+          "pctGt4": 0
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": {
+          "numSplats": 225643,
+          "copyMs": 41.7,
+          "totalHandoffMs": 105.3
+        }
+      },
+      {
+        "scene": "office",
+        "id": "rad-paged-sd8",
+        "gpuP50": 8.945,
+        "gpuP95": 13.014,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.85,
+        "fps": 118.7,
+        "sortPct": 76.7,
+        "splatsMin": 221650,
+        "splatsMax": 226202,
+        "lag45": {
+          "psnr": 62.906,
+          "mae": 0.0137,
+          "maxDiff": 15,
+          "pctGt4": 0.0474
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": null
+      }
+    ],
+    "comboSd6": [
+      {
+        "scene": "pipes",
+        "id": "rad-mat-sd6",
+        "gpuP50": 4.859,
+        "gpuP95": 5.32,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.7,
+        "fps": 117.4,
+        "sortPct": 98.9,
+        "splatsMin": 288775,
+        "splatsMax": 288775,
+        "lag45": {
+          "psnr": 75.746,
+          "mae": 0.0017,
+          "maxDiff": 4,
+          "pctGt4": 0
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": {
+          "numSplats": 288775,
+          "copyMs": 46.2,
+          "totalHandoffMs": 111.9
+        }
+      },
+      {
+        "scene": "pipes",
+        "id": "ply-sd8-ctrl",
+        "gpuP50": 5.683,
+        "gpuP95": 7.379,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.9,
+        "fps": 117.4,
+        "sortPct": 98.9,
+        "splatsMin": 300000,
+        "splatsMax": 300000,
+        "lag45": {
+          "psnr": 73.007,
+          "mae": 0.0028,
+          "maxDiff": 5,
+          "pctGt4": 0.0005
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": null
+      },
+      {
+        "scene": "office",
+        "id": "rad-mat-sd6",
+        "gpuP50": 4.283,
+        "gpuP95": 4.611,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.76,
+        "fps": 118.7,
+        "sortPct": 52.2,
+        "splatsMin": 225643,
+        "splatsMax": 225643,
+        "lag45": {
+          "psnr": 78.004,
+          "mae": 0.001,
+          "maxDiff": 4,
+          "pctGt4": 0
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": {
+          "numSplats": 225643,
+          "copyMs": 38.4,
+          "totalHandoffMs": 101.8
+        }
+      },
+      {
+        "scene": "office",
+        "id": "ply-sd8-ctrl",
+        "gpuP50": 4.959,
+        "gpuP95": 5.516,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 10.05,
+        "fps": 118.7,
+        "sortPct": 90,
+        "splatsMin": 231428,
+        "splatsMax": 231428,
+        "lag45": {
+          "psnr": 76.332,
+          "mae": 0.0015,
+          "maxDiff": 3,
+          "pctGt4": 0
+        },
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "handoff": null
+      }
+    ]
+  }
+}

@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-29 · RAD 流式就绪后物化为连续 `ExtSplats`（兼得流式首帧与运动低耗时）
+
+- 在 `619e5f6` 隔离原型定位 RAD 分页运动 GPU 偏高原因（[`SparkRenderer.updateInternal`](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/SparkRenderer.ts) 在每次相机移动时经 `dynoIndices` 与 6 张分页纹理重构 `SplatAccumulator`），并验证“RAD 流式加载 → 全块集齐后原地拷贝为连续 `ExtSplats` 并释放 `SplatPager`”方案。[物化对照报告](docs/RAD-LOD.md#rad-流式就绪后物化为连续-extsplats-对照2026-12-29)
+- 8 MiB/s 共享限速流式与完整性验证：`pipes` 仍在 **658.8 ms** 呈现首批 54,735 个高斯，全块集齐后展开全部叶节点（300,000 / 231,428 点）并拷贝物化耗时 184.5–215.4 ms，两场景整体就绪 **2,613.3 / 1,948.5 ms**（JS 堆降至 `100.44 / 114.28 MiB`）；768/1024 px 留出画质保持 **16.3708 / 19.9962 dB**，相对 `PLY` 的正面与 **180° 背面**画布 PSNR 分别达 **50.43 / 51.73 dB**（`pipes`）与 **50.30 / 64.63 dB**（`office`，背面 `0.000% > 4/255`），往返 `pipes → office → pipes` 静止复测像素零误差（99.99 dB，`maxDiff = 0`）。
+- 768 px 90 帧固定运动相机路径 ABBA 对照（120 Hz rAF，`mpr=4096`）：相对动态 `RAD-Paged`，`RAD→ExtSplats` 将运动 GPU 中位由 `10.71 / 9.61` 与 `8.87 / 8.95 ms` 降至 **5.675 / 5.599 ms（−44.5%）**与 **5.029 / 4.974 ms（−43.8%）**，GPU P95 由 `16.04 / 14.73` 与 `10.50 / 13.01 ms` 降至 **7.858 / 6.443 ms（−53.5%）**与 **5.666 / 5.634 ms（−51.9%）**，第 45 帧滞后归零；叠合 `maxStdDev = √6` 后进一步降至 **4.859 / 4.283 ms**。本方案限可全量驻留显存的场景，未测 WebGPU、原生 Metal、CUDA 与移动端。
+- 核对近期 `cs.GR` 论文：[AMPS（`arXiv:2612.40857`）](https://arxiv.org/abs/2612.40857) 的自适应多图元单遍光栅与 [Painter's GS（`arXiv:2612.37777`）](https://arxiv.org/abs/2612.37777) 的多层图像空间残差合成均依赖定制训练与光栅路径，暂作研究参考。
+
 ## 2026-12-28 · RAD 分页 LoD 参数迁移、90 帧固定相机路径对照与 LoD 冻结负面结论
 
 - 在 `ea448bd` 隔离原型验证 RAD 分页 LoD（`guarded=1, maxPagedSplats=524288, settleMode=dirty`）与静止 PLY 的一致性：放宽 `maxPixelRadius = 4096` 同样恢复 `office` 768 / 1024 px 留出 PSNR（**+1.043 / +1.588 dB**），叠加 `maxStdDev = √6` 后两场景 768 px 凉机 GPU 分别降至 **4.628 / 4.621 ms（−12.5%）**与 **4.307 / 4.320 ms（−12.8%）**；设 `lodSplatCount = 150,000` 可将活动高斯减半（28.9 万/22.6 万 → 15 万），768 / 1024 px 静态 PSNR 仅降 0.010–0.013 dB。[RAD 路径对照报告](docs/RAD-LOD.md#rad-分页-lod-参数边界与-90-帧固定相机路径2026-12-28)

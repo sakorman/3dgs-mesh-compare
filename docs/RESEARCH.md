@@ -1,6 +1,15 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-28。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-29。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-29 · RAD 流式就绪后物化为连续 `ExtSplats` 验证与近期 cs.GR 跟踪
+
+在 Chromium 156（Apple M5 WebGL2，`mpr=4096`）验证了 RAD 流式加载全块集齐后物化为连续 `ExtSplats` 并释放 `SplatPager` 的混合方案：[物化对照报告](RAD-LOD.md#rad-流式就绪后物化为连续-extsplats-对照2026-12-29) · [原始基准 JSON](benchmarks/rad-materialize-2026-12-29.json)
+- **机理定位与实测消除**：检查 Spark 2.4.0（MIT）`SparkRenderer.updateInternal` 与 `PagedSplats` 确认，运动期每帧 `viewChanged` 会触发 `SplatAccumulator.generate()` 经 `dynoIndices` 与 6 张分页 `DataArrayTexture` 非连续重打包；全块到达后通过 `lodRenderScale = 0, behindFoveate = 1.0` 展开全部叶节点（300,000 / 231,428 点）并直接拷贝为连续 `ExtSplats`（140.5–149.6 ms 拷贝、184.5–215.4 ms 总切换，堆降至 `100.4 / 114.3 MiB`）后，8 MiB/s 下 `pipes` 仍保持 `658.8 ms` 首帧、整体就绪 `2,613.3 / 1,948.5 ms`，90 帧固定运动路径 GPU 中位由 `10.16 / 8.91 ms` 降至 **`5.637 / 5.002 ms`（−44.5% / −43.8%）**、P95 由 `15.38 / 11.76 ms` 降至 **`7.151 / 5.650 ms`（−53.5% / −51.9%）**，叠加 `maxStdDev = √6` 进一步降至 `4.859 / 4.283 ms`，且 768/1024 px 留出画质与 180° 背面视角（51.73 / 64.63 dB）与 PLY 完全对齐。该方案要求全场景叶节点可驻留显存，超分页池大场景仍需保持动态 `PagedSplats`。
+
+核对 2026-12-29 上游仓库与 arXiv `cs.GR` 近期论文（Spark/Brush/gsplat/SplatTransform/Gaussian-Splat-Lite 自 12-26 起无新提交，以下均未并入主干）：
+- [Adaptive Multi-Primitive Splatting / AMPS（`arXiv:2612.40857`）](https://arxiv.org/abs/2612.40857)（v1 `2026-12-24`、v2 `2026-12-26`，arXiv 非独占许可）：在统一单遍光栅化器中按局部高光、深度与边缘特征自适应分配 Gaussian、Beta 与 Triangle 图元并配合异构增密控制总图元容量；依赖自定义训练与多图元渲染核，暂仅作后续压缩/表征参考。
+- [Painter's GS（`arXiv:2612.37777`）](https://arxiv.org/abs/2612.37777)（`2026-12-22` 提交，arXiv 非独占许可）：按分层残差方式训练多组高斯并在图像空间按层合成以降低视角相关外观与细小残差误差，需多遍合成渲染且暂无开源 WebGL2 实现，暂不接入。
 
 ## 2026-12-28 · RAD 分页 LoD 固定相机路径（PLY vs RAD）及近作核对
 
