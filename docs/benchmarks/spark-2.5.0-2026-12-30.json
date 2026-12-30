@@ -1,0 +1,1068 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-30T01:45:00.000Z",
+  "environment": {
+    "device": "Apple M5",
+    "browser": "Chromium 156 (Playwright headless=false)",
+    "viewport": [
+      1440,
+      1000
+    ],
+    "resolutionWidth": 768,
+    "devicePixelRatio": 1,
+    "threeVersion": "0.180.0",
+    "baselineSpark": "2.4.0 (npm)",
+    "candidateSpark": "2.5.0 (6af54f0, MIT)",
+    "npmLatestSpark": "2.4.0"
+  },
+  "bundleSize": {
+    "2.4.0": {
+      "rawKB": 3310.11,
+      "gzipKB": 1104.93
+    },
+    "2.5.0": {
+      "rawKB": 3350.81,
+      "gzipKB": 1134.36
+    },
+    "deltaKB": {
+      "rawKB": 40.7,
+      "gzipKB": 29.43
+    }
+  },
+  "spzBuffered": {
+    "pipes": {
+      "2.4.0": {
+        "runs": [
+          {
+            "totalMs": 433.6,
+            "gaussianInitialize": 238.5,
+            "gaussianReadDecode": 35.3,
+            "splats": 300000
+          },
+          {
+            "totalMs": 472.4,
+            "gaussianInitialize": 262.6,
+            "gaussianReadDecode": 34.4,
+            "splats": 300000
+          },
+          {
+            "totalMs": 497.1,
+            "gaussianInitialize": 293.4,
+            "gaussianReadDecode": 41.1,
+            "splats": 300000
+          }
+        ],
+        "medianTotalMs": 472.4,
+        "medianInitMs": 262.6
+      },
+      "2.5.0": {
+        "runs": [
+          {
+            "totalMs": 346,
+            "gaussianInitialize": 173.6,
+            "gaussianReadDecode": 12.9,
+            "splats": 300000
+          },
+          {
+            "totalMs": 352.3,
+            "gaussianInitialize": 176.9,
+            "gaussianReadDecode": 17.1,
+            "splats": 300000
+          },
+          {
+            "totalMs": 367,
+            "gaussianInitialize": 164.2,
+            "gaussianReadDecode": 35.4,
+            "splats": 300000
+          }
+        ],
+        "medianTotalMs": 352.3,
+        "medianInitMs": 173.6
+      }
+    },
+    "office": {
+      "2.4.0": {
+        "runs": [
+          {
+            "totalMs": 408.9,
+            "gaussianInitialize": 207.7,
+            "gaussianReadDecode": 11,
+            "splats": 231428
+          },
+          {
+            "totalMs": 418.9,
+            "gaussianInitialize": 185.6,
+            "gaussianReadDecode": 27,
+            "splats": 231428
+          },
+          {
+            "totalMs": 412.1,
+            "gaussianInitialize": 192.9,
+            "gaussianReadDecode": 25.3,
+            "splats": 231428
+          }
+        ],
+        "medianTotalMs": 412.1,
+        "medianInitMs": 192.9
+      },
+      "2.5.0": {
+        "runs": [
+          {
+            "totalMs": 364.1,
+            "gaussianInitialize": 136.5,
+            "gaussianReadDecode": 22.5,
+            "splats": 231428
+          },
+          {
+            "totalMs": 347.9,
+            "gaussianInitialize": 133.4,
+            "gaussianReadDecode": 23.9,
+            "splats": 231428
+          },
+          {
+            "totalMs": 355.6,
+            "gaussianInitialize": 132,
+            "gaussianReadDecode": 24.1,
+            "splats": 231428
+          }
+        ],
+        "medianTotalMs": 355.6,
+        "medianInitMs": 133.4
+      }
+    }
+  },
+  "spzStream8M": {
+    "pipes": {
+      "2.4.0": {
+        "runs": [
+          {
+            "totalMs": 1760.2,
+            "gaussianInitialize": 1611.8,
+            "splats": 300000
+          },
+          {
+            "totalMs": 1746.1,
+            "gaussianInitialize": 1603.6,
+            "splats": 300000
+          }
+        ],
+        "medianTotalMs": 1746.1,
+        "medianInitMs": 1603.6
+      },
+      "2.5.0": {
+        "runs": [
+          {
+            "totalMs": 1566,
+            "gaussianInitialize": 1390.2,
+            "splats": 300000
+          },
+          {
+            "totalMs": 1563,
+            "gaussianInitialize": 1389.9,
+            "splats": 300000
+          }
+        ],
+        "medianTotalMs": 1563,
+        "medianInitMs": 1389.9
+      }
+    },
+    "office": {
+      "2.4.0": {
+        "runs": [
+          {
+            "totalMs": 1325,
+            "gaussianInitialize": 1135.1,
+            "splats": 231428
+          },
+          {
+            "totalMs": 1332,
+            "gaussianInitialize": 1143.5,
+            "splats": 231428
+          }
+        ],
+        "medianTotalMs": 1325,
+        "medianInitMs": 1135.1
+      },
+      "2.5.0": {
+        "runs": [
+          {
+            "totalMs": 1177,
+            "gaussianInitialize": 978.4,
+            "splats": 231428
+          },
+          {
+            "totalMs": 1153.7,
+            "gaussianInitialize": 979.8,
+            "splats": 231428
+          }
+        ],
+        "medianTotalMs": 1153.7,
+        "medianInitMs": 978.4
+      }
+    }
+  },
+  "spzParity": {
+    "pipes": {
+      "2.4.0": {
+        "psnr": 16.09736995277916,
+        "ssim": 0.7294789790549557,
+        "mae": 34.0665944719472
+      },
+      "2.5.0": {
+        "psnr": 16.09736995277916,
+        "ssim": 0.7294789790549557,
+        "mae": 34.0665944719472
+      },
+      "diff250vs240": {
+        "psnrVsRef": 99,
+        "mae": 0,
+        "maxDiff": 0,
+        "pctGt4": 0
+      }
+    },
+    "office": {
+      "2.4.0": {
+        "psnr": 18.656705865135006,
+        "ssim": 0.8359542542277417,
+        "mae": 24.678713107638888
+      },
+      "2.5.0": {
+        "psnr": 18.656705865135006,
+        "ssim": 0.8359542542277417,
+        "mae": 24.678713107638888
+      },
+      "diff250vs240": {
+        "psnrVsRef": 99,
+        "mae": 0,
+        "maxDiff": 0,
+        "pctGt4": 0
+      }
+    }
+  },
+  "plyParity": {
+    "pipes": {
+      "psnrVsRef": 99,
+      "mae": 0,
+      "maxDiff": 0,
+      "pctGt4": 0
+    },
+    "office": {
+      "psnrVsRef": 99,
+      "mae": 0,
+      "maxDiff": 0,
+      "pctGt4": 0
+    }
+  },
+  "plyLifecycle": {
+    "2.4.0": {
+      "version": "2.4.0",
+      "pipesInit": {
+        "scene": "pipes",
+        "splats": 300000,
+        "currentMaxSplats": 301056,
+        "currentNumSplats": 300000,
+        "displayMaxSplats": 301056,
+        "displayNumSplats": 300000,
+        "accumCount": 2,
+        "accumMaxes": [
+          0,
+          0
+        ],
+        "mem": {
+          "geometries": 2,
+          "textures": 12
+        },
+        "heapMiB": 129.48,
+        "hasTrim": false
+      },
+      "pipesQual": {
+        "psnr": 16.268912419677456,
+        "ssim": 0.7309214137280726,
+        "mae": 33.46222583195819
+      },
+      "officeBeforeTrim": {
+        "scene": "office",
+        "splats": 231428,
+        "currentMaxSplats": 301056,
+        "currentNumSplats": 231428,
+        "displayMaxSplats": 301056,
+        "displayNumSplats": 231428,
+        "accumCount": 2,
+        "accumMaxes": [
+          0,
+          301056
+        ],
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "heapMiB": 246.96,
+        "hasTrim": false
+      },
+      "trimmed": false,
+      "officeAfterTrim": {
+        "scene": "office",
+        "splats": 231428,
+        "currentMaxSplats": 301056,
+        "currentNumSplats": 231428,
+        "displayMaxSplats": 301056,
+        "displayNumSplats": 231428,
+        "accumCount": 2,
+        "accumMaxes": [
+          0,
+          301056
+        ],
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "heapMiB": 246.96,
+        "hasTrim": false
+      },
+      "officeQual": {
+        "psnr": 18.953445369177004,
+        "ssim": 0.8390176069634138,
+        "mae": 23.844663194444443
+      },
+      "pipesRoundTripShaMatch": true,
+      "disposeInfo": {
+        "before": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 3
+        },
+        "heapAfter": 178.67
+      }
+    },
+    "2.5.0": {
+      "version": "2.5.0",
+      "pipesInit": {
+        "scene": "pipes",
+        "splats": 300000,
+        "currentMaxSplats": 301056,
+        "currentNumSplats": 300000,
+        "displayMaxSplats": 301056,
+        "displayNumSplats": 300000,
+        "accumCount": 2,
+        "accumMaxes": [
+          0,
+          0
+        ],
+        "mem": {
+          "geometries": 2,
+          "textures": 12
+        },
+        "heapMiB": 116.84,
+        "hasTrim": true
+      },
+      "pipesQual": {
+        "psnr": 16.268912419677456,
+        "ssim": 0.7309214137280726,
+        "mae": 33.46222583195819
+      },
+      "officeBeforeTrim": {
+        "scene": "office",
+        "splats": 231428,
+        "currentMaxSplats": 301056,
+        "currentNumSplats": 231428,
+        "displayMaxSplats": 301056,
+        "displayNumSplats": 231428,
+        "accumCount": 2,
+        "accumMaxes": [
+          0,
+          301056
+        ],
+        "mem": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "heapMiB": 172.85,
+        "hasTrim": true
+      },
+      "trimmed": true,
+      "officeAfterTrim": {
+        "scene": "office",
+        "splats": 231428,
+        "currentMaxSplats": 233472,
+        "currentNumSplats": 231428,
+        "displayMaxSplats": 233472,
+        "displayNumSplats": 231428,
+        "accumCount": 2,
+        "accumMaxes": [
+          0,
+          233472
+        ],
+        "mem": {
+          "geometries": 2,
+          "textures": 12
+        },
+        "heapMiB": 173.25,
+        "hasTrim": true
+      },
+      "officeQual": {
+        "psnr": 18.953445369177004,
+        "ssim": 0.8390176069634138,
+        "mae": 23.844663194444443
+      },
+      "pipesRoundTripShaMatch": true,
+      "disposeInfo": {
+        "before": {
+          "geometries": 2,
+          "textures": 14
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 3
+        },
+        "heapAfter": 178.85
+      }
+    }
+  },
+  "plyStaticAbba": {
+    "pipes": [
+      {
+        "scene": "pipes",
+        "version": "2.4.0",
+        "loadMs": 525.7,
+        "spans": {
+          "metadata": 19.5,
+          "gaussianReadDecode": 221.8,
+          "meshRead": 32.8,
+          "meshParse": 61,
+          "gaussianInitialize": 158.8,
+          "settle": 105.6
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.2,
+          "frameMedian": 8.3,
+          "fps": 120.05,
+          "gpuMedian": 6.095
+        },
+        "mesh": {
+          "cpuMedian": 0.1,
+          "fps": 120.55,
+          "gpuMedian": 0.132
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.5.0",
+        "loadMs": 568.6,
+        "spans": {
+          "metadata": 18.5,
+          "gaussianReadDecode": 237.6,
+          "meshRead": 40.3,
+          "meshParse": 58.8,
+          "gaussianInitialize": 181,
+          "settle": 109.5
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.2,
+          "frameMedian": 8.3,
+          "fps": 120.37,
+          "gpuMedian": 6.087
+        },
+        "mesh": {
+          "cpuMedian": 0.1,
+          "fps": 120.04,
+          "gpuMedian": 0.142
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.5.0",
+        "loadMs": 519.2,
+        "spans": {
+          "metadata": 39.1,
+          "gaussianReadDecode": 210.1,
+          "meshRead": 31.8,
+          "meshParse": 56.6,
+          "gaussianInitialize": 145.3,
+          "settle": 106.8
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.2,
+          "frameMedian": 8.3,
+          "fps": 120.38,
+          "gpuMedian": 6.28
+        },
+        "mesh": {
+          "cpuMedian": 0.1,
+          "fps": 119.99,
+          "gpuMedian": 0.186
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.4.0",
+        "loadMs": 511,
+        "spans": {
+          "metadata": 17.7,
+          "gaussianReadDecode": 224.8,
+          "meshRead": 36,
+          "meshParse": 60.7,
+          "gaussianInitialize": 151.3,
+          "settle": 97
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.2,
+          "frameMedian": 8.3,
+          "fps": 120.01,
+          "gpuMedian": 5.991
+        },
+        "mesh": {
+          "cpuMedian": 0.2,
+          "fps": 119.88,
+          "gpuMedian": 0.311
+        }
+      }
+    ],
+    "office": [
+      {
+        "scene": "office",
+        "version": "2.4.0",
+        "loadMs": 499.6,
+        "spans": {
+          "metadata": 15.4,
+          "gaussianReadDecode": 196.7,
+          "meshRead": 68.6,
+          "meshParse": 67.5,
+          "gaussianInitialize": 114.5,
+          "settle": 155.8
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.2,
+          "frameMedian": 8.3,
+          "fps": 121.39,
+          "gpuMedian": 5.335
+        },
+        "mesh": {
+          "cpuMedian": 0.2,
+          "fps": 120.07,
+          "gpuMedian": 0.399
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.5.0",
+        "loadMs": 480.4,
+        "spans": {
+          "metadata": 18.9,
+          "gaussianReadDecode": 179.4,
+          "meshRead": 48.7,
+          "meshParse": 63,
+          "gaussianInitialize": 109.4,
+          "settle": 155
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.3,
+          "frameMedian": 8.3,
+          "fps": 118.52,
+          "gpuMedian": 4.929
+        },
+        "mesh": {
+          "cpuMedian": 0.2,
+          "fps": 120.4,
+          "gpuMedian": 0.206
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.5.0",
+        "loadMs": 444.5,
+        "spans": {
+          "metadata": 18.9,
+          "gaussianReadDecode": 173,
+          "meshRead": 54.1,
+          "meshParse": 61,
+          "gaussianInitialize": 102,
+          "settle": 134.1
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.2,
+          "frameMedian": 8.3,
+          "fps": 120.48,
+          "gpuMedian": 5.128
+        },
+        "mesh": {
+          "cpuMedian": 0.2,
+          "fps": 119.81,
+          "gpuMedian": 0.45
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.4.0",
+        "loadMs": 506.6,
+        "spans": {
+          "metadata": 15,
+          "gaussianReadDecode": 185.4,
+          "meshRead": 58.2,
+          "meshParse": 70.7,
+          "gaussianInitialize": 120.6,
+          "settle": 164.6
+        },
+        "gaussian": {
+          "cpuMedian": 0.1,
+          "cpuP95": 0.2,
+          "frameMedian": 8.3,
+          "fps": 120.36,
+          "gpuMedian": 5.112
+        },
+        "mesh": {
+          "cpuMedian": 0.1,
+          "fps": 120,
+          "gpuMedian": 0.219
+        }
+      }
+    ]
+  },
+  "plyMovingAbba": {
+    "pipes": [
+      {
+        "scene": "pipes",
+        "version": "2.4.0",
+        "gpuP50": 8.336,
+        "gpuP95": 14.595,
+        "cpuP50": 0.2,
+        "cpuP95": 0.3,
+        "intP50": 8.3,
+        "intP95": 9.3,
+        "fps": 114.8,
+        "sortPct": 98.9,
+        "lag45": {
+          "psnrVsRef": 75.402,
+          "pctGt4": 0.0003
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.5.0",
+        "gpuP50": 6.505,
+        "gpuP95": 12.722,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.2,
+        "fps": 118.5,
+        "sortPct": 98.9,
+        "lag45": {
+          "psnrVsRef": 73.144,
+          "pctGt4": 0.0005
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.5.0",
+        "gpuP50": 6.35,
+        "gpuP95": 10.232,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9,
+        "fps": 118.6,
+        "sortPct": 98.9,
+        "lag45": {
+          "psnrVsRef": 74.591,
+          "pctGt4": 0.0003
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.4.0",
+        "gpuP50": 5.864,
+        "gpuP95": 7.432,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.3,
+        "fps": 118.6,
+        "sortPct": 98.9,
+        "lag45": {
+          "psnrVsRef": 74.591,
+          "pctGt4": 0.0003
+        }
+      }
+    ],
+    "office": [
+      {
+        "scene": "office",
+        "version": "2.4.0",
+        "gpuP50": 4.885,
+        "gpuP95": 6.673,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 8.9,
+        "fps": 118.7,
+        "sortPct": 92.2,
+        "lag45": {
+          "psnrVsRef": 77.599,
+          "pctGt4": 0
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.5.0",
+        "gpuP50": 4.764,
+        "gpuP95": 5.582,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9,
+        "fps": 118.7,
+        "sortPct": 88.9,
+        "lag45": {
+          "psnrVsRef": 77.599,
+          "pctGt4": 0
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.5.0",
+        "gpuP50": 4.745,
+        "gpuP95": 5.678,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.3,
+        "fps": 118.7,
+        "sortPct": 91.1,
+        "lag45": {
+          "psnrVsRef": 77.599,
+          "pctGt4": 0
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.4.0",
+        "gpuP50": 5.207,
+        "gpuP95": 6.662,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP50": 8.3,
+        "intP95": 9.1,
+        "fps": 118.7,
+        "sortPct": 97.8,
+        "lag45": {
+          "psnrVsRef": 77.599,
+          "pctGt4": 0
+        }
+      }
+    ]
+  },
+  "radLoad": {
+    "pipes": {
+      "2.4.0": {
+        "scene": "pipes",
+        "version": "2.4.0",
+        "loadMs": 2522.7,
+        "firstRender": {
+          "numSplats": 54735,
+          "ms": 596.3000001907349
+        },
+        "quality768": {
+          "psnr": 16.371051678358306,
+          "ssim": 0.7330821353178858,
+          "mae": 33.28576947538504
+        },
+        "gpuP50": 11.446,
+        "gpuP95": 18.291,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9.1,
+        "fps": 116.1,
+        "sortPct": 76.7,
+        "splatsMin": 280853,
+        "splatsMax": 292933,
+        "lag45": {
+          "psnrVsRef": 42.296,
+          "pctGt4": 6.4057
+        }
+      },
+      "2.5.0": {
+        "scene": "pipes",
+        "version": "2.5.0",
+        "loadMs": 2522.2,
+        "firstRender": {
+          "numSplats": 54735,
+          "ms": 593.6000003814697
+        },
+        "quality768": {
+          "psnr": 16.371051678358306,
+          "ssim": 0.7330821353178858,
+          "mae": 33.28576947538504
+        },
+        "gpuP50": 10.697,
+        "gpuP95": 19.566,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9.3,
+        "fps": 118.7,
+        "sortPct": 76.7,
+        "splatsMin": 281600,
+        "splatsMax": 292982,
+        "lag45": {
+          "psnrVsRef": 48.493,
+          "pctGt4": 0.2192
+        }
+      }
+    },
+    "office": {
+      "2.4.0": {
+        "scene": "office",
+        "version": "2.4.0",
+        "loadMs": 1817.3,
+        "firstRender": {
+          "numSplats": 54230,
+          "ms": 575.6999998092651
+        },
+        "quality768": {
+          "psnr": 19.9964760309089,
+          "ssim": 0.8522480430878342,
+          "mae": 21.12922873263889
+        },
+        "gpuP50": 8.02,
+        "gpuP95": 12.423,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9.1,
+        "fps": 117.4,
+        "sortPct": 67.8,
+        "splatsMin": 221395,
+        "splatsMax": 226363,
+        "lag45": {
+          "psnrVsRef": 33.781,
+          "pctGt4": 50.563
+        }
+      },
+      "2.5.0": {
+        "scene": "office",
+        "version": "2.5.0",
+        "loadMs": 1827.5,
+        "firstRender": {
+          "numSplats": 54230,
+          "ms": 583.5
+        },
+        "quality768": {
+          "psnr": 19.9964760309089,
+          "ssim": 0.8522480430878342,
+          "mae": 21.12922873263889
+        },
+        "gpuP50": 8.694,
+        "gpuP95": 14.094,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9,
+        "fps": 118.7,
+        "sortPct": 70,
+        "splatsMin": 221487,
+        "splatsMax": 226108,
+        "lag45": {
+          "psnrVsRef": 33.781,
+          "pctGt4": 50.563
+        }
+      }
+    }
+  },
+  "radMovingAbba": {
+    "pipes": [
+      {
+        "scene": "pipes",
+        "version": "2.4.0",
+        "loadMs": 483.8,
+        "firstRender": {
+          "numSplats": 54735,
+          "ms": 272.5
+        },
+        "quality768": null,
+        "gpuP50": 12.357,
+        "gpuP95": 19.652,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9.2,
+        "fps": 116.8,
+        "sortPct": 78.9,
+        "splatsMin": 280853,
+        "splatsMax": 292636,
+        "lag45": {
+          "psnrVsRef": 42.833,
+          "pctGt4": 5.2465
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.5.0",
+        "loadMs": 463.9,
+        "firstRender": {
+          "numSplats": 54735,
+          "ms": 262
+        },
+        "quality768": null,
+        "gpuP50": 12.353,
+        "gpuP95": 19.904,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9,
+        "fps": 113.7,
+        "sortPct": 78.9,
+        "splatsMin": 280627,
+        "splatsMax": 292244,
+        "lag45": {
+          "psnrVsRef": 48.518,
+          "pctGt4": 0.2091
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.5.0",
+        "loadMs": 408.3,
+        "firstRender": {
+          "numSplats": 54735,
+          "ms": 275.20000076293945
+        },
+        "quality768": null,
+        "gpuP50": 13.086,
+        "gpuP95": 20.847,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 8.7,
+        "fps": 116.1,
+        "sortPct": 77.8,
+        "splatsMin": 280530,
+        "splatsMax": 292979,
+        "lag45": {
+          "psnrVsRef": 42.833,
+          "pctGt4": 5.2465
+        }
+      },
+      {
+        "scene": "pipes",
+        "version": "2.4.0",
+        "loadMs": 486,
+        "firstRender": {
+          "numSplats": 54735,
+          "ms": 256.80000019073486
+        },
+        "quality768": null,
+        "gpuP50": 11.805,
+        "gpuP95": 21.369,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9.3,
+        "fps": 117.4,
+        "sortPct": 77.8,
+        "splatsMin": 280530,
+        "splatsMax": 292979,
+        "lag45": {
+          "psnrVsRef": 41.995,
+          "pctGt4": 7.1346
+        }
+      }
+    ],
+    "office": [
+      {
+        "scene": "office",
+        "version": "2.4.0",
+        "loadMs": 485.2,
+        "firstRender": {
+          "numSplats": 54230,
+          "ms": 277.0999994277954
+        },
+        "quality768": null,
+        "gpuP50": 9.323,
+        "gpuP95": 18.041,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9.2,
+        "fps": 118,
+        "sortPct": 72.2,
+        "splatsMin": 221487,
+        "splatsMax": 226199,
+        "lag45": {
+          "psnrVsRef": 39.915,
+          "pctGt4": 17.8753
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.5.0",
+        "loadMs": 532.7,
+        "firstRender": {
+          "numSplats": 54230,
+          "ms": 309.30000019073486
+        },
+        "quality768": null,
+        "gpuP50": 9.053,
+        "gpuP95": 16.167,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 8.9,
+        "fps": 117.4,
+        "sortPct": 71.1,
+        "splatsMin": 221395,
+        "splatsMax": 226202,
+        "lag45": {
+          "psnrVsRef": 32.2,
+          "pctGt4": 59.5766
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.5.0",
+        "loadMs": 460.3,
+        "firstRender": {
+          "numSplats": 54230,
+          "ms": 261.1000003814697
+        },
+        "quality768": null,
+        "gpuP50": 9.49,
+        "gpuP95": 16.244,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9.2,
+        "fps": 118.7,
+        "sortPct": 70,
+        "splatsMin": 221650,
+        "splatsMax": 226199,
+        "lag45": {
+          "psnrVsRef": 39.915,
+          "pctGt4": 17.8753
+        }
+      },
+      {
+        "scene": "office",
+        "version": "2.4.0",
+        "loadMs": 456.8,
+        "firstRender": {
+          "numSplats": 54230,
+          "ms": 285.1000003814697
+        },
+        "quality768": null,
+        "gpuP50": 8.249,
+        "gpuP95": 14,
+        "cpuP50": 0.1,
+        "cpuP95": 0.2,
+        "intP95": 9,
+        "fps": 118.7,
+        "sortPct": 65.6,
+        "splatsMin": 221487,
+        "splatsMax": 226377,
+        "lag45": {
+          "psnrVsRef": 61.632,
+          "pctGt4": 0.0698
+        }
+      }
+    ]
+  }
+}

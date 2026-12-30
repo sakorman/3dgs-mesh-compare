@@ -1,6 +1,16 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-29。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2026-12-30。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2026-12-30 · Spark `v2.5.0`（`6af54f0`）隔离对照与近期仓库/论文核对
+
+在 Chromium 156（Apple M5 WebGL2，`768 px`，`three@0.180.0`）对主干锁定的 `@sparkjsdev/spark@2.4.0` 与未上 npm 的 [Spark v2.5.0（`6af54f0`，2026-12-25，MIT）](https://github.com/sparkjsdev/spark/releases/tag/v2.5.0) 执行隔离 ABBA 对照：[版本对照报告](SPARK-2.5.md) · [原始基准 JSON](benchmarks/spark-2.5.0-2026-12-30.json)
+- **已核实收益局限在 SPZ v4 与 `trimAccumulators()`**：在已有 SPZ v4 资产上，`zrip`（PR #513）与增量流解码（PR #524）将本地缓冲 `gaussianInitialize` 中位由 `262.6 / 192.9 ms` 缩至 **`173.6 / 133.4 ms`（−33.9% / −30.8%）**、`8 MiB/s` 流式总耗时由 `1,746.1 / 1,325.0 ms` 降至 **`1,563.0 / 1,153.7 ms`（−10.5% / −12.9%）**，画布零差（`maxDiff = 0`）；从 `pipes`（300k）切至 `office`（231,428）后调用 `spark.trimAccumulators()`（PR #505）将累加器槽位由 `301,056` 缩至 **`233,472`（−22.45%，`info.memory.textures` 14→12）** 且留出画质不变（`18.9534 dB`）。
+- **默认 PLY / RAD 帧耗时持平，暂不手动引入**：默认 `.ply.gz` 160 帧静态 ABBA（`6.043 vs 6.183 ms`、`5.223 vs 5.028 ms`）、90 帧运动 ABBA（`office 5.046 vs 4.755 ms`）、`RAD-Paged`（`8 MiB/s` 就绪 `2,522.7 vs 2,522.2 ms`，运动 `12.08 vs 12.72 / 8.79 vs 9.27 ms`）均在噪声内持平；核对 `three@0.180.0` `WebGLState` 不含 `pixelStorei`，故 PR #528 在当前依赖下仍回退原 `gl` 调用，且构建主包增加 `+40.70 kB`（`+29.43 kB` gzip），`@sparkjsdev/spark` 在 npm 最新仍为 `2.4.0`，主干继续锁定 `2.4.0`。
+
+核对 2026-12-30 上游提交与文献（均未修改主干默认实现）：
+- [Gaussian Splat Lite（`6d5801d`，2026-12-29，Apache-2.0）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/commit/6d5801d)：示例项目将 3D Tiles splat 插件更新至 `0.3.2` 以适配 GSL 2.0；`Spark`、`Brush`、`gsplat` 与 `SplatTransform` 无新提交。
+- [CRP-GS（`arXiv:2609.23005`）](https://arxiv.org/abs/2609.23005)（2026-09 提交并录用于 IEEE TIP，arXiv 非独占许可）：提出对应层次结构（COHS）与共享哈希特征聚合（SFA）以降低锚点 3DGS 锚间条件熵（称平均降码率约 30%）；针对基于锚点的神经压缩表征，不直接适用于当前连续 `ExtSplats` 资产，仅作 P3 压缩参考。
 
 ## 2026-12-29 · RAD 流式就绪后物化为连续 `ExtSplats` 验证与近期 cs.GR 跟踪
 

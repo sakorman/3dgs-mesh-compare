@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-30 · 完成 Spark `v2.5.0`（`6af54f0`）隔离对照并保持 `2.4.0` 依赖
+
+- 在隔离双构建环境对 `@sparkjsdev/spark@2.4.0`（当前 npm 最新）与 [Spark v2.5.0（`6af54f0`，MIT）](https://github.com/sparkjsdev/spark/releases/tag/v2.5.0) 执行同条件 ABBA 对照（Apple M5 Chromium 156 WebGL2，`768 px`，`three@0.180.0`）：[版本对照报告](docs/SPARK-2.5.md) · [原始基准 JSON](docs/benchmarks/spark-2.5.0-2026-12-30.json)。
+- 验证 `2.5.0` 在非默认路径的真实收益：`zrip`（[PR #513](https://github.com/sparkjsdev/spark/pull/513)）与 SPZ v4 流式解码（[PR #524](https://github.com/sparkjsdev/spark/pull/524)）使 `pipes-v4.spz` / `office-v4.spz` 本地初始化分别缩短 **−33.9% / −30.8%**（`262.6→173.6 ms` / `192.9→133.4 ms`）、`8 MiB/s` 流式加载缩短 **−10.5% / −12.9%**（`1,746.1→1,563.0 ms` / `1,325.0→1,153.7 ms`），画布像素零差；切小场景调用 `spark.trimAccumulators()`（[PR #505](https://github.com/sparkjsdev/spark/pull/505)）将累加器容量由 `301,056` 缩至 **`233,472`（−22.45%，纹理 14→12）** 且留出 PSNR 无损（`18.9534 dB`）。
+- 实测默认 `.ply.gz` 与 `RAD-Paged` 帧耗时持平且保持 `2.4.0`：静态 160 帧 GPU（`6.04 vs 6.18 ms`、`5.22 vs 5.03 ms`）、90 帧运动 GPU（`office 5.05 vs 4.76 ms`）与 RAD 8 MiB/s 就绪/运动（`2,522 ms`、`12.08 vs 12.72 ms`）均在波动内持平；核实 `three@0.180.0` 未提供 `renderer.state.pixelStorei` 使 [PR #528](https://github.com/sparkjsdev/spark/commit/ffb10ba) 回退 `gl`，主包增加 `+40.70 kB`，因此不作强行静态替代；未测 WebGPU、原生 Metal、CUDA、移动端及 SOG v3。
+- 核对上游仓库与文献：[Gaussian Splat Lite（`6d5801d`）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/commit/6d5801d) 更新 3D Tiles 示例插件至 `0.3.2`；[CRP-GS（`arXiv:2609.23005`）](https://arxiv.org/abs/2609.23005) 基于对应层次先验与共享哈希聚合压缩锚点 3DGS，暂仅作 P3 研究参考。
+
 ## 2026-12-29 · RAD 流式就绪后物化为连续 `ExtSplats`（兼得流式首帧与运动低耗时）
 
 - 在 `619e5f6` 隔离原型定位 RAD 分页运动 GPU 偏高原因（[`SparkRenderer.updateInternal`](https://github.com/sparkjsdev/spark/blob/v2.4.0/src/SparkRenderer.ts) 在每次相机移动时经 `dynoIndices` 与 6 张分页纹理重构 `SplatAccumulator`），并验证“RAD 流式加载 → 全块集齐后原地拷贝为连续 `ExtSplats` 并释放 `SplatPager`”方案。[物化对照报告](docs/RAD-LOD.md#rad-流式就绪后物化为连续-extsplats-对照2026-12-29)
