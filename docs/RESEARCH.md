@@ -1,6 +1,17 @@
 # 3DGS 研究索引
 
-查阅日期：2026-12-30。以下区分已验证的应用改进与尚未验证收益的研究候选。
+查阅日期：2027-01-02。以下区分已验证的应用改进与尚未验证收益的研究候选。
+
+## 2027-01-02 · 画质评测滚动环形缓冲优化（`src/metrics.ts`）与上游跨年更新核对
+
+实证消除了 `benchmark.html`「评测留出画质」中 `quality()` 的整幅 `Float64Array` 分配与 GC 停顿：[质量评测优化报告](QUALITY-METRICS.md) · [原始基准 JSON](benchmarks/metrics-ssim-2027-01-02.json)
+- **已合入实测收益**：原实现单次 `quality()` 按 3 通道分配 45 张整幅 `Float64Array`（`768 px` `135.0 MiB`、`1024 px` `240.1 MiB`），12 次评测产生 `1.58–2.81 GiB` 瞬时分配；改为单通道 11 行环形缓冲与模块级 ≤2 MiB 复用缓冲（`1024 px` 仅 `475.7 KiB`）后，Chromium 156 ABBA 对照下 JS 堆峰值由 `323.7–513.1 MiB` 稳在 `121.3–135.9 MiB`，`pipes` / `office` 全流程冷热耗时分别缩短 **−43.5%~−72.9%**，并消除 `office 1024 px` 热跑 **13.37 s → 1.47 s（−89.0%）**的 V8 GC 停顿；所有视角 PSNR/MAE 零差、SSIM 偏差 `≤ 5.77e-15`。
+
+核对 2027-01-02 上游项目与文献（以下均暂未改写主干训练/渲染管线）：
+- [Gaussian Splat Lite v2.0.1（`ab8d115`，2027-01-01，Apache-2.0）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/releases/tag/v2.0.1)：移除 `minSortIntervalMs`/`lastSortTime` 改为按需排序、新增 `SplatMesh.additiveBlending`、压低 RAD/SOG 构建内存并修复透明捕获混合状态；对应 WebGL2 按需排序取向与本项目一致。
+- [Brush PR #592（`edc7b67`，2026-12-30，Apache-2.0）](https://github.com/ArthurBrussee/brush/commit/edc7b67) 与 [PR #605（`532458c`，2026-12-31）](https://github.com/ArthurBrussee/brush/commit/532458c)：`#592` 修复 Mip-Splatting 训练期每次 `refine()` 重复将 3D 滤波下界 `bake_min_scale` 叠写入原始尺度/不透明度导致高斯持续膨胀褪色的问题；`#605` 改为 unchecked kernel launch。历史 `pipes`/`office` 继续保留 Brush `0.3.0` 基线不重训，后续新增场景重建升级训练器时可直接受益。
+- [gsplat PR #1116（`399be6e`，2026-12-31，Apache-2.0）](https://github.com/nerfstudio-project/gsplat/commit/399be6e)：修复反向算子中非连续 `grad_output` 视图连续化问题。
+- [LMnOP（`arXiv:2611.30102`）](https://arxiv.org/abs/2611.30102)（`2026-11` cs.CV，Sunjae Jeong 等，arXiv 非独占许可）：推导同时移除多数高斯时的闭式 Leave-Many-Out 重要性评分以支持 90%–99% 高压缩剪枝；依赖渲染梯度/误差统计与剪枝流水线，暂作 P3 压缩候选参考。
 
 ## 2026-12-30 · Spark `v2.5.0`（`6af54f0`）隔离对照与近期仓库/论文核对
 

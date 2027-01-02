@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2027-01-02 · 优化留出画质 SSIM 计算的缓存局部性与内存分配
+
+- 定位并消除 [`quality()`](src/metrics.ts) 在浏览器画质评测时的整幅类型数组分配与 GC 停顿：将每通道分配 15 张整幅 `Float64Array`（3 通道 45 张，`768 / 1024 px` 单次约 `135.0 / 240.1 MiB`）改为按行流式扫描 + 11 行环形复用缓冲（`1024 px` 仅 `475.7 KiB`，≤2 MiB 模块级缓冲复用）并合并对称高斯权重，[优化对比报告](docs/QUALITY-METRICS.md) · [原始基准 JSON](docs/benchmarks/metrics-ssim-2027-01-02.json)。
+- Chromium 156（Apple M5，`768 / 1024 px` 串行 ABBA，`pipes` 与 `office` 各 6 视角×双后端）实测验证：JS 堆峰值由 `323.74–513.10 MiB` 稳降至 **`121.33–135.92 MiB`**；`pipes` 与 `office` 评测冷/热总耗时分别缩短 **−27.8%~−72.9%**（`pipes 768` `753.3→395.7 ms`，`office 768` `1,954.4→529.4 ms`），并消除 `office 1024 px` 热跑 **13,372.4 → 1,473.5 ms（−89.0%）**的 V8 GC 卡顿；48 组视角输出 PSNR/MAE 零差、SSIM 最大误差 `≤ 5.77e-15`（本优化不改变 WebGL2 渲染帧率）。
+- 同步补充 [`tests/metrics.test.ts`](tests/metrics.test.ts) 与朴素二维 11×11 SSIM 参考实现的跨奇偶尺寸及复用一致性回归测试，`npm test` 与 `npm run build` 全部通过。
+- 核对跨年上游提交与论文：[Gaussian Splat Lite v2.0.1（`ab8d115`）](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/releases/tag/v2.0.1)（Apache-2.0，按需排序与混色修复）、[Brush PR #592（`edc7b67`）](https://github.com/ArthurBrussee/brush/commit/edc7b67)（修复 Mip-Splatting 3D 滤波下界重复烘焙）与 [LMnOP（`arXiv:2611.30102`）](https://arxiv.org/abs/2611.30102)（闭式 Leave-Many-Out 剪枝参考），均暂不改动历史默认场景资产。
+
 ## 2026-12-30 · 完成 Spark `v2.5.0`（`6af54f0`）隔离对照并保持 `2.4.0` 依赖
 
 - 在隔离双构建环境对 `@sparkjsdev/spark@2.4.0`（当前 npm 最新）与 [Spark v2.5.0（`6af54f0`，MIT）](https://github.com/sparkjsdev/spark/releases/tag/v2.5.0) 执行同条件 ABBA 对照（Apple M5 Chromium 156 WebGL2，`768 px`，`three@0.180.0`）：[版本对照报告](docs/SPARK-2.5.md) · [原始基准 JSON](docs/benchmarks/spark-2.5.0-2026-12-30.json)。
